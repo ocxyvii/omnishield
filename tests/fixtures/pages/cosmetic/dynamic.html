@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OmniShield cosmetic dynamic test page</title>
+    <style>
+      body { font-family: sans-serif; padding: 16px; }
+    </style>
+  </head>
+  <body>
+    <nav class="site-nav" id="dynamic-nav"><a href="#home">Home</a></nav>
+    <article class="article-content" id="dynamic-legit">
+      <h1>Dynamic page about advertising</h1>
+      <p>This article explains advertising, sponsored content and promotion.</p>
+    </article>
+
+    <script>
+      setTimeout(function () {
+        var late = document.createElement('div');
+        late.id = 'late-ad';
+        late.className = 'ad-slot';
+        late.textContent = 'Dynamically inserted ad';
+        document.body.appendChild(late);
+      }, 80);
+
+      window.insertLazyAd = function () {
+        var lazyAd = document.createElement('div');
+        lazyAd.id = 'lazy-sponsored';
+        lazyAd.className = 'sponsored-block';
+        lazyAd.textContent = 'Lazy sponsored block';
+        document.body.appendChild(lazyAd);
+
+        var lazyBanner = document.createElement('div');
+        lazyBanner.id = 'lazy-banner';
+        lazyBanner.className = 'ad-banner';
+        lazyBanner.textContent = 'Lazy banner';
+        document.body.appendChild(lazyBanner);
+
+        var legit = document.createElement('div');
+        legit.id = 'lazy-legit';
+        legit.className = 'article-content';
+        legit.textContent = 'Lazy legitimate article about advertising and promotion.';
+        document.body.appendChild(legit);
+      };
+    </script>
+  </body>
+</html>

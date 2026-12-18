@@ -1,0 +1,9 @@
+[Adblock Plus 2.0]
+! Title: OmniShield Cosmetic Fixture
+! Licence: CC0-1.0
+
+##.generic-banner
+example.test##.domain-banner
+example.test,~safe.example.test##.excluded-banner
+example.test#@#.domain-banner
+example.test,other.test##div[data-ad="true"]

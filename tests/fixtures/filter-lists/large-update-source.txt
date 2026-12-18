@@ -1,0 +1,27 @@
+[Adblock Plus 2.0]
+! Title: Large Update Source
+! Licence: CC0-1.0
+/stable/rule-01.js$script
+/stable/rule-02.js$script
+/stable/rule-03.js$script
+/stable/rule-04.js$script
+/stable/rule-05.js$script
+/stable/rule-06.js$script
+/stable/rule-07.js$script
+/stable/rule-08.js$script
+/stable/rule-09.js$script
+/stable/rule-10.js$script
+/stable/rule-11.js$script
+/stable/rule-12.js$script
+/stable/rule-13.js$script
+/stable/rule-14.js$script
+/stable/rule-15.js$script
+/stable/rule-16.js$script
+/stable/rule-17.js$script
+/stable/rule-18.js$script
+/stable/rule-19.js$script
+/stable/rule-20.js$script
+/stable/rule-21.js$script
+/stable/rule-22.js$script
+/stable/rule-23.js$script
+/stable/rule-24.js$script

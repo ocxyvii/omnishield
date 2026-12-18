@@ -1,0 +1,13 @@
+[Adblock Plus 2.0]
+! Title: OmniShield Demo Annoyances List
+! Homepage: https://omnishield.example/filters/annoyances
+! Licence: CC0-1.0
+! Version: 2026.12.1
+! Expires: 7 days
+! Last modified: 2026-12-15
+! Project-owned demonstration rules for annoyances.
+! The cosmetic selector is parsed, normalized, and reported as omitted from the network engine.
+
+/annoyances/overlay.js$script
+/annoyances/notice.js$script,domain=news.example.test
+example.test##.annoying-overlay

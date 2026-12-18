@@ -1,0 +1,14 @@
+[Adblock Plus 2.0]
+! Title: OmniShield Demo Tracking List
+! Homepage: https://omnishield.example/filters/tracking
+! Licence: CC0-1.0
+! Version: 2026.12.1
+! Expires: 7 days
+! Last modified: 2026-12-15
+! Project-owned demonstration rules for the tracking category.
+
+/track/pixel.png$image
+/track/collect.js$script
+||tracker.example.test/track$third-party,script,image
+/tracker-sync.js$script,domain=shop.example.test
+@@/track/collect.js$script,domain=trusted.example.test

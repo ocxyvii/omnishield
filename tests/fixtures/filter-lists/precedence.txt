@@ -1,0 +1,19 @@
+[Adblock Plus 2.0]
+! Title: OmniShield Precedence Fixture
+! Licence: CC0-1.0
+
+! Broad catch-all allow rule. It must not override specific blocks.
+@@*
+! Host-level allow exception for one host.
+@@||tracked.example.test^$script
+! Specific path block for the same host: this must outrank the host-level allow.
+||tracked.example.test/banner.js$script
+! Matching exception for one exact path: it must beat the exact block.
+||blocked.example.test^$script
+@@||blocked.example.test/ok.js$script
+! Important block: it must beat normal exceptions.
+/important-path.js$script,domain=trusted.example.test,important
+@@/important-path.js$script,domain=trusted.example.test
+! Simple block and broad wildcard block.
+/banner.js$script
+*$image

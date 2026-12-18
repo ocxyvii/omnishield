@@ -1,0 +1,16 @@
+[Adblock Plus 2.0]
+! Title: OmniShield Invalid Syntax Fixture
+! Licence: CC0-1.0
+
+||example.test^$script,image,~script
+||example.test^$document
+@@||example.test^$important
+$script
+||example.test^$domain=
+||example.test^$domain=bad domain
+||example.test^$script,,image
+||example.test^$third-party,first-party
+||example.test^$domain=example.test|~example.test
+||*ads$script
+example.test##
+example.test##div:has-text(ad)

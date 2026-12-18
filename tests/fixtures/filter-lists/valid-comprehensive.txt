@@ -1,0 +1,41 @@
+[Adblock Plus 2.0]
+! Title: OmniShield Comprehensive Test List
+! Homepage: https://omnishield.example/fixtures/comprehensive
+! Licence: CC0-1.0
+! Version: 2.0.0
+! Expires: 3 days
+! Last modified: 2026-12-01
+
+! Network blocking rules with anchors, types, party and domains.
+||tracker.example.test^$third-party,script,image
+/ad-banner.js$script,domain=news.example.test|~safe.news.example.test
+||cdn.example.test/pixel$image,important
+/blocked.js$script,domain=allow.example.test
+@@/blocked.js$script,domain=allow.example.test
+/case-sensitive$match-case
+/blocked-font.woff2$font
+/blocked-style.css$stylesheet
+/blocked-video.mp4$media
+/blocked-frame.html$subdocument
+/blocked-object.swf$object
+/xhr-endpoint$xmlhttprequest
+/beacon$ping
+/socket$websocket
+/other-resource$other
+/alias-script$1p,css,xhr,frame
+/redirected.js$script,redirect=noopjs
+/empty-response$redirect=empty
+/denyallow.js$script,denyallow=allowed.example.test
+@@||example.test/allowed^$document
+
+! Regular-expression rule.
+/regex-tracker/[0-9]+\.js/$script
+
+! Duplicate with domain and option order changed.
+/ad-banner.js$script,domain=~safe.news.example.test|news.example.test
+
+! Cosmetic filters.
+##.generic-ad
+example.test##.ad-slot
+example.test,~safe.example.test##.promo
+example.test#@#.ad-slot

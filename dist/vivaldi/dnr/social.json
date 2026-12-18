@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1289154826,
+    "priority": 16,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/social/widget.js",
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 1671965317,
+    "priority": 15,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/social/embed",
+      "initiatorDomains": [
+        "social.example.test"
+      ],
+      "resourceTypes": [
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 1694793230,
+    "priority": 17,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/social/follow.js",
+      "initiatorDomains": [
+        "news.example.test"
+      ],
+      "excludedInitiatorDomains": [
+        "safe.news.example.test"
+      ],
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  }
+]

@@ -1,0 +1,12 @@
+[Adblock Plus 2.0]
+! Title: OmniShield Demo Analytics List
+! Homepage: https://omnishield.example/filters/analytics
+! Licence: CC0-1.0
+! Version: 2026.12.1
+! Expires: 7 days
+! Last modified: 2026-12-15
+! Project-owned demonstration rules for the analytics category.
+
+/analytics/collect.js$script
+/analytics/beacon$ping,xmlhttprequest
+/analytics/session.js$script,third-party

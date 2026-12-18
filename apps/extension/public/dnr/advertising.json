@@ -1,0 +1,129 @@
+[
+  {
+    "id": 267769471,
+    "priority": 17,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "/ad-runtime.js",
+      "initiatorDomains": [
+        "allow.example.test"
+      ],
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 273318636,
+    "priority": 16,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/ad-runtime.js",
+      "initiatorDomains": [
+        "news.example.test"
+      ],
+      "excludedInitiatorDomains": [
+        "safe.news.example.test"
+      ],
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 669651130,
+    "priority": 18,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||ads.example.test/ad-banner",
+      "resourceTypes": [
+        "image"
+      ]
+    }
+  },
+  {
+    "id": 1270546771,
+    "priority": 15,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/ad-runtime.js",
+      "initiatorDomains": [
+        "allow.example.test"
+      ],
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 1770000001,
+    "priority": 20,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||googleads.g.doubleclick.net/pagead/",
+      "initiatorDomains": [
+        "youtube.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "image",
+        "sub_frame",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 1770000002,
+    "priority": 20,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||static.doubleclick.net/instream/ad_status.js",
+      "initiatorDomains": [
+        "youtube.com"
+      ],
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 1904685737,
+    "priority": 14,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/ads/banner.js",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 2011942951,
+    "priority": 15,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/ads/promo.js",
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  }
+]

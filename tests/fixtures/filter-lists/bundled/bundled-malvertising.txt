@@ -1,0 +1,13 @@
+[Adblock Plus 2.0]
+! Title: OmniShield Demo Malvertising List
+! Homepage: https://omnishield.example/filters/malvertising
+! Licence: CC0-1.0
+! Version: 2026.12.1
+! Expires: 7 days
+! Last modified: 2026-12-15
+! Project-owned demonstration rules for malicious advertising infrastructure.
+! This category is separate from ordinary tracking.
+
+/malvertising/redirect.js$script,redirect=noopjs
+||malvertising.example.test/payload$script,important
+/malvertising/popunder.js$script,third-party

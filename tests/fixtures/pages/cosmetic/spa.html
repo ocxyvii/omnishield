@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OmniShield cosmetic SPA test page</title>
+    <style>
+      body { font-family: sans-serif; padding: 16px; }
+    </style>
+  </head>
+  <body>
+    <nav class="site-nav" id="spa-nav"><a href="#home">Home</a></nav>
+    <button id="navigate" type="button">Open sponsored route</button>
+    <div id="app">
+      <div class="ad-slot" id="route-a-ad">Route A ad</div>
+      <article class="article-content" id="route-a-article">
+        Route A article about advertising and promotion.
+      </article>
+    </div>
+    <script>
+      window.goRouteB = function () {
+        history.pushState({}, '', '/cosmetic/spa.html?route=b');
+        document.getElementById('app').innerHTML =
+          '<div class="sponsored-block" id="route-b-ad">Route B sponsored block</div>' +
+          '<article class="article-content" id="route-b-article">' +
+          'Route B legitimate article about sponsored content and advertising.' +
+          '</article>';
+      };
+      document.getElementById('navigate').addEventListener('click', window.goRouteB);
+    </script>
+  </body>
+</html>

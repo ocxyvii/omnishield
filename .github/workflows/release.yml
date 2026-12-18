@@ -1,0 +1,107 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Verify, validate and package release
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # Mandatory release gates. Any failure stops packaging.
+      - name: Lint
+        run: bun run lint
+
+      - name: Type check
+        run: bun run typecheck
+
+      - name: Unit tests
+        run: bun run test:unit
+
+      - name: Integration tests
+        run: bun run test:integration
+
+      - name: Privacy tests
+        run: bun run test:privacy
+
+      - name: Security tests
+        run: bun run test:security
+
+      - name: Browser capability tests
+        run: bun run test:compat:capabilities
+
+      - name: Dependency security check
+        run: bun run audit
+
+      - name: Install Playwright Chromium
+        run: bun x playwright install --with-deps chromium
+
+      - name: Build Chrome extension and run browser tests
+        run: bun run test:browser
+
+      - name: Chromium compatibility test
+        env:
+          BROWSER_TARGET: chrome
+        run: bun x playwright test -c playwright.compat.config.ts tests/browser-compatibility/chromium.spec.ts
+
+      - name: Build release targets (Chrome, Edge, Firefox)
+        run: bun run build:release
+
+      - name: Validate release builds
+        run: bun run validate:builds
+
+      - name: Capture store screenshots
+        run: bun run screenshots
+        continue-on-error: true
+
+      - name: Package validated builds with checksums
+        run: bun run release:package
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: omnishield-release
+          path: |
+            releases/*.zip
+            releases/*.xpi
+            releases/SHA256SUMS.txt
+            releases/release-manifest.json
+            releases/RELEASE_NOTES.md
+            releases/validation.json
+            store-assets/screenshots/
+          if-no-files-found: error
+
+      - name: Publish GitHub release for version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            releases/omnishield-*-chrome.zip \
+            releases/omnishield-*-edge.zip \
+            releases/omnishield-*-firefox.zip \
+            releases/omnishield-*-firefox.xpi \
+            releases/SHA256SUMS.txt \
+            releases/release-manifest.json \
+            releases/RELEASE_NOTES.md \
+            --title "OmniShield ${GITHUB_REF_NAME}" \
+            --notes-file releases/RELEASE_NOTES.md \
+            --verify-tag

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — OmniShield</title>
+  <meta name="description" content="OmniShield privacy policy: local-only storage, no accounts or telemetry, and limited HTTPS filter-list downloads.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">O</span> OmniShield</a>
+    <nav class="links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#downloads">Downloads</a>
+      <a href="docs.html">Docs</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="security.html">Security</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc-body">
+  <div class="eyebrow">Publisher: OmniTrust Africa · Product: OmniShield browser extension</div>
+  <h1>Privacy Policy</h1>
+  <p class="small">Effective date: 2026-12-17 · Version: 0.5.0</p>
+
+  <h2>Summary</h2>
+  <p>OmniShield is a privacy-first browser extension. It runs on your device. It does not require an account, does not collect or sell browsing history, does not include analytics or telemetry, and does not send your browsing data to OmniTrust Africa.</p>
+
+  <h2>Data we collect</h2>
+  <p><strong>We do not collect personal data.</strong> OmniShield has no account system, no cloud sync, no advertising identifier and no remote logging.</p>
+
+  <h2>Data stored on your device</h2>
+  <p>OmniShield stores the following in your browser's local extension storage (<code>chrome.storage.local</code> / <code>browser.storage.local</code>):</p>
+  <ul>
+    <li>Settings: protection toggle, theme, onboarding completion, category switches, privacy controls and site allowlist/pause lists.</li>
+    <li>Diagnostic events: up to 100 recent local events with fixed messages, codes, timestamps and rule metadata. They do not contain page content or full browsing URLs. You can clear them in the dashboard.</li>
+    <li>Filter-list metadata, downloaded filter-list text and the last-known-good copy, plus update history/changelog (up to 50 entries each).</li>
+    <li>Threat-intelligence snapshots, local rule counts and deployment snapshots.</li>
+  </ul>
+  <p>This data stays in your browser profile unless you export settings yourself. It is not encrypted by OmniShield; protect access to your device and browser profile.</p>
+
+  <h2>Network requests</h2>
+  <ol>
+    <li><strong>Filter-list updates.</strong> If you add a filter-list URL, or a bundled/configured list is scheduled for update, the extension sends a <code>GET</code> request to that list URL. Requests omit cookies/credentials, use <code>no-store</code>, have a 15-second timeout and a 2 MB response cap. No browsing data is sent. Scheduled updates run at most every 12 hours per list, with retry backoff from 5 to 240 minutes; while offline they are skipped. You can start a manual check in Updates. Downloads are parsed as data only; downloaded JavaScript is never executed.</li>
+    <li><strong>Threat-intelligence feed updates.</strong> If a threat-feed URL is configured and updated, the same HTTPS-only, credential-free, size-capped fetch rules apply. Bundled snapshots ship with the extension.</li>
+    <li><strong>Browser rule evaluation.</strong> The browser applies declarativeNetRequest rules locally. OmniShield does not see request contents; debug counters, where the browser exposes them, stay local.</li>
+    <li><strong>Web pages you visit.</strong> Pages make their own requests as usual. OmniShield can block or safely redirect matching requests and hide matching page elements locally.</li>
+  </ol>
+  <p>Third-party filter-list and threat-feed servers may receive standard request information such as your IP address and user agent as part of serving the file. Their privacy practices are governed by their own policies. Only add list URLs you trust. OmniShield never sends your browsing history to those servers.</p>
+
+  <h2>Permissions and why they are needed</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Permission</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>storage</code></td><td>Save settings, allowlist, diagnostics, filter lists and update state locally.</td></tr>
+        <tr><td><code>tabs</code></td><td>Read the active tab address and title to show current-site status and update the toolbar badge.</td></tr>
+        <tr><td><code>alarms</code></td><td>Run the periodic filter update check that wakes the worker to test the 12-hour schedule and retry times.</td></tr>
+        <tr><td><code>declarativeNetRequest</code></td><td>Apply compiled blocking, exception and safe redirect rules and verify or roll back deployments.</td></tr>
+        <tr><td><code>declarativeNetRequestFeedback</code></td><td>Show real current-tab and session blocked-request counters in developer-mode builds where the browser exposes match feedback.</td></tr>
+        <tr><td><code>host_permissions</code> on <code>http://*/*</code>, <code>https://*/*</code></td><td>Apply declarativeNetRequest blocking and safe redirect transforms. Tracking-parameter removal needs host access in Chromium.</td></tr>
+        <tr><td><code>optional_host_permissions</code></td><td>Request one origin when you add a filter-list URL.</td></tr>
+        <tr><td>Content script on http/https pages</td><td>Apply safety-guarded cosmetic hiding, restore elements when disabled and run read-only YouTube diagnostics. No page text leaves the browser.</td></tr>
+        <tr><td>Web accessible <code>redirect/*</code></td><td>Local safe redirect targets: <code>noop.js</code>, <code>noop.txt</code>, <code>noop.html</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>No <code>cookies</code>, <code>history</code>, <code>bookmarks</code>, <code>downloads</code>, <code>identity</code>, <code>management</code>, <code>nativeMessaging</code>, <code>webRequest</code> or <code>scripting</code> permission is requested.</p>
+
+  <h2>Data sharing and sale</h2>
+  <p>We do not sell, rent, share or transfer your data. We do not use data for advertising, profiling or credit decisions.</p>
+
+  <h2>Data retention and deletion</h2>
+  <p>Local data remains until you remove it. You can clear diagnostics in the dashboard, remove filter lists, reset settings or uninstall the extension. Uninstalling removes extension storage through your browser. Exported settings files are controlled by you.</p>
+
+  <h2>Children</h2>
+  <p>OmniShield is a general-purpose privacy tool and is not directed to children under 13. We do not knowingly collect data from anyone.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>We will update this policy and its effective date when behavior changes. Material changes will be noted in release notes. Continued use after an update means you accept the updated policy.</p>
+
+  <h2>Contact</h2>
+  <p>Privacy: <a href="mailto:privacy@omnitrust.africa">privacy@omnitrust.africa</a><br>
+  Support: <a href="mailto:support@omnitrust.africa">support@omnitrust.africa</a><br>
+  Security: <a href="mailto:security@omnitrust.africa">security@omnitrust.africa</a></p>
+  <p>Do not include passwords, private browsing data or other sensitive information in emails.</p>
+</main>
+
+<footer class="site"><div class="wrap foot"><div>© 2026 OmniTrust Africa · OmniShield 0.5.0</div><div><a href="index.html">Home</a> · <a href="security.html">Security</a> · <a href="docs.html">Docs</a></div></div></footer>
+</body>
+</html>

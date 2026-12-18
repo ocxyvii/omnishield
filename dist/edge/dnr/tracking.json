@@ -1,0 +1,75 @@
+[
+  {
+    "id": 272690520,
+    "priority": 18,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "/track/collect.js",
+      "initiatorDomains": [
+        "trusted.example.test"
+      ],
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 514096391,
+    "priority": 16,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/tracker-sync.js",
+      "initiatorDomains": [
+        "shop.example.test"
+      ],
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 1583514254,
+    "priority": 15,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/track/pixel.png",
+      "resourceTypes": [
+        "image"
+      ]
+    }
+  },
+  {
+    "id": 1613083799,
+    "priority": 19,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||tracker.example.test/track",
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "image",
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 1658684286,
+    "priority": 15,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/track/collect.js",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  }
+]

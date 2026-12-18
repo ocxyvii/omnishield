@@ -1,0 +1,4 @@
+[Adblock Plus 2.0]
+! Title: Short Truncated Update
+! Licence: CC0-1.0
+/only-one-rule.js$script

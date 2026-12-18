@@ -1,0 +1,31 @@
+[
+  {
+    "id": 1960840183,
+    "priority": 15,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/annoyances/overlay.js",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 2117465232,
+    "priority": 16,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/annoyances/notice.js",
+      "initiatorDomains": [
+        "news.example.test"
+      ],
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  }
+]

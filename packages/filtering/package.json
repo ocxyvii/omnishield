@@ -1,0 +1,17 @@
+{
+  "name": "@omnishield/filtering",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./dom-runtime": "./dom-runtime/index.ts"
+  },
+  "dependencies": {
+    "@omnishield/core": "workspace:*",
+    "@omnishield/privacy": "workspace:*",
+    "@omnishield/shared": "workspace:*",
+    "@omnishield/storage": "workspace:*",
+    "@omnishield/youtube-protection": "workspace:*"
+  }
+}

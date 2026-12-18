@@ -1,0 +1,37 @@
+{
+  "name": "@omnishield/extension",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "build:chrome": "wxt build -b chrome",
+    "build:firefox": "wxt build -b firefox",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "postinstall": "wxt prepare"
+  },
+  "dependencies": {
+    "@omnishield/browser-adapters": "workspace:*",
+    "@omnishield/core": "workspace:*",
+    "@omnishield/diagnostics": "workspace:*",
+    "@omnishield/filtering": "workspace:*",
+    "@omnishield/privacy": "workspace:*",
+    "@omnishield/shared": "workspace:*",
+    "@omnishield/threat-intelligence": "workspace:*",
+    "@omnishield/storage": "workspace:*",
+    "@omnishield/youtube-protection": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/chrome": "0.3.10",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@wxt-dev/module-react": "1.2.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "wxt": "0.21.5"
+  }
+}

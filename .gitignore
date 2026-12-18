@@ -1,0 +1,23 @@
+# Freebuff local metadata
+.freebuff/
+
+# Dependencies
+node_modules/
+
+# WXT generated and build output
+.wxt/
+.output/
+apps/extension/.output/
+apps/extension/.wxt/
+_metadata/
+
+# Tests and reports
+playwright-report/
+test-results/
+coverage/
+*.tsbuildinfo
+
+# Local environment and OS files
+.env
+.env.*
+.DS_Store

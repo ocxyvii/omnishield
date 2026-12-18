@@ -1,0 +1,43 @@
+[
+  {
+    "id": 926712208,
+    "priority": 15,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/analytics/beacon",
+      "resourceTypes": [
+        "ping",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 1297854750,
+    "priority": 16,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/analytics/session.js",
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 1701160567,
+    "priority": 15,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/analytics/collect.js",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  }
+]

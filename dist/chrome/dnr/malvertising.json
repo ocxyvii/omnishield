@@ -1,0 +1,45 @@
+[
+  {
+    "id": 1628130008,
+    "priority": 109,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||malvertising.example.test/payload",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 1834406483,
+    "priority": 16,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/malvertising/popunder.js",
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 2138262871,
+    "priority": 15,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/redirect/noop.js"
+      }
+    },
+    "condition": {
+      "urlFilter": "/malvertising/redirect.js",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  }
+]

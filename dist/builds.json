@@ -1,0 +1,26 @@
+{
+  "generatedBy": "scripts/build-browser.ts",
+  "targets": [
+    {
+      "target": "chrome",
+      "output": "dist/chrome",
+      "manifestVersion": 3,
+      "sha256": "4f3132188e820032052a12aaaa160e520043db9391ed4c44ab415fd08e16c1a0",
+      "files": 32
+    },
+    {
+      "target": "edge",
+      "output": "dist/edge",
+      "manifestVersion": 3,
+      "sha256": "d90201a64c79ae686a997ada014f670c785b4960a45803a9aba53c0a36a48282",
+      "files": 32
+    },
+    {
+      "target": "firefox",
+      "output": "dist/firefox",
+      "manifestVersion": 3,
+      "sha256": "825e5cd04e715c030dce17f69f2c0a5e6277a1c3dea167bb671df70b9b8396bd",
+      "files": 32
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Reporting — OmniShield</title>
+  <meta name="description" content="How to report a security issue in OmniShield, scope, current security posture and limits.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">O</span> OmniShield</a>
+    <nav class="links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#downloads">Downloads</a>
+      <a href="docs.html">Docs</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="security.html">Security</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc-body">
+  <div class="eyebrow">Status: active for OmniShield 0.5.0 · Date: 2026-12-17</div>
+  <h1>Security Reporting</h1>
+
+  <h2>Contact</h2>
+  <p>Report suspected security vulnerabilities to <strong><a href="mailto:security@omnitrust.africa">security@omnitrust.africa</a></strong>.</p>
+  <p>Please do not open a public issue for an unpatched vulnerability. Encrypt sensitive details if you can, and send only the minimum information needed in the first email.</p>
+
+  <h2>What to include</h2>
+  <ul>
+    <li>Extension version (shown in the extension pages or manifest) and browser/version.</li>
+    <li>Operating system.</li>
+    <li>A clear description of the issue and the affected component: filter list parsing, URL retrieval, message handling, permissions, privacy, update service and so on.</li>
+    <li>Reproduction steps or a minimal proof of concept that does not harm others or expose real user data.</li>
+    <li>Impact assessment and whether you plan to disclose publicly.</li>
+  </ul>
+
+  <h2>Scope</h2>
+  <p><strong>In scope:</strong></p>
+  <ul>
+    <li>The OmniShield extension builds and source code.</li>
+    <li>Filter-list and threat-feed download, validation and deployment code.</li>
+    <li>Message validation, sender checks and permission handling.</li>
+    <li>Privacy behavior and claims in the extension UI, website and store listing.</li>
+    <li>Release scripts and CI configuration.</li>
+  </ul>
+  <p><strong>Out of scope:</strong></p>
+  <ul>
+    <li>Vulnerabilities in browsers, operating systems or third-party websites.</li>
+    <li>Issues that require an already compromised device, browser profile or malicious extension with equivalent privileges.</li>
+    <li>Missing security headers on unrelated third-party sites linked from this website.</li>
+    <li>Automated scanner output without demonstrated impact.</li>
+  </ul>
+
+  <h2>Current security posture</h2>
+  <div class="warnbox">
+    <strong>No independent external security audit or penetration test has been performed.</strong> Internal review findings are recorded in the repository files <code>docs/security/security-audit.md</code> and <code>docs/security/remediation-report.md</code>. No bug bounty or payment program is offered.
+  </div>
+  <ul>
+    <li>Supported version: 0.5.x. Older builds may not receive security fixes.</li>
+    <li>High and Critical findings block release under the release gates in <code>docs/release/release-process.md</code> until fixed and verified.</li>
+    <li>Internal review fixed: HTTP subscription downgrade and HTTPS-to-HTTP redirects, uncapped download bodies, prototype-like subscription IDs/state keys, content-script access to the privileged handler, and missing content-script sender ID check.</li>
+    <li>Downloaded filter lists and threat feeds must use HTTPS (loopback HTTP is allowed for local tests), reject credentials, validate the final response URL, cap downloads at 2 MB and are parsed as data only. Remote JavaScript is never executed.</li>
+    <li>Manifest permissions: <code>storage</code>, <code>tabs</code>, <code>alarms</code>, <code>declarativeNetRequest</code>, <code>declarativeNetRequestFeedback</code>, host permissions and content script on http/https. No cookies, webRequest, scripting, history, identity or downloads permission.</li>
+    <li>Dependency audit at release preparation: 0 vulnerabilities in 197 packages.</li>
+  </ul>
+
+  <h2>Handling process</h2>
+  <ol>
+    <li>Acknowledge receipt within 3 business days on a best-effort basis.</li>
+    <li>Triage severity and request details if needed.</li>
+    <li>Develop and test a fix, then release a patched version and advisory where appropriate.</li>
+    <li>Credit reporters who request it unless they prefer to stay anonymous.</li>
+  </ol>
+  <p>Do not test against other users, do not access data you do not own, and do not run denial-of-service attacks. Stop testing if you encounter user data and report it.</p>
+</main>
+
+<footer class="site"><div class="wrap foot"><div>© 2026 OmniTrust Africa · OmniShield 0.5.0</div><div><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="docs.html">Docs</a></div></div></footer>
+</body>
+</html>

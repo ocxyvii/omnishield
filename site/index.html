@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OmniShield — Privacy-first browser protection by OmniTrust Africa</title>
+  <meta name="description" content="OmniShield is a local, privacy-first browser extension with declarativeNetRequest filtering, safe cosmetic hiding, reliable filter updates and transparent limits.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">O</span> OmniShield</a>
+    <nav class="links" aria-label="Main navigation">
+      <a href="#overview">Overview</a>
+      <a href="#features">Features</a>
+      <a href="#compatibility">Compatibility</a>
+      <a href="#install">Install</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#releases">Releases</a>
+      <a href="docs.html">Docs</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="security.html">Security</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow">OmniTrust Africa · Version 0.5.0</div>
+    <h1>Quiet protection that stays on your device.</h1>
+    <p class="lead">OmniShield is a privacy-first browser extension built on Manifest V3. It blocks matching network requests, hides selected page elements with safety guards, removes known tracking parameters, and keeps a last-known-good filter configuration if an update fails. No account. No telemetry. No remote code.</p>
+    <div class="actions">
+      <a class="btn primary" href="#downloads">View downloads</a>
+      <a class="btn" href="docs.html">Read documentation</a>
+      <a class="btn" href="#install">Installation steps</a>
+    </div>
+    <div class="status-line">
+      <span class="badge warn">Controlled release preparation</span>
+      <span class="badge ok">Validated Chrome, Edge and Firefox builds</span>
+      <span class="badge warn">Not yet approved in any store</span>
+    </div>
+    <p class="small">Store status: prepared, not submitted. No approval or publication is claimed.</p>
+  </div>
+
+  <section id="overview" class="no-border">
+    <div class="wrap">
+      <div class="kicker">Product overview</div>
+      <h2>What OmniShield does</h2>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Local filtering engine</h3>
+          <p>Parses filter lists, removes duplicates and unsupported rules, compiles browser rules, checks capacity, deploys, verifies and rolls back on failure. Bundled CC0 demo lists deploy as static rulesets; URL lists and custom rules deploy as dynamic rules.</p>
+        </div>
+        <div class="card">
+          <h3>Privacy controls</h3>
+          <p>Category switches for advertising, tracking, analytics, malvertising, annoyances and social widgets. Safe tracking-parameter removal keeps functional parameters and URL fragments. Per-site pause and allowlist controls are shared between popup and dashboard.</p>
+        </div>
+        <div class="card">
+          <h3>Reliable updates</h3>
+          <p>Checks every 12 hours, retries with backoff from 5 to 240 minutes, skips network calls while offline, supports manual checks, and records history and changelog. Failed updates restore or keep the last-known-good list and rules.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="kicker">Features</div>
+      <h2>Built for clear behavior and honest limits</h2>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Network blocking and safe redirects</h3>
+          <ul>
+            <li>Static bundled rulesets for six categories</li>
+            <li>Dynamic rules for URL lists, imports and custom rules</li>
+            <li>Safe local redirect targets only</li>
+            <li>Real blocked-request counters where the browser exposes feedback</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Cosmetic page filtering</h3>
+          <ul>
+            <li>Compile-time selector safety checks</li>
+            <li>Guards for page landmarks, visibility and geometry</li>
+            <li>Restores hidden elements when rules or toggles change</li>
+            <li>Per-site toggle and temporary exception</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>YouTube protection, narrowly scoped</h3>
+          <ul>
+            <li>Two observed ad-request rules and platform ad containers</li>
+            <li>Read-only player state and error diagnostics</li>
+            <li>Creator sponsorship labels are reported, not removed</li>
+            <li>In-stream video ads are not blocked</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Filter update service</h3>
+          <ul>
+            <li>HTTPS-only downloads (loopback HTTP for tests)</li>
+            <li>15-second timeout and 2 MB streaming cap</li>
+            <li>HTTP 304, version and content comparison</li>
+            <li>History of all 12 update steps and changelog</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Transparent dashboard</h3>
+          <ul>
+            <li>Overview, protection, websites, filter lists, diagnostics and settings</li>
+            <li>Local diagnostics capped at 100 events</li>
+            <li>Export/import settings and confirmed reset</li>
+            <li>Settings stored in the browser profile</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Privacy by design</h3>
+          <ul>
+            <li>No accounts, analytics, telemetry or remote logging</li>
+            <li>No browsing-history upload or sale</li>
+            <li>Downloaded filter text parsed as data only</li>
+            <li>No remote JavaScript execution</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note" style="margin-top:18px">OmniShield is not a full uBlock Origin or Adblock Plus replacement. Unsupported filter syntax is reported in diagnostics and is not installed. Safari is not built.</p>
+    </div>
+  </section>
+
+  <section id="compatibility">
+    <div class="wrap">
+      <div class="kicker">Browser compatibility</div>
+      <h2>What is verified and what is not</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Browser target</th><th>Build</th><th>Runtime status</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Chrome / Chromium</td><td><code>dist/chrome/</code></td><td><span class="badge ok">Verified in Chromium 148</span></td><td>Installed branded Chrome 150 ignores command-line side-loading; test build uses Playwright Chromium 148.0.7778.96. Manual developer-mode load is supported.</td></tr>
+            <tr><td>Brave</td><td><code>dist/brave/</code></td><td><span class="badge ok">Verified in Brave 150</span></td><td>Tested with installed Brave 150.1.92.144 in headless mode. Brave Shields were not changed.</td></tr>
+            <tr><td>Microsoft Edge</td><td><code>dist/edge/</code></td><td><span class="badge warn">Build validated; runtime unverified</span></td><td>Edge is not installed on the test machine. Do not claim runtime support until tested in Edge.</td></tr>
+            <tr><td>Firefox 140+</td><td><code>dist/firefox/</code></td><td><span class="badge ok">Verified on Playwright Firefox 150.0.2 (Stage 7)</span></td><td>Temporary MV3 add-on. Rule-match counters show Unavailable. Stage 9 re-run blocked: geckodriver absent. Store signing not done.</td></tr>
+            <tr><td>Opera</td><td><code>dist/opera/</code></td><td><span class="badge warn">Build validated; runtime unverified</span></td><td>Not installed on the test machine.</td></tr>
+            <tr><td>Vivaldi</td><td><code>dist/vivaldi/</code></td><td><span class="badge warn">Build validated; runtime unverified</span></td><td>Not installed on the test machine.</td></tr>
+            <tr><td>Safari</td><td>Not built</td><td><span class="badge">Not available</span></td><td>Needs a separate Safari Web Extension port and Xcode tooling.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:12px">See the repository cross-browser report for exact versions, commands and evidence. Builds for Edge, Opera and Vivaldi are deterministic and manifest-validated only.</p>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <div class="kicker">Installation</div>
+      <h2>Load a validated build</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Chrome / Chromium (unpacked)</h3>
+          <ol>
+            <li>Open <code>chrome://extensions</code> and turn on Developer mode.</li>
+            <li>Click <strong>Load unpacked</strong>.</li>
+            <li>Select <code>dist/chrome</code> (or extract the Chrome ZIP and select that folder).</li>
+            <li>The onboarding page opens. Pin OmniShield if needed.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Microsoft Edge (unpacked)</h3>
+          <ol>
+            <li>Open <code>edge://extensions</code> and turn on Developer mode.</li>
+            <li>Click <strong>Load unpacked</strong>.</li>
+            <li>Select <code>dist/edge</code> (or the extracted Edge ZIP folder).</li>
+            <li>Edge runtime is not yet verified on a real Edge browser.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Firefox (temporary add-on)</h3>
+          <ol>
+            <li>Open <code>about:debugging#/runtime/this-firefox</code>.</li>
+            <li>Click <strong>Load Temporary Add-on</strong>.</li>
+            <li>Select <code>dist/firefox/manifest.json</code>.</li>
+            <li>Grant site access for content scripts if Firefox asks.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Build from source</h3>
+          <p>Requires Bun 1.4.2.</p>
+<pre><code>bun install --frozen-lockfile
+bun run lint
+bun run typecheck
+bun run test
+bun run build:release
+bun run validate:builds
+bun run release:package</code></pre>
+          <p class="small">Full instructions: <a href="docs.html">documentation</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="downloads">
+    <div class="wrap">
+      <div class="kicker">Downloads</div>
+      <h2>OmniShield 0.5.0 packages</h2>
+      <p class="lead">Only builds validated by <code>validate:builds</code> are packaged. Every ZIP has <code>manifest.json</code> at its root. Verify hashes with <a href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Package</th><th>Browser / store</th><th>Source build</th><th>File</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Chrome</td><td>Chrome Web Store</td><td><code>dist/chrome/</code></td><td><a href="downloads/omnishield-0.5.0-chrome.zip">omnishield-0.5.0-chrome.zip</a></td></tr>
+            <tr><td>Edge</td><td>Microsoft Edge Add-ons</td><td><code>dist/edge/</code></td><td><a href="downloads/omnishield-0.5.0-edge.zip">omnishield-0.5.0-edge.zip</a></td></tr>
+            <tr><td>Firefox</td><td>Firefox Add-ons (AMO)</td><td><code>dist/firefox/</code></td><td><a href="downloads/omnishield-0.5.0-firefox.zip">omnishield-0.5.0-firefox.zip</a> (<a href="downloads/omnishield-0.5.0-firefox.xpi">.xpi</a> identical copy)</td></tr>
+            <tr><td>Checksums</td><td>All packages</td><td>—</td><td><a href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a></td></tr>
+            <tr><td>Release notes</td><td>Version 0.5.0</td><td>—</td><td><a href="downloads/RELEASE_NOTES.md">RELEASE_NOTES.md</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="warnbox" style="margin-top:16px">Storage status: <strong>Prepared — not submitted</strong> to Chrome Web Store, Firefox Add-ons or Microsoft Edge Add-ons. No store has approved or published OmniShield. These files are validated builds for review and testing.</p>
+      <p class="small">If download links are not populated in a fresh checkout, run <code>bun run release:build</code> (which validates and copies packages into <code>site/downloads/</code>). GitHub Pages deployment copies files from <code>releases/</code>.</p>
+    </div>
+  </section>
+
+  <section id="releases">
+    <div class="wrap">
+      <div class="kicker">Release history</div>
+      <h2>Version history</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Version</th><th>Date</th><th>Highlights</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>0.5.0</strong></td>
+              <td>2026-12-17</td>
+              <td>Filter update service with schedule, backoff, offline skip, last-known-good rollback, history and changelog; release validation, CI gates, packaged artifacts, website and store preparation; Stage 8 benchmark and security audit docs.</td>
+              <td><span class="badge warn">Prepared, not submitted</span></td>
+            </tr>
+            <tr>
+              <td><strong>0.4.0</strong></td>
+              <td>2026-12-16</td>
+              <td>Cross-browser adapter layer and deterministic builds for Chrome, Edge, Brave, Opera, Vivaldi and Firefox; complete control centre UI.</td>
+              <td><span class="badge">Superseded</span></td>
+            </tr>
+            <tr>
+              <td>Earlier stages</td>
+              <td>2026-12</td>
+              <td>Filter parser/compiler/deployment pipeline, cosmetic filtering, YouTube protection, privacy controls and local diagnostics.</td>
+              <td><span class="badge">Development history</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:10px">Full notes: <a href="downloads/RELEASE_NOTES.md">0.5.0 release notes</a>. Repository changelog: <code>CHANGELOG.md</code>.</p>
+    </div>
+  </section>
+
+  <section id="docs">
+    <div class="wrap">
+      <div class="kicker">Documentation</div>
+      <h2>Read before you install or report</h2>
+      <div class="grid cols-3">
+        <div class="card"><h3><a href="docs.html">Documentation hub</a></h3><p>Installation, permissions, filter updates, tests, architecture summary and support.</p></div>
+        <div class="card"><h3><a href="privacy.html">Privacy policy</a></h3><p>What stays on your device, when network requests happen and what is never collected.</p></div>
+        <div class="card"><h3><a href="security.html">Security reporting</a></h3><p>How to report a vulnerability, scope, current posture and honest limits.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="kicker">Contact</div>
+      <h2>Talk to OmniTrust Africa</h2>
+      <div class="grid cols-3">
+        <div class="card"><h3>Support</h3><p><a href="mailto:support@omnitrust.africa">support@omnitrust.africa</a></p><p>Installation, filter lists, false positives and general questions.</p></div>
+        <div class="card"><h3>Security</h3><p><a href="mailto:security@omnitrust.africa">security@omnitrust.africa</a></p><p>Report vulnerabilities privately. See <a href="security.html">security reporting</a>.</p></div>
+        <div class="card"><h3>Privacy</h3><p><a href="mailto:privacy@omnitrust.africa">privacy@omnitrust.africa</a></p><p>Questions about the privacy policy or local data.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>© 2026 OmniTrust Africa · OmniShield 0.5.0</div>
+    <div><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="docs.html">Docs</a> · <a href="mailto:support@omnitrust.africa">Support</a></div>
+  </div>
+  <div class="wrap small" style="margin-top:10px">OmniShield runs locally and makes no claim of store approval, external security certification or complete ad blocking.</div>
+</footer>
+</body>
+</html>

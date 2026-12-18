@@ -1,0 +1,12 @@
+[Adblock Plus 2.0]
+! Title: OmniShield Demo Social List
+! Homepage: https://omnishield.example/filters/social
+! Licence: CC0-1.0
+! Version: 2026.12.1
+! Expires: 7 days
+! Last modified: 2026-12-15
+! Project-owned demonstration rules for social widgets.
+
+/social/widget.js$script,third-party
+/social/embed$subdocument,domain=social.example.test
+/social/follow.js$script,domain=news.example.test|~safe.news.example.test

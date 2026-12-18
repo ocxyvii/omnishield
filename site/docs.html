@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — OmniShield</title>
+  <meta name="description" content="OmniShield documentation: installation, permissions, filter updates, release process, testing evidence and support.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">O</span> OmniShield</a>
+    <nav class="links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#compatibility">Compatibility</a>
+      <a href="index.html#downloads">Downloads</a>
+      <a href="docs.html">Docs</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="security.html">Security</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc-body">
+  <div class="eyebrow">OmniShield 0.5.0 · Documentation</div>
+  <h1>Documentation</h1>
+  <p>This page summarizes the key guides. Full source documents are in the project repository under <code>docs/</code>.</p>
+
+  <h2>Installation</h2>
+  <p>Build and validate from source with Bun 1.4.2:</p>
+<pre><code>bun install --frozen-lockfile
+bun run lint
+bun run typecheck
+bun run test
+bun run build:release
+bun run validate:builds
+bun run release:package</code></pre>
+  <p>Build outputs: <code>dist/chrome/</code>, <code>dist/edge/</code>, <code>dist/firefox/</code>. Validated packages: <code>releases/omnishield-0.5.0-chrome.zip</code>, <code>releases/omnishield-0.5.0-edge.zip</code>, <code>releases/omnishield-0.5.0-firefox.zip</code> (and <code>.xpi</code>).</p>
+  <ul>
+    <li><strong>Chrome/Chromium:</strong> open <code>chrome://extensions</code>, enable Developer mode, choose Load unpacked, select <code>dist/chrome</code>.</li>
+    <li><strong>Edge:</strong> open <code>edge://extensions</code>, enable Developer mode, choose Load unpacked, select <code>dist/edge</code>. Runtime is unverified on branded Edge.</li>
+    <li><strong>Firefox 140+:</strong> open <code>about:debugging#/runtime/this-firefox</code>, Load Temporary Add-on, select <code>dist/firefox/manifest.json</code>. Grant site access if asked. Store signing is not done.</li>
+  </ul>
+  <p>Full guide: <code>docs/user/installation.md</code> in the repository.</p>
+
+  <h2>Permissions</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Permission</th><th>Why OmniShield needs it</th></tr></thead>
+      <tbody>
+        <tr><td><code>storage</code></td><td>Save settings, allowlist, diagnostics, filter lists and update history locally.</td></tr>
+        <tr><td><code>tabs</code></td><td>Show current-site status and update the toolbar badge.</td></tr>
+        <tr><td><code>alarms</code></td><td>Run the periodic check that wakes the worker to test the 12-hour update schedule and retry backoff.</td></tr>
+        <tr><td><code>declarativeNetRequest</code></td><td>Apply, verify and roll back blocking and safe redirect rules.</td></tr>
+        <tr><td><code>declarativeNetRequestFeedback</code></td><td>Show local blocked-request counters where the browser exposes debug feedback.</td></tr>
+        <tr><td>Host permissions on <code>http://*/*</code>, <code>https://*/*</code></td><td>Needed for declarativeNetRequest redirect transforms and blocking scope.</td></tr>
+        <tr><td>Optional host permissions</td><td>Request one list server origin when the user adds a URL list.</td></tr>
+        <tr><td>Content script on http/https</td><td>Safety-guarded cosmetic hiding, restore behavior and read-only YouTube diagnostics.</td></tr>
+        <tr><td>Web accessible <code>redirect/*</code></td><td>Local no-op redirect targets only.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>No cookies, history, bookmarks, downloads, identity, webRequest or scripting permission. No remote code.</p>
+
+  <h2>Filter update service</h2>
+  <p>Each update runs 12 recorded steps: check schedule, retrieve, validate response, check integrity/format, parse rules, detect duplicates/unsupported rules, compile, validate browser capacity, deploy, verify deployment, preserve/restore previous configuration and record the result.</p>
+  <ul>
+    <li>Schedule: every 12 hours per URL list. A 5-minute browser alarm checks whether a check or retry is due.</li>
+    <li>Retry backoff: 5, 10, 20, 40, 80, 160, then 240 minutes.</li>
+    <li>Network: HTTPS only (loopback HTTP for local tests), credentials omitted, 15-second timeout, 2 MB cap, HTTP 304 and content/version comparison.</li>
+    <li>Failure: the previous list content, metadata and installed rules stay active. A failed deployment restores the previous content snapshot and rules.</li>
+    <li>Manual check: <strong>Check for updates now</strong> in Updates. History shows all steps; changelog shows applied changes.</li>
+    <li>Core blocking: bundled static rulesets continue to block when the update source is unavailable or the browser is offline.</li>
+  </ul>
+
+  <h2>Release process and gates</h2>
+  <p>Release is blocked if the extension does not install, critical tests fail, blocking is simulated, an unresolved critical YouTube playback regression exists, High-severity security issues remain open, privacy disclosures are inaccurate, compatibility claims are unverified, or updates can destroy the last-known-good configuration.</p>
+  <p>CI workflows: <code>.github/workflows/ci.yml</code>, <code>release.yml</code> and <code>pages.yml</code>. Only builds validated by <code>validate:builds</code> are packaged. Full details: <code>docs/release/release-process.md</code>.</p>
+
+  <h2>Store submission status</h2>
+  <p><strong>Prepared — not submitted.</strong> Listing copy, permission justifications, privacy disclosures, testing notes, icons and screenshots are in <code>docs/release/store-submission-checklist.md</code> and <code>store-assets/</code>. No store approval or publication is claimed.</p>
+
+  <h2>Testing and known limits</h2>
+  <ul>
+    <li>Chrome/Chromium and Brave runtime tests passed on tested versions. Firefox passed in Stage 7 with a temporary add-on on Playwright Firefox 150.0.2; Stage 9 re-run was blocked by missing geckodriver. Edge, Opera and Vivaldi builds are manifest-validated only; runtime unverified.</li>
+    <li>Firefox does not expose rule-match debug feedback, so counters show Unavailable.</li>
+    <li>YouTube in-stream ads and creator sponsorships are not blocked. Only narrow observed ad requests and platform ad containers are handled.</li>
+    <li>Not a full uBlock Origin or Adblock Plus replacement; unsupported syntax is rejected with diagnostics.</li>
+    <li>No independent external security audit. See <a href="security.html">security reporting</a>.</li>
+    <li>Benchmark evidence: <code>docs/testing/benchmark-results.json</code> and reports under <code>docs/testing/</code>.</li>
+  </ul>
+
+  <h2>Support</h2>
+  <p>Support: <a href="mailto:support@omnitrust.africa">support@omnitrust.africa</a> · Security: <a href="mailto:security@omnitrust.africa">security@omnitrust.africa</a> · Privacy: <a href="mailto:privacy@omnitrust.africa">privacy@omnitrust.africa</a></p>
+  <p><a href="index.html#downloads">Downloads</a> · <a href="index.html#releases">Release history</a></p>
+</main>
+
+<footer class="site"><div class="wrap foot"><div>© 2026 OmniTrust Africa · OmniShield 0.5.0</div><div><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a></div></div></footer>
+</body>
+</html>

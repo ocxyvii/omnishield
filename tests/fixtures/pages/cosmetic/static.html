@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OmniShield cosmetic static test page</title>
+    <style>
+      body { font-family: sans-serif; margin: 0; padding: 16px; }
+      nav { display: flex; gap: 12px; align-items: center; padding: 8px; border-bottom: 1px solid #ddd; }
+      .video-player { position: relative; width: 320px; height: 180px; background: #111; color: #fff; }
+      .ad-overlay { position: absolute; top: 0; left: 0; right: 0; padding: 4px; background: #f00; }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#home" id="nav-home">Home</a>
+        <a href="#articles" id="nav-articles">Articles</a>
+      </nav>
+    </header>
+
+    <form class="search-form" id="search-form" role="search">
+      <label for="search">Search</label>
+      <input id="search" name="q" type="search" placeholder="Search site" />
+    </form>
+
+    <button class="account-button" id="account-button" type="button">Account</button>
+
+    <main>
+      <div class="ad-slot" id="static-ad-slot">Static ad slot</div>
+      <div class="ad-banner" id="static-ad-banner"><a href="#promo">Promo</a></div>
+      <div data-ad-slot="top" id="static-data-ad-slot">Data ad slot</div>
+      <div class="sponsored-block" id="static-sponsored-block">Sponsored block</div>
+      <div class="custom-sponsored-box" id="custom-sponsored-box">Custom sponsored box</div>
+
+      <article class="article-content" id="legit-article">
+        <h1>How advertising, sponsored content and promotion work</h1>
+        <p id="legit-copy">
+          This legitimate article mentions advertising, ads, sponsored stories and promotion.
+          It must stay visible because OmniShield does not hide elements by matching words in text.
+        </p>
+        <div class="advertising-mention" id="legit-advertising-mention">
+          Advertising is a normal part of many publications.
+        </div>
+        <div class="content" id="legit-content">Legitimate article content block.</div>
+        <section class="promotion-info" id="legit-promotion-info">
+          Promotion policy information for readers.
+        </section>
+      </article>
+
+      <div class="video-player" id="legit-video-player">
+        <video id="legit-video" controls muted playsinline></video>
+        <div class="ad-overlay" id="video-ad-overlay">Video ad overlay</div>
+      </div>
+    </main>
+  </body>
+</html>

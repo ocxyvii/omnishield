@@ -1,0 +1,24 @@
+[Adblock Plus 2.0]
+! Title: OmniShield Demo Advertising List
+! Homepage: https://omnishield.example/filters/advertising
+! Licence: CC0-1.0
+! Version: 2026.12.1
+! Expires: 7 days
+! Last modified: 2026-12-15
+! Project-owned demonstration rules for the OmniShield advertising category.
+
+! Basic network blocking rules for advertising paths.
+/ads/banner.js$script
+/ads/promo.js$script,third-party
+||ads.example.test/ad-banner$image
+/ad-runtime.js$script,domain=news.example.test|~safe.news.example.test
+
+! Site-specific exception for an allowlisted demonstration publisher.
+/ad-runtime.js$script,domain=allow.example.test
+@@/ad-runtime.js$script,domain=allow.example.test
+
+! Supported cosmetic selectors. Generic selectors need an ad-specific hook.
+##.ad-slot
+##.ad-banner
+##[data-ad-slot]
+##.sponsored-block

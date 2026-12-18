@@ -1,0 +1,29 @@
+[Adblock Plus 2.0]
+! Title: OmniShield Unsupported Options Fixture
+! Licence: CC0-1.0
+
+! These lines must stay visible as diagnostics instead of being dropped.
+/one.js$badfilter,script
+/two.js$csp=script-src 'none'
+/two.js$header=set
+/two.js$removeparam=tracking
+/two.js$redirect=https://evil.example/script.js
+/two.js$redirect=noopjs:5
+/two.js$redirect=evil.js
+/three.js$popup
+/four.js$generichide
+example.test#%#//scriptlet('abort')
+example.test#?#div:has-text(ad)
+example.test##div { display: none }
+example.test#$#log hello
+example.test##div:has-text(ad)
+!#include other.txt
+||example.*^
+||example.test^$script,denyallow=~allowed.example.test
+||example.test^$script,domainmark=foo
+/five.js$~document
+@@/six.js$redirect=noopjs
+/lookahead/(?=foo)bar/$script
+/backref/(foo)\1/$script
+/invalid/(foo/$script
+/fine.js$unknown-flag

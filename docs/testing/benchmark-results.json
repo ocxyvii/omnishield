@@ -1,0 +1,777 @@
+{
+  "metadata": {
+    "startedAt": "2026-12-17T05:05:32.936Z",
+    "machine": "Darwin Munga 21.6.0 Darwin Kernel Version 21.6.0: Mon Jun 24 00:56:10 PDT 2024; root:xnu-8020.240.18.709.2~1/RELEASE_X86_64 x86_64",
+    "os": "ProductName:\tmacOS\nProductVersion:\t12.7.6\nBuildVersion:\t21H1320",
+    "node": "v26.3.0",
+    "benchmarkScript": "scripts/run-benchmark.mjs",
+    "repeats": 2,
+    "startupRepeats": 2,
+    "note": "Controlled lab page uses local HTTP server with real ad/tracker hostnames resolved to loopback. Real sites are loaded over the live network. No values are synthetic.",
+    "sites": [
+      {
+        "id": "wikipedia",
+        "url": "https://www.wikipedia.org/"
+      },
+      {
+        "id": "bbc-news",
+        "url": "https://www.bbc.com/news"
+      }
+    ],
+    "configs": [
+      {
+        "id": "baseline",
+        "label": "No blocker (Chromium baseline)",
+        "browser": "chromium",
+        "extension": null
+      },
+      {
+        "id": "omnishield",
+        "label": "OmniShield 0.4.0 Chrome build",
+        "browser": "chromium",
+        "extension": "/Users/brian/Downloads/OmniShield/dist/chrome"
+      },
+      {
+        "id": "ubol",
+        "label": "uBlock Origin Lite 2026.1214.1444",
+        "browser": "chromium",
+        "extension": "/tmp/omni-bench/ext/ubol"
+      },
+      {
+        "id": "adguard",
+        "label": "AdGuard Browser Extension 5.6.3 MV3",
+        "browser": "chromium",
+        "extension": "/tmp/omni-bench/ext/adguard"
+      },
+      {
+        "id": "brave-shields",
+        "label": "Brave Shields (default, no extension)",
+        "browser": "brave",
+        "extension": null
+      }
+    ],
+    "finishedAt": "2026-12-17T05:20:14.992Z"
+  },
+  "configs": {
+    "baseline": {
+      "label": "No blocker (Chromium baseline)",
+      "browserVersion": "148.0.7778.96",
+      "workerUrl": null,
+      "readyMs": 3480,
+      "startup": {
+        "samplesMs": [
+          3353,
+          3096
+        ],
+        "medianMs": 3224.5
+      },
+      "lab": {
+        "adRequestsAttempted": 8,
+        "adRequestsBlocked": 0,
+        "cosmeticAdElements": 5,
+        "cosmeticAdElementsHidden": 0,
+        "cosmeticAdElementsMissing": 0,
+        "legitimateRequests": 6,
+        "legitimateRequestsBlocked": 0,
+        "legitimateElements": 6,
+        "legitimateElementsHidden": 0,
+        "legitimateElementsVisible": 6,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "landingUrl": "http://127.0.0.1:56038/landing?utm_source=news&item=42&gclid=abc#reviews",
+        "landingServerPath": "/landing?utm_source=news&item=42&gclid=abc",
+        "trackingParametersRemoved": false,
+        "functionalParametersPreserved": true,
+        "fragmentPreserved": true
+      },
+      "realSites": [
+        {
+          "site": "wikipedia",
+          "url": "https://www.wikipedia.org/",
+          "repeat": 1,
+          "navError": null,
+          "elapsedMs": 8046,
+          "domContentLoadedMs": 4905,
+          "loadEventMs": 4923,
+          "responseStartMs": 1433,
+          "requestsTotal": 6,
+          "requestsFailed": 0,
+          "requestsBlockedByBrowser": 0,
+          "adTrackerRequestsAttempted": 0,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 1.54,
+          "browserCpuSecondsDelta": 2.94,
+          "browserRssMb": 498.8,
+          "browserProcesses": 7
+        },
+        {
+          "site": "wikipedia",
+          "url": "https://www.wikipedia.org/",
+          "repeat": 2,
+          "navError": null,
+          "elapsedMs": 5914,
+          "domContentLoadedMs": 2722,
+          "loadEventMs": 2822,
+          "responseStartMs": 794,
+          "requestsTotal": 5,
+          "requestsFailed": 0,
+          "requestsBlockedByBrowser": 0,
+          "adTrackerRequestsAttempted": 0,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 1.54,
+          "browserCpuSecondsDelta": 1.77,
+          "browserRssMb": 500.2,
+          "browserProcesses": 7
+        },
+        {
+          "site": "bbc-news",
+          "url": "https://www.bbc.com/news",
+          "repeat": 1,
+          "navError": "TimeoutError: goto: Timeout 45000ms exceeded.",
+          "elapsedMs": 48015,
+          "domContentLoadedMs": 24967,
+          "loadEventMs": 0,
+          "responseStartMs": 1489,
+          "requestsTotal": 96,
+          "requestsFailed": 27,
+          "requestsBlockedByBrowser": 0,
+          "adTrackerRequestsAttempted": 4,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 8.07,
+          "browserCpuSecondsDelta": 12,
+          "browserRssMb": 556.5,
+          "browserProcesses": 7
+        },
+        {
+          "site": "bbc-news",
+          "url": "https://www.bbc.com/news",
+          "repeat": 2,
+          "navError": "TimeoutError: goto: Timeout 45000ms exceeded.",
+          "elapsedMs": 48071,
+          "domContentLoadedMs": 18818,
+          "loadEventMs": 0,
+          "responseStartMs": 419,
+          "requestsTotal": 142,
+          "requestsFailed": 2,
+          "requestsBlockedByBrowser": 1,
+          "adTrackerRequestsAttempted": 17,
+          "adTrackerRequestsBlocked": 1,
+          "pageErrors": 0,
+          "jsHeapMb": 30.48,
+          "browserCpuSecondsDelta": 16.89,
+          "browserRssMb": 767.9,
+          "browserProcesses": 9
+        }
+      ],
+      "summary": {
+        "wikipedia": {
+          "loadEventMsMedian": 3872.5,
+          "requestsBlockedByBrowserMedian": 0,
+          "adTrackerRequestsAttemptedMedian": 0,
+          "adTrackerRequestsBlockedMedian": 0,
+          "jsHeapMbMedian": 1.54,
+          "browserRssMbMedian": 499.5,
+          "browserCpuSecondsDeltaMedian": 2.35,
+          "pageErrorsMedian": 0
+        },
+        "bbc-news": {
+          "loadEventMsMedian": 0,
+          "requestsBlockedByBrowserMedian": 0.5,
+          "adTrackerRequestsAttemptedMedian": 10.5,
+          "adTrackerRequestsBlockedMedian": 0.5,
+          "jsHeapMbMedian": 19.27,
+          "browserRssMbMedian": 662.2,
+          "browserCpuSecondsDeltaMedian": 14.45,
+          "pageErrorsMedian": 0
+        }
+      }
+    },
+    "omnishield": {
+      "label": "OmniShield 0.4.0 Chrome build",
+      "browserVersion": "148.0.7778.96",
+      "workerUrl": "chrome-extension://pkhkeiccomalbhalffilfbbffbcaldnm/background.js",
+      "readyMs": 2935,
+      "startup": {
+        "samplesMs": [
+          2947,
+          3061
+        ],
+        "medianMs": 3004
+      },
+      "lab": {
+        "adRequestsAttempted": 8,
+        "adRequestsBlocked": 6,
+        "cosmeticAdElements": 5,
+        "cosmeticAdElementsHidden": 1,
+        "cosmeticAdElementsMissing": 0,
+        "legitimateRequests": 6,
+        "legitimateRequestsBlocked": 0,
+        "legitimateElements": 6,
+        "legitimateElementsHidden": 0,
+        "legitimateElementsVisible": 6,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "landingUrl": "http://127.0.0.1:56038/landing?item=42#reviews",
+        "landingServerPath": "/landing?item=42",
+        "trackingParametersRemoved": true,
+        "functionalParametersPreserved": true,
+        "fragmentPreserved": true
+      },
+      "realSites": [
+        {
+          "site": "wikipedia",
+          "url": "https://www.wikipedia.org/",
+          "repeat": 1,
+          "navError": null,
+          "elapsedMs": 15204,
+          "domContentLoadedMs": 12085,
+          "loadEventMs": 12115,
+          "responseStartMs": 3862,
+          "requestsTotal": 6,
+          "requestsFailed": 0,
+          "requestsBlockedByBrowser": 0,
+          "adTrackerRequestsAttempted": 0,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 1.3,
+          "browserCpuSecondsDelta": 4.23,
+          "browserRssMb": 626.7,
+          "browserProcesses": 8
+        },
+        {
+          "site": "wikipedia",
+          "url": "https://www.wikipedia.org/",
+          "repeat": 2,
+          "navError": null,
+          "elapsedMs": 8775,
+          "domContentLoadedMs": 5615,
+          "loadEventMs": 5709,
+          "responseStartMs": 3823,
+          "requestsTotal": 6,
+          "requestsFailed": 0,
+          "requestsBlockedByBrowser": 0,
+          "adTrackerRequestsAttempted": 0,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 1.31,
+          "browserCpuSecondsDelta": 2.51,
+          "browserRssMb": 634,
+          "browserProcesses": 8
+        },
+        {
+          "site": "bbc-news",
+          "url": "https://www.bbc.com/news",
+          "repeat": 1,
+          "navError": "TimeoutError: goto: Timeout 45000ms exceeded.",
+          "elapsedMs": 48017,
+          "domContentLoadedMs": 0,
+          "loadEventMs": 0,
+          "responseStartMs": 277,
+          "requestsTotal": 78,
+          "requestsFailed": 18,
+          "requestsBlockedByBrowser": 0,
+          "adTrackerRequestsAttempted": 0,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 3.52,
+          "browserCpuSecondsDelta": 11.38,
+          "browserRssMb": 648.2,
+          "browserProcesses": 8
+        },
+        {
+          "site": "bbc-news",
+          "url": "https://www.bbc.com/news",
+          "repeat": 2,
+          "navError": "TimeoutError: goto: Timeout 45000ms exceeded.",
+          "elapsedMs": 48044,
+          "domContentLoadedMs": 46972,
+          "loadEventMs": 0,
+          "responseStartMs": 1816,
+          "requestsTotal": 80,
+          "requestsFailed": 21,
+          "requestsBlockedByBrowser": 0,
+          "adTrackerRequestsAttempted": 0,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 4.4,
+          "browserCpuSecondsDelta": 11.4,
+          "browserRssMb": 670.1,
+          "browserProcesses": 8
+        }
+      ],
+      "summary": {
+        "wikipedia": {
+          "loadEventMsMedian": 8912,
+          "requestsBlockedByBrowserMedian": 0,
+          "adTrackerRequestsAttemptedMedian": 0,
+          "adTrackerRequestsBlockedMedian": 0,
+          "jsHeapMbMedian": 1.31,
+          "browserRssMbMedian": 630.35,
+          "browserCpuSecondsDeltaMedian": 3.37,
+          "pageErrorsMedian": 0
+        },
+        "bbc-news": {
+          "loadEventMsMedian": 0,
+          "requestsBlockedByBrowserMedian": 0,
+          "adTrackerRequestsAttemptedMedian": 0,
+          "adTrackerRequestsBlockedMedian": 0,
+          "jsHeapMbMedian": 3.96,
+          "browserRssMbMedian": 659.15,
+          "browserCpuSecondsDeltaMedian": 11.39,
+          "pageErrorsMedian": 0
+        }
+      }
+    },
+    "ubol": {
+      "label": "uBlock Origin Lite 2026.1214.1444",
+      "browserVersion": "148.0.7778.96",
+      "workerUrl": "chrome-extension://kfbmnonbgdiacjagbfjjgalpmglhgfaj/js/background.js",
+      "readyMs": 6168,
+      "startup": {
+        "samplesMs": [
+          6198,
+          5686
+        ],
+        "medianMs": 5942
+      },
+      "lab": {
+        "adRequestsAttempted": 8,
+        "adRequestsBlocked": 8,
+        "cosmeticAdElements": 5,
+        "cosmeticAdElementsHidden": 0,
+        "cosmeticAdElementsMissing": 0,
+        "legitimateRequests": 6,
+        "legitimateRequestsBlocked": 0,
+        "legitimateElements": 6,
+        "legitimateElementsHidden": 0,
+        "legitimateElementsVisible": 6,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "landingUrl": "http://127.0.0.1:56038/landing?utm_source=news&item=42#reviews",
+        "landingServerPath": "/landing?utm_source=news&item=42",
+        "trackingParametersRemoved": false,
+        "functionalParametersPreserved": true,
+        "fragmentPreserved": true
+      },
+      "realSites": [
+        {
+          "site": "wikipedia",
+          "url": "https://www.wikipedia.org/",
+          "repeat": 1,
+          "navError": null,
+          "elapsedMs": 23627,
+          "domContentLoadedMs": 20538,
+          "loadEventMs": 20550,
+          "responseStartMs": 16208,
+          "requestsTotal": 6,
+          "requestsFailed": 0,
+          "requestsBlockedByBrowser": 0,
+          "adTrackerRequestsAttempted": 0,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 4.24,
+          "browserCpuSecondsDelta": 5.81,
+          "browserRssMb": 675,
+          "browserProcesses": 8
+        },
+        {
+          "site": "wikipedia",
+          "url": "https://www.wikipedia.org/",
+          "repeat": 2,
+          "navError": null,
+          "elapsedMs": 30178,
+          "domContentLoadedMs": 27061,
+          "loadEventMs": 27072,
+          "responseStartMs": 23751,
+          "requestsTotal": 5,
+          "requestsFailed": 0,
+          "requestsBlockedByBrowser": 0,
+          "adTrackerRequestsAttempted": 0,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 2.75,
+          "browserCpuSecondsDelta": 6.26,
+          "browserRssMb": 672.3,
+          "browserProcesses": 8
+        },
+        {
+          "site": "bbc-news",
+          "url": "https://www.bbc.com/news",
+          "repeat": 1,
+          "navError": null,
+          "elapsedMs": 37278,
+          "domContentLoadedMs": 16919,
+          "loadEventMs": 34185,
+          "responseStartMs": 1221,
+          "requestsTotal": 137,
+          "requestsFailed": 14,
+          "requestsBlockedByBrowser": 14,
+          "adTrackerRequestsAttempted": 10,
+          "adTrackerRequestsBlocked": 1,
+          "pageErrors": 0,
+          "jsHeapMb": 27.96,
+          "browserCpuSecondsDelta": 12.75,
+          "browserRssMb": 780.9,
+          "browserProcesses": 8
+        },
+        {
+          "site": "bbc-news",
+          "url": "https://www.bbc.com/news",
+          "repeat": 2,
+          "navError": "TimeoutError: goto: Timeout 45000ms exceeded.",
+          "elapsedMs": 48022,
+          "domContentLoadedMs": 27464,
+          "loadEventMs": 0,
+          "responseStartMs": 12635,
+          "requestsTotal": 106,
+          "requestsFailed": 7,
+          "requestsBlockedByBrowser": 7,
+          "adTrackerRequestsAttempted": 2,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 10.91,
+          "browserCpuSecondsDelta": 12.09,
+          "browserRssMb": 722.7,
+          "browserProcesses": 8
+        }
+      ],
+      "summary": {
+        "wikipedia": {
+          "loadEventMsMedian": 23811,
+          "requestsBlockedByBrowserMedian": 0,
+          "adTrackerRequestsAttemptedMedian": 0,
+          "adTrackerRequestsBlockedMedian": 0,
+          "jsHeapMbMedian": 3.5,
+          "browserRssMbMedian": 673.65,
+          "browserCpuSecondsDeltaMedian": 6.04,
+          "pageErrorsMedian": 0
+        },
+        "bbc-news": {
+          "loadEventMsMedian": 17092.5,
+          "requestsBlockedByBrowserMedian": 10.5,
+          "adTrackerRequestsAttemptedMedian": 6,
+          "adTrackerRequestsBlockedMedian": 0.5,
+          "jsHeapMbMedian": 19.44,
+          "browserRssMbMedian": 751.8,
+          "browserCpuSecondsDeltaMedian": 12.42,
+          "pageErrorsMedian": 0
+        }
+      }
+    },
+    "adguard": {
+      "label": "AdGuard Browser Extension 5.6.3 MV3",
+      "browserVersion": "148.0.7778.96",
+      "workerUrl": "chrome-extension://bdffmhiccoacnjkdclpjjfeijihangjo/pages/background.js",
+      "readyMs": 16358,
+      "startup": {
+        "samplesMs": [
+          15790,
+          13971
+        ],
+        "medianMs": 14880.5
+      },
+      "lab": {
+        "adRequestsAttempted": 8,
+        "adRequestsBlocked": 2,
+        "cosmeticAdElements": 5,
+        "cosmeticAdElementsHidden": 0,
+        "cosmeticAdElementsMissing": 0,
+        "legitimateRequests": 6,
+        "legitimateRequestsBlocked": 0,
+        "legitimateElements": 6,
+        "legitimateElementsHidden": 0,
+        "legitimateElementsVisible": 6,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "landingUrl": "http://127.0.0.1:56038/landing?utm_source=news&item=42&gclid=abc#reviews",
+        "landingServerPath": "/landing?utm_source=news&item=42&gclid=abc",
+        "trackingParametersRemoved": false,
+        "functionalParametersPreserved": true,
+        "fragmentPreserved": true
+      },
+      "realSites": [
+        {
+          "site": "wikipedia",
+          "url": "https://www.wikipedia.org/",
+          "repeat": 1,
+          "navError": null,
+          "elapsedMs": 6766,
+          "domContentLoadedMs": 3624,
+          "loadEventMs": 3687,
+          "responseStartMs": 2336,
+          "requestsTotal": 6,
+          "requestsFailed": 0,
+          "requestsBlockedByBrowser": 0,
+          "adTrackerRequestsAttempted": 0,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 1.57,
+          "browserCpuSecondsDelta": 2.77,
+          "browserRssMb": 826,
+          "browserProcesses": 8
+        },
+        {
+          "site": "wikipedia",
+          "url": "https://www.wikipedia.org/",
+          "repeat": 2,
+          "navError": null,
+          "elapsedMs": 5050,
+          "domContentLoadedMs": 1896,
+          "loadEventMs": 1978,
+          "responseStartMs": 306,
+          "requestsTotal": 5,
+          "requestsFailed": 0,
+          "requestsBlockedByBrowser": 0,
+          "adTrackerRequestsAttempted": 0,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 1.57,
+          "browserCpuSecondsDelta": 1.58,
+          "browserRssMb": 829.1,
+          "browserProcesses": 8
+        },
+        {
+          "site": "bbc-news",
+          "url": "https://www.bbc.com/news",
+          "repeat": 1,
+          "navError": "TimeoutError: goto: Timeout 45000ms exceeded.",
+          "elapsedMs": 48008,
+          "domContentLoadedMs": 0,
+          "loadEventMs": 0,
+          "responseStartMs": 366,
+          "requestsTotal": 88,
+          "requestsFailed": 5,
+          "requestsBlockedByBrowser": 5,
+          "adTrackerRequestsAttempted": 2,
+          "adTrackerRequestsBlocked": 2,
+          "pageErrors": 3,
+          "jsHeapMb": 10.18,
+          "browserCpuSecondsDelta": 26.94,
+          "browserRssMb": 1077.5,
+          "browserProcesses": 9
+        },
+        {
+          "site": "bbc-news",
+          "url": "https://www.bbc.com/news",
+          "repeat": 2,
+          "navError": "TimeoutError: goto: Timeout 45000ms exceeded.",
+          "elapsedMs": 48017,
+          "domContentLoadedMs": 27838,
+          "loadEventMs": 0,
+          "responseStartMs": 997,
+          "requestsTotal": 87,
+          "requestsFailed": 6,
+          "requestsBlockedByBrowser": 5,
+          "adTrackerRequestsAttempted": 2,
+          "adTrackerRequestsBlocked": 2,
+          "pageErrors": 1,
+          "jsHeapMb": 7.05,
+          "browserCpuSecondsDelta": 25.67,
+          "browserRssMb": 957.6,
+          "browserProcesses": 9
+        }
+      ],
+      "summary": {
+        "wikipedia": {
+          "loadEventMsMedian": 2832.5,
+          "requestsBlockedByBrowserMedian": 0,
+          "adTrackerRequestsAttemptedMedian": 0,
+          "adTrackerRequestsBlockedMedian": 0,
+          "jsHeapMbMedian": 1.57,
+          "browserRssMbMedian": 827.55,
+          "browserCpuSecondsDeltaMedian": 2.17,
+          "pageErrorsMedian": 0
+        },
+        "bbc-news": {
+          "loadEventMsMedian": 0,
+          "requestsBlockedByBrowserMedian": 5,
+          "adTrackerRequestsAttemptedMedian": 2,
+          "adTrackerRequestsBlockedMedian": 2,
+          "jsHeapMbMedian": 8.62,
+          "browserRssMbMedian": 1017.55,
+          "browserCpuSecondsDeltaMedian": 26.3,
+          "pageErrorsMedian": 2
+        }
+      }
+    },
+    "brave-shields": {
+      "label": "Brave Shields (default, no extension)",
+      "browserVersion": "150.0.7871.186",
+      "workerUrl": null,
+      "readyMs": 4022,
+      "startup": {
+        "samplesMs": [
+          4016,
+          3423
+        ],
+        "medianMs": 3719.5
+      },
+      "lab": {
+        "adRequestsAttempted": 8,
+        "adRequestsBlocked": 0,
+        "cosmeticAdElements": 5,
+        "cosmeticAdElementsHidden": 0,
+        "cosmeticAdElementsMissing": 0,
+        "legitimateRequests": 6,
+        "legitimateRequestsBlocked": 0,
+        "legitimateElements": 6,
+        "legitimateElementsHidden": 0,
+        "legitimateElementsVisible": 6,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "landingUrl": "http://127.0.0.1:56038/landing?utm_source=news&item=42&gclid=abc#reviews",
+        "landingServerPath": "/landing?utm_source=news&item=42&gclid=abc",
+        "trackingParametersRemoved": false,
+        "functionalParametersPreserved": true,
+        "fragmentPreserved": true
+      },
+      "realSites": [
+        {
+          "site": "wikipedia",
+          "url": "https://www.wikipedia.org/",
+          "repeat": 1,
+          "navError": null,
+          "elapsedMs": 8254,
+          "domContentLoadedMs": 5213,
+          "loadEventMs": 5223,
+          "responseStartMs": 3501,
+          "requestsTotal": 6,
+          "requestsFailed": 0,
+          "requestsBlockedByBrowser": 0,
+          "adTrackerRequestsAttempted": 0,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 2.23,
+          "browserCpuSecondsDelta": 2.69,
+          "browserRssMb": 556.3,
+          "browserProcesses": 7
+        },
+        {
+          "site": "wikipedia",
+          "url": "https://www.wikipedia.org/",
+          "repeat": 2,
+          "navError": null,
+          "elapsedMs": 4954,
+          "domContentLoadedMs": 1911,
+          "loadEventMs": 1918,
+          "responseStartMs": 584,
+          "requestsTotal": 5,
+          "requestsFailed": 0,
+          "requestsBlockedByBrowser": 0,
+          "adTrackerRequestsAttempted": 0,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 2.22,
+          "browserCpuSecondsDelta": 1.54,
+          "browserRssMb": 558.6,
+          "browserProcesses": 7
+        },
+        {
+          "site": "bbc-news",
+          "url": "https://www.bbc.com/news",
+          "repeat": 1,
+          "navError": "TimeoutError: goto: Timeout 45000ms exceeded.",
+          "elapsedMs": 48001,
+          "domContentLoadedMs": 0,
+          "loadEventMs": 0,
+          "responseStartMs": 17397,
+          "requestsTotal": 75,
+          "requestsFailed": 0,
+          "requestsBlockedByBrowser": 0,
+          "adTrackerRequestsAttempted": 0,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 3.67,
+          "browserCpuSecondsDelta": 11.99,
+          "browserRssMb": 586.8,
+          "browserProcesses": 7
+        },
+        {
+          "site": "bbc-news",
+          "url": "https://www.bbc.com/news",
+          "repeat": 2,
+          "navError": "TimeoutError: goto: Timeout 45000ms exceeded.",
+          "elapsedMs": 48014,
+          "domContentLoadedMs": 36103,
+          "loadEventMs": 0,
+          "responseStartMs": 3010,
+          "requestsTotal": 117,
+          "requestsFailed": 0,
+          "requestsBlockedByBrowser": 0,
+          "adTrackerRequestsAttempted": 6,
+          "adTrackerRequestsBlocked": 0,
+          "pageErrors": 0,
+          "jsHeapMb": 17.95,
+          "browserCpuSecondsDelta": 16.42,
+          "browserRssMb": 734.2,
+          "browserProcesses": 8
+        }
+      ],
+      "summary": {
+        "wikipedia": {
+          "loadEventMsMedian": 3570.5,
+          "requestsBlockedByBrowserMedian": 0,
+          "adTrackerRequestsAttemptedMedian": 0,
+          "adTrackerRequestsBlockedMedian": 0,
+          "jsHeapMbMedian": 2.23,
+          "browserRssMbMedian": 557.45,
+          "browserCpuSecondsDeltaMedian": 2.12,
+          "pageErrorsMedian": 0
+        },
+        "bbc-news": {
+          "loadEventMsMedian": 0,
+          "requestsBlockedByBrowserMedian": 0,
+          "adTrackerRequestsAttemptedMedian": 3,
+          "adTrackerRequestsBlockedMedian": 0,
+          "jsHeapMbMedian": 10.81,
+          "browserRssMbMedian": 660.5,
+          "browserCpuSecondsDeltaMedian": 14.21,
+          "pageErrorsMedian": 0
+        }
+      }
+    }
+  },
+  "youtube": [
+    {
+      "config": "baseline",
+      "browserVersion": "148.0.7778.96",
+      "navError": null,
+      "elapsedMs": 42061,
+      "title": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film - YouTube",
+      "video": {
+        "readyState": 4,
+        "currentTime": 0,
+        "duration": 634.6,
+        "paused": true,
+        "error": null
+      },
+      "pageErrors": 0,
+      "adTrackerRequestsAttempted": 1,
+      "adTrackerRequestsBlocked": 0,
+      "browserCpuSecondsDelta": 14.2,
+      "browserRssMb": 647.7
+    },
+    {
+      "config": "omnishield",
+      "browserVersion": "148.0.7778.96",
+      "navError": null,
+      "elapsedMs": 63727,
+      "title": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film - YouTube",
+      "video": {
+        "readyState": 4,
+        "currentTime": 0,
+        "duration": 634.6,
+        "paused": true,
+        "error": null
+      },
+      "pageErrors": 0,
+      "adTrackerRequestsAttempted": 1,
+      "adTrackerRequestsBlocked": 1,
+      "browserCpuSecondsDelta": 21.35,
+      "browserRssMb": 612.6
+    }
+  ]
+}

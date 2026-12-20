@@ -1,6 +1,6 @@
 # OmniShield Store Assets
 
-Status for 0.5.0: **Prepared — not submitted.** No store approval or publication is claimed.
+Status for 0.6.0: **Prepared — not submitted.** No store approval or publication is claimed.
 
 ## Contents
 
@@ -17,8 +17,8 @@ Full listing copy, permission justifications, privacy disclosures, reviewer test
 
 ## Package mapping
 
-- Chrome Web Store: `releases/omnishield-0.5.0-chrome.zip`
-- Microsoft Edge Add-ons: `releases/omnishield-0.5.0-edge.zip`
-- Firefox Add-ons (AMO): `releases/omnishield-0.5.0-firefox.zip` (same bytes as `.xpi`)
+- Chrome Web Store: `releases/omnishield-0.6.0-chrome.zip`
+- Microsoft Edge Add-ons: `releases/omnishield-0.6.0-edge.zip`
+- Firefox Add-ons (AMO): `releases/omnishield-0.6.0-firefox.zip` (same bytes as `.xpi`)
 
 Before upload, inspect every screenshot, confirm image dimensions meet the store's current requirements, and check that contact addresses and policy links are live.

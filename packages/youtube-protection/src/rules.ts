@@ -11,20 +11,31 @@ export const YOUTUBE_ONLY_HOSTS = ['youtube.com', 'www.youtube.com', 'm.youtube.
 
 export const YOUTUBE_COSMETIC_DOMAIN = 'youtube.com';
 
-export const YOUTUBE_COSMETIC_SELECTORS: readonly string[] = [
+/** Platform advertising containers. These are counted as advertising. */
+export const YOUTUBE_AD_SELECTORS: readonly string[] = [
   '#player-ads',
   '#masthead-ad',
   'ytd-ad-slot-renderer',
   'ytd-in-feed-ad-layout-renderer',
   'ytd-display-ad-renderer',
+  'ytd-companion-slot-renderer',
+  'ytd-action-companion-ad-renderer',
+  '.ytd-ad-slot-renderer',
+];
+
+/** Platform promotional containers. These are not counted as advertising. */
+export const YOUTUBE_PROMO_SELECTORS: readonly string[] = [
   'ytd-promoted-sparkles-web-renderer',
   'ytd-promoted-video-renderer',
   'ytd-banner-promo-renderer',
-  'ytd-companion-slot-renderer',
-  'ytd-action-companion-ad-renderer',
   'ytd-brand-video-shelf-renderer',
   'ytd-brand-video-singleton-renderer',
-  '.ytd-ad-slot-renderer',
+];
+
+/** Combined page selectors used by the cosmetic engine. */
+export const YOUTUBE_COSMETIC_SELECTORS: readonly string[] = [
+  ...YOUTUBE_AD_SELECTORS,
+  ...YOUTUBE_PROMO_SELECTORS,
 ];
 
 export interface YoutubeDnrRule {
@@ -55,7 +66,7 @@ export const YOUTUBE_NETWORK_RULE_IDS = [1770000001, 1770000002] as const;
 export const YOUTUBE_NETWORK_RULES: readonly YoutubeDnrRule[] = [
   {
     id: YOUTUBE_NETWORK_RULE_IDS[0],
-    priority: 20,
+    priority: 30,
     action: { type: 'block' },
     condition: {
       urlFilter: '||googleads.g.doubleclick.net/pagead/',
@@ -65,7 +76,7 @@ export const YOUTUBE_NETWORK_RULES: readonly YoutubeDnrRule[] = [
   },
   {
     id: YOUTUBE_NETWORK_RULE_IDS[1],
-    priority: 20,
+    priority: 30,
     action: { type: 'block' },
     condition: {
       urlFilter: '||static.doubleclick.net/instream/ad_status.js',
@@ -88,6 +99,24 @@ export function isYoutubePageUrl(rawUrl: string | null | undefined): boolean {
     }
     const hostname = parsed.hostname.toLowerCase().replace(/\.+$/, '');
     return (YOUTUBE_ONLY_HOSTS as readonly string[]).includes(hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** Pages where a YouTube player is expected to initialize. */
+export function isYoutubePlayerPageUrl(rawUrl: string | null | undefined): boolean {
+  if (!isYoutubePageUrl(rawUrl)) {
+    return false;
+  }
+  try {
+    const pathname = new URL(rawUrl as string).pathname.toLowerCase();
+    return (
+      pathname === '/watch' ||
+      pathname.startsWith('/shorts/') ||
+      pathname.startsWith('/embed/') ||
+      pathname.startsWith('/live/')
+    );
   } catch {
     return false;
   }

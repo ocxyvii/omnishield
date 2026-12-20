@@ -21,19 +21,22 @@ function sanitizeEvent(value: unknown): DiagnosticEvent | null {
   const record = value as Record<string, unknown>;
   if (
     typeof record.id !== 'string' ||
+    record.id.length === 0 ||
+    record.id.length > 128 ||
     typeof record.timestamp !== 'string' ||
     !isDiagnosticLevel(record.level) ||
     typeof record.code !== 'string' ||
+    record.code.length === 0 ||
     typeof record.message !== 'string'
   ) {
     return null;
   }
   const event: DiagnosticEvent = {
     id: record.id,
-    timestamp: record.timestamp,
+    timestamp: record.timestamp.slice(0, 64),
     level: record.level,
-    code: record.code,
-    message: record.message,
+    code: record.code.slice(0, 128),
+    message: record.message.slice(0, 1000),
   };
   if (
     typeof record.ruleId === 'number' &&
@@ -141,8 +144,8 @@ export class DiagnosticLog {
         id: crypto.randomUUID(),
         timestamp: this.now().toISOString(),
         level: input.level,
-        code: input.code,
-        message: input.message,
+        code: input.code.slice(0, 128),
+        message: input.message.slice(0, 1000),
         ...(input.ruleId !== undefined ? { ruleId: input.ruleId } : {}),
         ...(input.rulesetId !== undefined ? { rulesetId: input.rulesetId } : {}),
         ...(input.category !== undefined ? { category: input.category } : {}),

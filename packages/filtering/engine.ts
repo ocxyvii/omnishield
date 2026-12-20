@@ -18,8 +18,9 @@ import {
   YOUTUBE_COSMETIC_DOMAIN,
   YOUTUBE_COSMETIC_SELECTORS,
   YOUTUBE_NETWORK_RULE_ID_SET,
+  YOUTUBE_NETWORK_RULES,
 } from '@omnishield/youtube-protection';
-import type { DnrRule } from './compiler/types';
+import type { DnrRule, DnrRuleCondition } from './compiler/types';
 import { compileNetworkRules, type CompileDiagnostic } from './compiler/index';
 import {
   compileCosmeticRules,
@@ -86,6 +87,7 @@ export {
 } from './update-state';
 
 export const ENGINE_SNAPSHOT_KEY = 'omnishield.filtering.engine.v1';
+export const YOUTUBE_DISABLED_RULES_KEY = 'omnishield.youtube.disabled-rules.v1';
 
 export interface EngineSnapshot {
   lastDeploymentStatus: 'not-run' | 'unchanged' | 'applied' | 'failed' | 'rolled-back';
@@ -199,6 +201,63 @@ const DEFAULT_PRIVACY_CONTEXT: PrivacyRuntimeContext = {
   parameterExceptionSites: [],
   maliciousDomains: [],
 };
+
+const ALLOWLIST_RULE_ID_START = 2_100_000_000;
+const ALLOWLIST_RULE_PRIORITY = 1_000_000;
+
+function normalizeDnrDomain(value: string): string | null {
+  const domain = value.trim().toLowerCase().replace(/\.+$/, '');
+  if (!domain || domain.length > 253 || !/^[a-z0-9.-]+$/.test(domain)) {
+    return null;
+  }
+  if (domain.startsWith('.') || domain.endsWith('.') || domain.includes('..')) {
+    return null;
+  }
+  return domain;
+}
+
+/**
+ * Allowlisted sites pause network rules too. Static rulesets cannot be edited
+ * at runtime, so high-priority dynamic allow rules override matching static,
+ * dynamic and session block/redirect rules for the paused site. The second
+ * rule covers top-level and same-site requests by request domain.
+ */
+function buildAllowlistRules(
+  pausedSites: readonly string[],
+  usedIds: Set<number>,
+): DnrRule[] {
+  const sites = [
+    ...new Set(
+      pausedSites.map(normalizeDnrDomain).filter((value): value is string => value !== null),
+    ),
+  ].sort();
+  const rules: DnrRule[] = [];
+  let nextId = ALLOWLIST_RULE_ID_START;
+  for (const site of sites) {
+    const conditions: DnrRuleCondition[] = [
+      { urlFilter: '*', initiatorDomains: [site] },
+      { urlFilter: '*', requestDomains: [site] },
+    ];
+    for (const condition of conditions) {
+      while (usedIds.has(nextId)) {
+        nextId += 1;
+      }
+      if (nextId > 0x7fffffff) {
+        return rules;
+      }
+      const id = nextId;
+      nextId += 1;
+      usedIds.add(id);
+      rules.push({
+        id,
+        priority: ALLOWLIST_RULE_PRIORITY,
+        action: { type: 'allow' },
+        condition,
+      });
+    }
+  }
+  return rules;
+}
 
 export class FilterEngine {
   private readonly manager: SubscriptionManager;
@@ -324,6 +383,8 @@ export class FilterEngine {
     let rulesRejected = 0;
     let unsupportedRules = 0;
     let duplicatesRemoved = 0;
+    const privacyContext = await this.getPrivacyContext();
+    const protectionOn = privacyContext.protectionEnabled !== false;
 
     const staticRulesets: DesiredStaticRuleset[] = [];
     const staticRuleMetadata = new Map<string, RuleMatchDescription>();
@@ -366,7 +427,8 @@ export class FilterEngine {
             : `Matched static ${definition.category} rule`,
         });
       }
-      const active = Boolean(record && record.enabled && state.categories[definition.category]);
+      const active =
+        protectionOn && Boolean(record && record.enabled && state.categories[definition.category]);
       staticRulesets.push({
         id: definition.rulesetId,
         enabled: active,
@@ -431,7 +493,7 @@ export class FilterEngine {
       unsupportedRules += parsed.stats.unsupportedRules;
       duplicatesRemoved += normalized.stats.duplicatesRemoved;
 
-      if (record.enabled && state.categories[record.category]) {
+      if (protectionOn && record.enabled && state.categories[record.category]) {
         activeDynamicLists.push(normalized);
         if (normalized.cosmeticRules.length > 0) {
           activeCosmeticLists.push({
@@ -459,7 +521,7 @@ export class FilterEngine {
       rulesRejected += parsed.stats.rejectedRules;
       unsupportedRules += parsed.stats.unsupportedRules;
       duplicatesRemoved += normalized.stats.duplicatesRemoved;
-      if (state.categories.custom) {
+      if (protectionOn && state.categories.custom) {
         activeDynamicLists.push(normalized);
         if (normalized.cosmeticRules.length > 0) {
           activeCosmeticLists.push({
@@ -531,6 +593,57 @@ export class FilterEngine {
         reason: `Matched dynamic ${compiled.category} rule`,
       });
     }
+    const usedDynamicIds = new Set(dynamicCompile.rules.map((rule) => rule.id));
+    const allowlistRules =
+      privacyContext.protectionEnabled !== false
+        ? buildAllowlistRules(privacyContext.pausedSites, usedDynamicIds)
+        : [];
+    for (const rule of allowlistRules) {
+      const site = rule.condition.initiatorDomains?.[0] ?? rule.condition.requestDomains?.[0] ?? '';
+      dynamicRuleMetadata.set(rule.id, {
+        ruleId: rule.id,
+        rulesetId: '_dynamic',
+        actionType: 'allow',
+        category: 'custom',
+        sourceList: 'Allowlisted sites',
+        ruleText: `Pause protection for ${site}`,
+        reason: `Protection is paused on ${site}, so OmniShield allows requests matched by its rules for this site.`,
+      });
+    }
+    const disabledYoutubeRuleIds = protectionOn
+      ? await this.loadDisabledYoutubeRules()
+      : new Set<number>();
+    const youtubeExceptionRules: DnrRule[] = [];
+    let nextYoutubeExceptionId = 2_099_000_000;
+    for (const rule of YOUTUBE_NETWORK_RULES) {
+      if (!disabledYoutubeRuleIds.has(rule.id)) {
+        continue;
+      }
+      while (usedDynamicIds.has(nextYoutubeExceptionId)) {
+        nextYoutubeExceptionId += 1;
+      }
+      if (nextYoutubeExceptionId > 0x7fffffff) {
+        break;
+      }
+      const id = nextYoutubeExceptionId;
+      nextYoutubeExceptionId += 1;
+      usedDynamicIds.add(id);
+      youtubeExceptionRules.push({
+        id,
+        priority: 1_000_001,
+        action: { type: 'allow' },
+        condition: { ...(rule.condition as DnrRuleCondition) },
+      });
+      dynamicRuleMetadata.set(id, {
+        ruleId: id,
+        rulesetId: '_dynamic',
+        actionType: 'allow',
+        category: 'advertising',
+        sourceList: 'OmniShield YouTube protection',
+        ruleText: `Disabled YouTube rule ${rule.id}`,
+        reason: `YouTube rule ${rule.id} was disabled after a player health issue. Other protection rules remain active.`,
+      });
+    }
     this.staticRuleMetadata = staticRuleMetadata;
     this.dynamicRuleMetadata = dynamicRuleMetadata;
 
@@ -555,10 +668,13 @@ export class FilterEngine {
       summaries.push(this.buildListSummary(record, parsed, rulesCompiled));
     }
 
-    const dynamicRules: DnrRule[] = dynamicCompile.rules;
+    const dynamicRules: DnrRule[] = [
+      ...dynamicCompile.rules,
+      ...allowlistRules,
+      ...youtubeExceptionRules,
+    ];
     const rulesCompiled = activeStaticCompiled + dynamicCompile.stats.compiled;
 
-    const privacyContext = await this.getPrivacyContext();
     const privacyResult = buildPrivacySessionRules({
       protectionEnabled: privacyContext.protectionEnabled,
       trackingProtectionEnabled:
@@ -1208,6 +1324,55 @@ export class FilterEngine {
       return this.sessionRuleMetadata.get(ruleId) ?? null;
     }
     return this.dynamicRuleMetadata.get(ruleId) ?? null;
+  }
+
+  private async loadDisabledYoutubeRules(): Promise<Set<number>> {
+    try {
+      const record = await this.deps.storage.get(YOUTUBE_DISABLED_RULES_KEY);
+      const raw = record[YOUTUBE_DISABLED_RULES_KEY];
+      if (!Array.isArray(raw)) {
+        return new Set();
+      }
+      return new Set(
+        raw.filter(
+          (id): id is number => typeof id === 'number' && YOUTUBE_NETWORK_RULE_ID_SET.has(id),
+        ),
+      );
+    } catch {
+      return new Set();
+    }
+  }
+
+  async getDisabledYoutubeRules(): Promise<number[]> {
+    return [...(await this.loadDisabledYoutubeRules())].sort((a, b) => a - b);
+  }
+
+  /**
+   * Disable one narrow YouTube network rule after a player health issue.
+   * A high-priority dynamic allow rule overrides only that rule; all other
+   * protection rules stay active. The choice persists in local storage.
+   */
+  disableYoutubeRule(ruleId: number): Promise<boolean> {
+    return this.enqueue(async () => {
+      if (!YOUTUBE_NETWORK_RULE_ID_SET.has(ruleId)) {
+        return false;
+      }
+      const current = await this.loadDisabledYoutubeRules();
+      if (current.has(ruleId)) {
+        return false;
+      }
+      const next = new Set(current);
+      next.add(ruleId);
+      const stored = [...next].sort((a, b) => a - b);
+      const previous = [...current].sort((a, b) => a - b);
+      await this.deps.storage.set({ [YOUTUBE_DISABLED_RULES_KEY]: stored });
+      const result = await this.synchronizeInternal();
+      if (result.status === 'failed' || result.status === 'rolled-back') {
+        await this.deps.storage.set({ [YOUTUBE_DISABLED_RULES_KEY]: previous });
+        return false;
+      }
+      return true;
+    });
   }
 
   getPrivacyRuleCounts(): PrivacyRuleCounts {

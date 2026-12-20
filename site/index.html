@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OmniShield — Privacy-first browser protection by OmniTrust Africa</title>
   <meta name="description" content="OmniShield is a local, privacy-first browser extension with declarativeNetRequest filtering, safe cosmetic hiding, reliable filter updates and transparent limits.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site">
   <div class="wrap nav">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">O</span> OmniShield</a>
@@ -26,9 +28,9 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="wrap hero">
-    <div class="eyebrow">OmniTrust Africa · Version 0.5.0</div>
+    <div class="eyebrow">A product of OmniTrust Africa · Version 0.6.0</div>
     <h1>Quiet protection that stays on your device.</h1>
     <p class="lead">OmniShield is a privacy-first browser extension built on Manifest V3. It blocks matching network requests, hides selected page elements with safety guards, removes known tracking parameters, and keeps a last-known-good filter configuration if an update fails. No account. No telemetry. No remote code.</p>
     <div class="actions">
@@ -37,7 +39,7 @@
       <a class="btn" href="#install">Installation steps</a>
     </div>
     <div class="status-line">
-      <span class="badge warn">Controlled release preparation</span>
+      <span class="badge warn">Release candidate 0.6.0 — controlled beta</span>
       <span class="badge ok">Validated Chrome, Edge and Firefox builds</span>
       <span class="badge warn">Not yet approved in any store</span>
     </div>
@@ -141,15 +143,15 @@
           <tbody>
             <tr><td>Chrome / Chromium</td><td><code>dist/chrome/</code></td><td><span class="badge ok">Verified in Chromium 148</span></td><td>Installed branded Chrome 150 ignores command-line side-loading; test build uses Playwright Chromium 148.0.7778.96. Manual developer-mode load is supported.</td></tr>
             <tr><td>Brave</td><td><code>dist/brave/</code></td><td><span class="badge ok">Verified in Brave 150</span></td><td>Tested with installed Brave 150.1.92.144 in headless mode. Brave Shields were not changed.</td></tr>
-            <tr><td>Microsoft Edge</td><td><code>dist/edge/</code></td><td><span class="badge warn">Build validated; runtime unverified</span></td><td>Edge is not installed on the test machine. Do not claim runtime support until tested in Edge.</td></tr>
-            <tr><td>Firefox 140+</td><td><code>dist/firefox/</code></td><td><span class="badge ok">Verified on Playwright Firefox 150.0.2 (Stage 7)</span></td><td>Temporary MV3 add-on. Rule-match counters show Unavailable. Stage 9 re-run blocked: geckodriver absent. Store signing not done.</td></tr>
+            <tr><td>Microsoft Edge</td><td><code>dist/edge/</code></td><td><span class="badge ok">Compatibility smoke passed in Edge 150.0.4078.105</span></td><td>Official Edge compatibility smoke passed on 2026-12-18 (Stage 11). The Stage 12 website and live YouTube suites were run in Chromium only.</td></tr>
+            <tr><td>Firefox 140+</td><td><code>dist/firefox/</code></td><td><span class="badge ok">Compatibility smoke passed in Firefox 162.0.1</span></td><td>Temporary MV3 add-on. Stage 11 smoke passed in official Firefox 162.0.1 on 2026-12-18; Playwright Firefox 150.0.2 passed Stage 7. Rule-match counters show Unavailable. Store signing not done.</td></tr>
             <tr><td>Opera</td><td><code>dist/opera/</code></td><td><span class="badge warn">Build validated; runtime unverified</span></td><td>Not installed on the test machine.</td></tr>
             <tr><td>Vivaldi</td><td><code>dist/vivaldi/</code></td><td><span class="badge warn">Build validated; runtime unverified</span></td><td>Not installed on the test machine.</td></tr>
             <tr><td>Safari</td><td>Not built</td><td><span class="badge">Not available</span></td><td>Needs a separate Safari Web Extension port and Xcode tooling.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="small" style="margin-top:12px">See the repository cross-browser report for exact versions, commands and evidence. Builds for Edge, Opera and Vivaldi are deterministic and manifest-validated only.</p>
+      <p class="small" style="margin-top:12px">See the repository cross-browser, Stage 11 runtime and Stage 12 website compatibility reports for exact versions, commands and evidence. Opera and Vivaldi builds are deterministic and manifest-validated only.</p>
     </div>
   </section>
 
@@ -204,7 +206,7 @@ bun run release:package</code></pre>
   <section id="downloads">
     <div class="wrap">
       <div class="kicker">Downloads</div>
-      <h2>OmniShield 0.5.0 packages</h2>
+      <h2>OmniShield 0.6.0 packages</h2>
       <p class="lead">Only builds validated by <code>validate:builds</code> are packaged. Every ZIP has <code>manifest.json</code> at its root. Verify hashes with <a href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
       <div class="table-wrap">
         <table>
@@ -212,15 +214,15 @@ bun run release:package</code></pre>
             <tr><th>Package</th><th>Browser / store</th><th>Source build</th><th>File</th></tr>
           </thead>
           <tbody>
-            <tr><td>Chrome</td><td>Chrome Web Store</td><td><code>dist/chrome/</code></td><td><a href="downloads/omnishield-0.5.0-chrome.zip">omnishield-0.5.0-chrome.zip</a></td></tr>
-            <tr><td>Edge</td><td>Microsoft Edge Add-ons</td><td><code>dist/edge/</code></td><td><a href="downloads/omnishield-0.5.0-edge.zip">omnishield-0.5.0-edge.zip</a></td></tr>
-            <tr><td>Firefox</td><td>Firefox Add-ons (AMO)</td><td><code>dist/firefox/</code></td><td><a href="downloads/omnishield-0.5.0-firefox.zip">omnishield-0.5.0-firefox.zip</a> (<a href="downloads/omnishield-0.5.0-firefox.xpi">.xpi</a> identical copy)</td></tr>
+            <tr><td>Chrome</td><td>Chrome Web Store</td><td><code>dist/chrome/</code></td><td><a href="downloads/omnishield-0.6.0-chrome.zip">omnishield-0.6.0-chrome.zip</a></td></tr>
+            <tr><td>Edge</td><td>Microsoft Edge Add-ons</td><td><code>dist/edge/</code></td><td><a href="downloads/omnishield-0.6.0-edge.zip">omnishield-0.6.0-edge.zip</a></td></tr>
+            <tr><td>Firefox</td><td>Firefox Add-ons (AMO)</td><td><code>dist/firefox/</code></td><td><a href="downloads/omnishield-0.6.0-firefox.zip">omnishield-0.6.0-firefox.zip</a> (<a href="downloads/omnishield-0.6.0-firefox.xpi">.xpi</a> identical copy)</td></tr>
             <tr><td>Checksums</td><td>All packages</td><td>—</td><td><a href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a></td></tr>
-            <tr><td>Release notes</td><td>Version 0.5.0</td><td>—</td><td><a href="downloads/RELEASE_NOTES.md">RELEASE_NOTES.md</a></td></tr>
+            <tr><td>Release notes</td><td>Version 0.6.0</td><td>—</td><td><a href="downloads/RELEASE_NOTES.md">RELEASE_NOTES.md</a></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="warnbox" style="margin-top:16px">Storage status: <strong>Prepared — not submitted</strong> to Chrome Web Store, Firefox Add-ons or Microsoft Edge Add-ons. No store has approved or published OmniShield. These files are validated builds for review and testing.</p>
+      <p class="warnbox" style="margin-top:16px">Store status: <strong>Prepared — not submitted</strong> to Chrome Web Store, Firefox Add-ons or Microsoft Edge Add-ons. No store has approved or published OmniShield. These files are validated builds for review and testing.</p>
       <p class="small">If download links are not populated in a fresh checkout, run <code>bun run release:build</code> (which validates and copies packages into <code>site/downloads/</code>). GitHub Pages deployment copies files from <code>releases/</code>.</p>
     </div>
   </section>
@@ -235,6 +237,12 @@ bun run release:package</code></pre>
             <tr><th>Version</th><th>Date</th><th>Highlights</th><th>Status</th></tr>
           </thead>
           <tbody>
+            <tr>
+              <td><strong>0.6.0</strong></td>
+              <td>2026-12-20</td>
+              <td>Production release candidate: Stage 13 security hardening and resource caps, Stage 12 real-world and YouTube test programme, Stage 11 Firefox and Edge compatibility smoke, Stage 14 public website, fresh validated packages, store submission preparation and accuracy audit.</td>
+              <td><span class="badge warn">Release candidate, controlled beta; not submitted</span></td>
+            </tr>
             <tr>
               <td><strong>0.5.0</strong></td>
               <td>2026-12-17</td>
@@ -256,7 +264,7 @@ bun run release:package</code></pre>
           </tbody>
         </table>
       </div>
-      <p class="small" style="margin-top:10px">Full notes: <a href="downloads/RELEASE_NOTES.md">0.5.0 release notes</a>. Repository changelog: <code>CHANGELOG.md</code>.</p>
+      <p class="small" style="margin-top:10px">Full notes: <a href="downloads/RELEASE_NOTES.md">0.6.0 release notes</a>. Repository changelog: <code>CHANGELOG.md</code>.</p>
     </div>
   </section>
 
@@ -287,7 +295,7 @@ bun run release:package</code></pre>
 
 <footer class="site">
   <div class="wrap foot">
-    <div>© 2026 OmniTrust Africa · OmniShield 0.5.0</div>
+    <div>© 2026 OmniTrust Africa · OmniShield 0.6.0</div>
     <div><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="docs.html">Docs</a> · <a href="mailto:support@omnitrust.africa">Support</a></div>
   </div>
   <div class="wrap small" style="margin-top:10px">OmniShield runs locally and makes no claim of store approval, external security certification or complete ad blocking.</div>

@@ -14,12 +14,21 @@ export function YoutubeDiagnosticsPanel({ data, busy, send }: YoutubeDiagnostics
   }
   const page = youtube.page;
   const player = page?.player;
+  const classification = page?.classification;
+  const health = page?.health;
   const counters: Array<[string, number | string]> = [
     ['Network requests blocked by YouTube rules', youtube.networkRequestsBlockedByYoutubeRules],
     ['Cosmetic elements hidden', page?.cosmeticElementsHidden ?? 0],
+    ['Cosmetic advertising elements', classification?.cosmeticAdvertisingElements ?? 0],
+    ['Promotional containers (not counted as ads)', classification?.cosmeticPromotionalElements ?? 0],
+    ['Sponsored labels', classification?.sponsoredLabels ?? 0],
+    ['Creator sponsored content (not removed)', classification?.creatorSponsoredContent ?? 0],
+    ['Product placements (not removed)', classification?.productPlacements ?? 0],
     ['Advertising cases detected', page?.advertisingCasesDetected ?? 0],
     ['Advertising cases not handled', page?.advertisingCasesNotHandled ?? 0],
     ['Creator sponsorship labels (left unchanged)', page?.creatorSponsoredLabelsDetected ?? 0],
+    ['Player health', health?.status ?? 'Unknown'],
+    ['Player health issues', health?.issues.length ?? 0],
     ['Player errors', page?.playerErrors ?? 0],
     ['Recovery events', page?.recoveryEvents ?? 0],
     ['Regression test cases passed', youtube.testCasesPassed],
@@ -77,6 +86,18 @@ export function YoutubeDiagnosticsPanel({ data, busy, send }: YoutubeDiagnostics
           {page.detectedSelectors.length > 0 ? (
             <p className="mt-3 break-words text-[11px] text-[color:var(--os-text-muted)]">
               Detected page containers: {page.detectedSelectors.join(', ')}
+            </p>
+          ) : null}
+          {health && health.issues.length > 0 ? (
+            <p className="mt-2 break-words text-[11px] text-[color:var(--os-text-muted)]">
+              Player health issues: {health.issues.map((issue) => `${issue.code} (${issue.detail})`).join('; ')}
+            </p>
+          ) : null}
+          {page.ruleAttribution ? (
+            <p className="mt-1 break-words text-[11px] text-[color:var(--os-text-muted)]">
+              Responsible rule: {page.ruleAttribution.ruleId}
+              {page.ruleAttribution.sourceList ? ` from ${page.ruleAttribution.sourceList}` : ''}.
+              This rule was disabled for future requests and the recovery event was recorded.
             </p>
           ) : null}
           {page.hiddenSelectors.length > 0 ? (

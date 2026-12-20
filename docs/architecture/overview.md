@@ -301,7 +301,7 @@ Built manifest (Stage 4):
 }
 ```
 
-- No `host_permissions` key is generated. Optional host permission is requested per origin only when the user adds a URL filter list.
+- `host_permissions` for `http://*/*` and `https://*/*` is generated for declarativeNetRequest blocking and safe redirect transforms. `optional_host_permissions` declares the same patterns for the per-origin request flow when a user adds a URL filter list.
 - Content scripts run on http/https pages and all frames: each frame applies its hostname cosmetic config and guards; only the top frame sends reports and runs the YouTube player monitor.
 - Capability detection includes `declarativeNetRequest`; `declarativeNetRequestFeedback` lets unpacked/dev builds count YouTube rule matches through `onRuleMatchedDebug`.
 - `DashboardState` includes `cosmetic` (per-site controls, applied rules and runtime metrics) and `youtube` (separate counters and player snapshot).

@@ -1,4 +1,4 @@
-import type { NormalizedFilterList, NormalizedNetworkRule } from '../normalizer/types';
+import { MAX_RULE_SOURCES, type NormalizedFilterList, type NormalizedNetworkRule } from '../normalizer/types';
 import type { SourceLocation } from '../parser/types';
 import type { NetworkResourceType, RuleCategory } from '../types';
 import { SAFE_REDIRECT_PATHS } from '../types';
@@ -238,12 +238,17 @@ interface Candidate {
 }
 
 function mergeSources(target: Candidate, source: NormalizedNetworkRule): void {
-  for (const location of source.sources) {
-    const exists = target.sources.some(
-      (item) => item.listId === location.listId && item.lineNumber === location.lineNumber,
-    );
-    if (!exists) {
-      target.sources.push(location);
+  if (target.sources.length < MAX_RULE_SOURCES) {
+    for (const location of source.sources) {
+      if (target.sources.length >= MAX_RULE_SOURCES) {
+        break;
+      }
+      const exists = target.sources.some(
+        (item) => item.listId === location.listId && item.lineNumber === location.lineNumber,
+      );
+      if (!exists) {
+        target.sources.push(location);
+      }
     }
   }
   if (!target.listIds.includes(source.source.listId)) {
@@ -296,7 +301,7 @@ export function compileNetworkRules(
         candidatesByKey.set(rule.canonicalKey, {
           rule,
           key: rule.canonicalKey,
-          sources: [...rule.sources],
+          sources: rule.sources.slice(0, MAX_RULE_SOURCES),
           listIds: [rule.source.listId],
           categories: [rule.category],
         });

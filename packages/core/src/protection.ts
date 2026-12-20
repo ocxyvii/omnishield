@@ -121,18 +121,25 @@ export function normalizeHostname(input: string): string | null {
   return hostname;
 }
 
+export const MAX_PAUSED_SITES = 500;
+
 export function normalizePausedSites(raw: unknown): string[] {
   if (!Array.isArray(raw)) {
     return [];
   }
   const sites = new Set<string>();
-  for (const entry of raw) {
+  const limit = Math.min(raw.length, MAX_PAUSED_SITES * 4);
+  for (let index = 0; index < limit; index += 1) {
+    const entry = raw[index];
     if (typeof entry !== 'string') {
       continue;
     }
     const hostname = normalizeHostname(entry);
     if (hostname) {
       sites.add(hostname);
+      if (sites.size >= MAX_PAUSED_SITES) {
+        break;
+      }
     }
   }
   return [...sites].sort();

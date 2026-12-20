@@ -1,6 +1,6 @@
 # OmniShield Installation Guide
 
-Version 0.5.0 · OmniTrust Africa · Date: 2026-12-17
+Version 0.6.0 · OmniTrust Africa · Date: 2026-12-20
 
 OmniShield is not yet approved or published in any browser store. The store status is **prepared**. Until a store listing is live, install a validated package from `releases/` or load a tested build unpacked.
 
@@ -31,10 +31,10 @@ dist/firefox/
 `bun run release:package` writes validated packages to `releases/`:
 
 ```text
-releases/omnishield-0.5.0-chrome.zip
-releases/omnishield-0.5.0-edge.zip
-releases/omnishield-0.5.0-firefox.zip
-releases/omnishield-0.5.0-firefox.xpi
+releases/omnishield-0.6.0-chrome.zip
+releases/omnishield-0.6.0-edge.zip
+releases/omnishield-0.6.0-firefox.zip
+releases/omnishield-0.6.0-firefox.xpi
 releases/SHA256SUMS.txt
 releases/release-manifest.json
 releases/RELEASE_NOTES.md
@@ -75,9 +75,9 @@ The Firefox build targets Firefox 140 or newer (`strict_min_version: 140.0`) and
 Compare hashes with `releases/SHA256SUMS.txt`:
 
 ```bash
-shasum -a 256 releases/omnishield-0.5.0-chrome.zip
-shasum -a 256 releases/omnishield-0.5.0-edge.zip
-shasum -a 256 releases/omnishield-0.5.0-firefox.zip
+shasum -a 256 releases/omnishield-0.6.0-chrome.zip
+shasum -a 256 releases/omnishield-0.6.0-edge.zip
+shasum -a 256 releases/omnishield-0.6.0-firefox.zip
 ```
 
 Each ZIP contains `manifest.json` at the archive root. Extract it into an empty folder and load that folder unpacked for a manual check.

@@ -370,6 +370,51 @@ export interface YoutubePlayerSnapshot {
   controlsPresent: boolean;
 }
 
+export type YoutubePlayerHealthStatus = 'starting' | 'healthy' | 'degraded' | 'failed';
+
+export type YoutubePlayerHealthIssueCode =
+  | 'player-initialization-failure'
+  | 'playback-startup-failure'
+  | 'media-error'
+  | 'missing-controls'
+  | 'broken-spa-navigation'
+  | 'unexpected-interruption'
+  | 'rule-caused-failure';
+
+export interface YoutubePlayerHealthIssue {
+  code: YoutubePlayerHealthIssueCode;
+  detail: string;
+  detectedAt: string;
+}
+
+export interface YoutubePlayerHealthSnapshot {
+  status: YoutubePlayerHealthStatus;
+  startupComplete: boolean;
+  playbackStarted: boolean;
+  issues: YoutubePlayerHealthIssue[];
+  lastIssue: YoutubePlayerHealthIssue | null;
+}
+
+export interface YoutubeAdvertisingClassification {
+  /** Network blocks are counted by the background service; null means unavailable. */
+  networkDelivered: number | null;
+  cosmeticAdvertisingElements: number;
+  cosmeticPromotionalElements: number;
+  sponsoredLabels: number;
+  creatorSponsoredContent: number;
+  productPlacements: number;
+  promotionalContent: number;
+  removableAdvertising: number;
+  nonRemovablePromotional: number;
+}
+
+export interface YoutubeRuleAttribution {
+  ruleId: number;
+  rulesetId: string;
+  sourceList: string | null;
+  reason: string;
+}
+
 export interface YoutubePageReport {
   isYoutubePage: boolean;
   hostname: string;
@@ -383,6 +428,9 @@ export interface YoutubePageReport {
   playerErrors: number;
   recoveryEvents: number;
   player: YoutubePlayerSnapshot;
+  classification: YoutubeAdvertisingClassification;
+  health: YoutubePlayerHealthSnapshot;
+  ruleAttribution: YoutubeRuleAttribution | null;
   updatedAt: string;
 }
 

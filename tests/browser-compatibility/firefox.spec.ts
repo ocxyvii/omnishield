@@ -11,10 +11,12 @@ const GECKODRIVER =
   process.env.GECKODRIVER ?? '/tmp/omni-browsers/geckodriver/geckodriver';
 const FIREFOX_BIN =
   process.env.FIREFOX_BINARY ??
-  path.join(
-    process.env.HOME ?? '',
-    'Library/Caches/ms-playwright/firefox-1522/firefox/Nightly.app/Contents/MacOS/firefox',
-  );
+  (existsSync('/tmp/omni-browsers/firefox/Firefox.app/Contents/MacOS/firefox')
+    ? '/tmp/omni-browsers/firefox/Firefox.app/Contents/MacOS/firefox'
+    : path.join(
+        process.env.HOME ?? '',
+        'Library/Caches/ms-playwright/firefox-1522/firefox/Nightly.app/Contents/MacOS/firefox',
+      ));
 
 interface Response {
   ok: boolean;
@@ -130,8 +132,9 @@ async function startSession(profile: string): Promise<Driver> {
   const port = await freePort();
   const base = `http://127.0.0.1:${port}`;
   const logs: string[] = [];
-  const process = spawn(GECKODRIVER, ['--port', String(port)], {
+  const process = spawn(GECKODRIVER, ['--port', String(port), '--allow-system-access'], {
     stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...globalThis.process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1' },
   });
   process.stdout?.on('data', (chunk: Buffer) => logs.push(chunk.toString()));
   process.stderr?.on('data', (chunk: Buffer) => logs.push(chunk.toString()));

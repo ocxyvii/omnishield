@@ -1,6 +1,6 @@
 # OmniShield User Guide
 
-This guide covers the OmniShield Chrome extension, Stage 6 build.
+This guide covers the OmniShield 0.6.0 release candidate for Chrome, Edge and Chromium-based browsers.
 OmniShield is made by OmniTrust Africa.
 All settings, filter lists and diagnostics stay in your browser.
 No account is needed.
@@ -10,7 +10,7 @@ No account is needed.
 1. Build the extension with `bun run build:chrome`.
 2. Open `chrome://extensions`.
 3. Turn on **Developer mode**.
-4. Click **Load unpacked** and select `apps/extension/.output/chrome-mv3`.
+4. Click **Load unpacked** and select `dist/chrome` (or extract the Chrome ZIP and select that folder).
 5. Open the OmniShield popup from the toolbar.
 
 On first install, OmniShield opens the setup page.
@@ -64,7 +64,7 @@ The popup shows real counters with their scope:
 
 Each counter says **Unavailable** when the browser API does not provide the value.
 The tracking status shows whether tracking protection is on, off or paused.
-The threat-feed row shows **Unavailable** because this build does not connect to a live threat feed.
+The threat-feed row shows the bundled snapshot status, domain count and local malicious-domain match count where browser feedback is available.
 
 ### YouTube protection
 
@@ -266,7 +266,7 @@ Each number has a source:
 | Rules installed | `declarativeNetRequest` enabled static rulesets and dynamic rules | Static and dynamic counts are shown separately. |
 | Rules compiled, parsed, rejected and unsupported | Filter parser and compiler | Per filter list and total. |
 | Filter list update failures | Subscription manager counters and list status | Failed downloads or refreshes keep the last good list. |
-| Threat-feed matches | No live threat feed is connected | Always shown as **Unavailable**. |
+| Threat-feed matches | Matches against the bundled URLhaus snapshot and user-triggered feed updates | Current tab and session where browser feedback is available. Unavailable when feedback is not exposed. |
 
 Counters reset when the extension worker restarts.
 The UI states this scope next to the counters.
@@ -312,7 +312,7 @@ You can export a fresh file from **Settings > Import/export** and edit it.
 
 - In-stream YouTube video ads are not blocked and are reported as not handled.
 - Creator sponsorship labels and sponsor segments are not removed.
-- No live threat feed is connected. Threat-feed matches are shown as unavailable.
+- The threat feed is a bundled snapshot with user-triggered updates, not a real-time blocklist. Domains outside the snapshot are not blocked by threat-feed rules.
 - Per-tab and session network counters need browser rule-match feedback. Production browsers may not expose it.
 - Counters are kept in memory and reset when the extension worker restarts.
 - This build targets Chromium only. Firefox and Safari are not supported.

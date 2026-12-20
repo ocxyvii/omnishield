@@ -168,6 +168,12 @@ export function assessCosmeticSelector(input: {
   if (selector.length > 512) {
     return { safe: false, reason: 'The cosmetic selector is longer than 512 characters.' };
   }
+  if (/:has\s*\(/i.test(selector)) {
+    return {
+      safe: false,
+      reason: 'The :has() selector is not supported because it can be very expensive on hostile pages.',
+    };
+  }
   if (hasTopLevelComma(selector)) {
     return { safe: false, reason: 'Selector lists with commas are not supported.' };
   }

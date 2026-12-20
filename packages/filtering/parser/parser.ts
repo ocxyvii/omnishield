@@ -54,38 +54,47 @@ function metadataKey(rawKey: string): string {
   return rawKey.trim().toLowerCase().replace(/[\s_-]+/g, '');
 }
 
+function sanitizeMetadataValue(raw: string, maxLength: number): string {
+  const cleaned = raw
+    .replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ')
+    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return cleaned.length > maxLength ? cleaned.slice(0, maxLength) : cleaned;
+}
+
 function parseMetadataLine(line: string, metadata: FilterListMetadata): void {
   const match = /^!\s*([A-Za-z][A-Za-z0-9 _-]*):\s*(.*)$/.exec(line);
   if (!match) {
     return;
   }
   const key = metadataKey(match[1] ?? '');
-  const value = (match[2] ?? '').trim();
+  const value = sanitizeMetadataValue(match[2] ?? '', 1024);
   if (!value) {
     return;
   }
   switch (key) {
     case 'title':
-      metadata.title = value;
+      metadata.title = sanitizeMetadataValue(value, 256);
       break;
     case 'homepage':
-      metadata.homepage = value;
+      metadata.homepage = sanitizeMetadataValue(value, 1024);
       break;
     case 'licence':
     case 'license':
-      metadata.licence = value;
+      metadata.licence = sanitizeMetadataValue(value, 256);
       break;
     case 'version':
-      metadata.version = value;
+      metadata.version = sanitizeMetadataValue(value, 128);
       break;
     case 'expires':
-      metadata.expires = value;
+      metadata.expires = sanitizeMetadataValue(value, 128);
       break;
     case 'redirect':
-      metadata.redirect = value;
+      metadata.redirect = sanitizeMetadataValue(value, 1024);
       break;
     case 'lastmodified':
-      metadata.lastModified = value;
+      metadata.lastModified = sanitizeMetadataValue(value, 128);
       break;
     default:
       break;
@@ -216,7 +225,15 @@ function parseCosmeticLine(
   const excludeDomains: string[] = [];
 
   if (domainPart.trim()) {
-    for (const rawEntry of domainPart.split(',')) {
+    const rawEntries = domainPart.split(',');
+    if (rawEntries.length > 1000) {
+      return invalidLine(
+        source,
+        'too-long',
+        'The cosmetic filter has more than 1000 domain entries.',
+      );
+    }
+    for (const rawEntry of rawEntries) {
       const entry = rawEntry.trim();
       if (!entry) {
         return invalidLine(
@@ -418,7 +435,8 @@ export function parseFilterList(input: ParseFilterListInput): ParsedFilterList {
   const metadata: FilterListMetadata = {};
   const rules: ParsedRule[] = [];
   const diagnostics: ParseDiagnostic[] = [];
-  const lines = input.text.split(/\r?\n/);
+  const text = typeof input.text === 'string' ? input.text : '';
+  const lines = text.split(/\r?\n/);
 
   const stats: ParseStats = {
     totalLines: 0,

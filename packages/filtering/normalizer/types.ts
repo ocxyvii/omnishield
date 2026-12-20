@@ -6,6 +6,8 @@ import type {
 } from '../parser/types';
 import type { RuleCategory } from '../types';
 
+export const MAX_RULE_SOURCES = 32;
+
 export interface NormalizedNetworkRule extends NetworkRule {
   canonicalKey: string;
   specificity: number;

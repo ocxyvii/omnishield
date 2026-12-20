@@ -1,6 +1,6 @@
 # OmniShield Store Submission Checklist
 
-Version: 0.5.0 · Publisher: OmniTrust Africa · Date: 2026-12-17
+Version: 0.6.0 · Publisher: OmniTrust Africa · Date: 2026-12-20
 
 **Submission status: Prepared — not submitted.** No store has approved or published OmniShield. Do not mark any listing as live or approved until the relevant store confirms it.
 
@@ -8,9 +8,9 @@ Version: 0.5.0 · Publisher: OmniTrust Africa · Date: 2026-12-17
 
 | Store | File | Source build | Notes |
 | --- | --- | --- | --- |
-| Chrome Web Store | `releases/omnishield-0.5.0-chrome.zip` | `dist/chrome/` | Manifest V3, `manifest.json` at ZIP root. |
-| Microsoft Edge Add-ons | `releases/omnishield-0.5.0-edge.zip` | `dist/edge/` | Manifest V3, `manifest.json` at ZIP root. |
-| Firefox Add-ons (AMO) | `releases/omnishield-0.5.0-firefox.zip` (same bytes as `.xpi`) | `dist/firefox/` | Manifest V3, Gecko ID `omnishield@omnitrust.africa`, `strict_min_version: 140.0`. Source submission may be requested by AMO. |
+| Chrome Web Store | `releases/omnishield-0.6.0-chrome.zip` | `dist/chrome/` | Manifest V3, `manifest.json` at ZIP root. |
+| Microsoft Edge Add-ons | `releases/omnishield-0.6.0-edge.zip` | `dist/edge/` | Manifest V3, `manifest.json` at ZIP root. |
+| Firefox Add-ons (AMO) | `releases/omnishield-0.6.0-firefox.zip` (same bytes as `.xpi`) | `dist/firefox/` | Manifest V3, Gecko ID `omnishield@omnitrust.africa`, `strict_min_version: 140.0`. Source submission may be requested by AMO. |
 
 Checksums: `releases/SHA256SUMS.txt`. Manifest: `releases/release-manifest.json`. Release notes: `releases/RELEASE_NOTES.md`.
 
@@ -103,7 +103,7 @@ No test credentials, accounts or paid services are needed. Filter updates use pu
 ## 8. Submission checklist
 
 - [x] Validated Chrome, Edge and Firefox builds packaged with checksums.
-- [x] Version 0.5.0 in manifest and listing copy.
+- [x] Version 0.6.0 in manifest and listing copy.
 - [x] Listing description, permission justifications and privacy disclosures drafted.
 - [x] Icons and screenshots captured (review screenshots before upload).
 - [x] Testing and support instructions prepared.

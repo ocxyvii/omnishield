@@ -15,11 +15,15 @@ export function getBundledDefinition(id: string): BundledFilterListDefinition | 
 }
 
 export function getBundledText(id: string): string | undefined {
-  return BUNDLED_FILTER_LIST_TEXTS[id];
+  return Object.prototype.hasOwnProperty.call(BUNDLED_FILTER_LIST_TEXTS, id)
+    ? BUNDLED_FILTER_LIST_TEXTS[id]
+    : undefined;
 }
 
 export function getBundledRulesetRules(rulesetId: string): DnrRule[] {
-  return BUNDLED_RULESET_RULES[rulesetId] ?? [];
+  return Object.prototype.hasOwnProperty.call(BUNDLED_RULESET_RULES, rulesetId)
+    ? BUNDLED_RULESET_RULES[rulesetId] ?? []
+    : [];
 }
 
 export function getBundledRulesetIdForList(listId: string): string | null {

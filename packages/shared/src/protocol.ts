@@ -583,6 +583,109 @@ function isYoutubePlayerSnapshot(value: unknown): value is YoutubePlayerSnapshot
   );
 }
 
+const YOUTUBE_HEALTH_ISSUE_CODES = [
+  'player-initialization-failure',
+  'playback-startup-failure',
+  'media-error',
+  'missing-controls',
+  'broken-spa-navigation',
+  'unexpected-interruption',
+  'rule-caused-failure',
+] as const;
+
+function isYoutubeHealthIssue(value: unknown): boolean {
+  return (
+    isPlainObject(value) &&
+    hasOnlyKeys(value, ['code', 'detail', 'detectedAt']) &&
+    typeof value.code === 'string' &&
+    (YOUTUBE_HEALTH_ISSUE_CODES as readonly string[]).includes(value.code) &&
+    typeof value.detail === 'string' &&
+    value.detail.length <= 1000 &&
+    isNonEmptyString(value.detectedAt, 64)
+  );
+}
+
+function isYoutubeHealthSnapshot(value: unknown): boolean {
+  if (!isPlainObject(value)) {
+    return false;
+  }
+  if (
+    !hasOnlyKeys(value, [
+      'status',
+      'startupComplete',
+      'playbackStarted',
+      'issues',
+      'lastIssue',
+    ])
+  ) {
+    return false;
+  }
+  return (
+    (value.status === 'starting' ||
+      value.status === 'healthy' ||
+      value.status === 'degraded' ||
+      value.status === 'failed') &&
+    typeof value.startupComplete === 'boolean' &&
+    typeof value.playbackStarted === 'boolean' &&
+    Array.isArray(value.issues) &&
+    value.issues.length <= 50 &&
+    value.issues.every(isYoutubeHealthIssue) &&
+    (value.lastIssue === null || isYoutubeHealthIssue(value.lastIssue))
+  );
+}
+
+function isYoutubeAdvertisingClassification(value: unknown): boolean {
+  if (!isPlainObject(value)) {
+    return false;
+  }
+  if (
+    !hasOnlyKeys(value, [
+      'networkDelivered',
+      'cosmeticAdvertisingElements',
+      'cosmeticPromotionalElements',
+      'sponsoredLabels',
+      'creatorSponsoredContent',
+      'productPlacements',
+      'promotionalContent',
+      'removableAdvertising',
+      'nonRemovablePromotional',
+    ])
+  ) {
+    return false;
+  }
+  const nonNegativeInt = (entry: unknown): boolean =>
+    typeof entry === 'number' && Number.isInteger(entry) && entry >= 0;
+  return (
+    (value.networkDelivered === null || nonNegativeInt(value.networkDelivered)) &&
+    nonNegativeInt(value.cosmeticAdvertisingElements) &&
+    nonNegativeInt(value.cosmeticPromotionalElements) &&
+    nonNegativeInt(value.sponsoredLabels) &&
+    nonNegativeInt(value.creatorSponsoredContent) &&
+    nonNegativeInt(value.productPlacements) &&
+    nonNegativeInt(value.promotionalContent) &&
+    nonNegativeInt(value.removableAdvertising) &&
+    nonNegativeInt(value.nonRemovablePromotional)
+  );
+}
+
+function isYoutubeRuleAttribution(value: unknown): boolean {
+  if (value === null) {
+    return true;
+  }
+  return (
+    isPlainObject(value) &&
+    hasOnlyKeys(value, ['ruleId', 'rulesetId', 'sourceList', 'reason']) &&
+    typeof value.ruleId === 'number' &&
+    Number.isInteger(value.ruleId) &&
+    value.ruleId > 0 &&
+    isNonEmptyString(value.rulesetId, 128) &&
+    (value.sourceList === null ||
+      (typeof value.sourceList === 'string' && value.sourceList.length <= 256)) &&
+    typeof value.reason === 'string' &&
+    value.reason.length <= 1000
+  );
+}
+
 function isYoutubePageReport(value: unknown): value is YoutubePageReport {
   if (!isPlainObject(value)) {
     return false;
@@ -601,6 +704,9 @@ function isYoutubePageReport(value: unknown): value is YoutubePageReport {
       'playerErrors',
       'recoveryEvents',
       'player',
+      'classification',
+      'health',
+      'ruleAttribution',
       'updatedAt',
     ])
   ) {
@@ -625,6 +731,9 @@ function isYoutubePageReport(value: unknown): value is YoutubePageReport {
     nonNegativeInt(value.playerErrors) &&
     nonNegativeInt(value.recoveryEvents) &&
     isYoutubePlayerSnapshot(value.player) &&
+    isYoutubeAdvertisingClassification(value.classification) &&
+    isYoutubeHealthSnapshot(value.health) &&
+    isYoutubeRuleAttribution(value.ruleAttribution) &&
     isNonEmptyString(value.updatedAt, 64)
   );
 }
@@ -730,22 +839,30 @@ export function isSettingsSnapshot(value: unknown): value is SettingsSnapshot {
     typeof value.schemaVersion === 'number' &&
     typeof value.protectionEnabled === 'boolean' &&
     Array.isArray(value.pausedSites) &&
-    value.pausedSites.every((site) => typeof site === 'string') &&
+    value.pausedSites.length <= 500 &&
+    value.pausedSites.every((site) => typeof site === 'string' && site.length <= 2048) &&
     Array.isArray(value.cosmeticDisabledSites) &&
-    value.cosmeticDisabledSites.every((site) => typeof site === 'string') &&
+    value.cosmeticDisabledSites.length <= 500 &&
+    value.cosmeticDisabledSites.every((site) => typeof site === 'string' && site.length <= 2048) &&
     Array.isArray(value.temporaryCosmeticExceptions) &&
+    value.temporaryCosmeticExceptions.length <= 200 &&
     value.temporaryCosmeticExceptions.every(
       (entry) =>
         isPlainObject(entry) &&
         typeof entry.hostname === 'string' &&
-        typeof entry.expiresAt === 'string',
+        entry.hostname.length <= 2048 &&
+        typeof entry.expiresAt === 'string' &&
+        entry.expiresAt.length <= 64,
     ) &&
     Array.isArray(value.disabledCosmeticRules) &&
+    value.disabledCosmeticRules.length <= 2000 &&
     value.disabledCosmeticRules.every(
       (entry) =>
         isPlainObject(entry) &&
         typeof entry.hostname === 'string' &&
-        typeof entry.ruleKey === 'string',
+        entry.hostname.length <= 2048 &&
+        typeof entry.ruleKey === 'string' &&
+        entry.ruleKey.length <= 2048,
     ) &&
     isThemePreference(value.theme) &&
     typeof value.onboardingComplete === 'boolean' &&
@@ -754,6 +871,7 @@ export function isSettingsSnapshot(value: unknown): value is SettingsSnapshot {
     typeof value.safeParameterRemovalEnabled === 'boolean' &&
     typeof value.maliciousDomainProtectionEnabled === 'boolean' &&
     Array.isArray(value.parameterExceptionSites) &&
-    value.parameterExceptionSites.every((site) => typeof site === 'string')
+    value.parameterExceptionSites.length <= 500 &&
+    value.parameterExceptionSites.every((site) => typeof site === 'string' && site.length <= 2048)
   );
 }

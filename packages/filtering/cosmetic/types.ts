@@ -25,7 +25,8 @@ export interface CompiledCosmeticRule {
   sources: CosmeticRuleSource[];
 }
 
-export type CosmeticCompileDiagnosticCode = 'unsafe-selector';
+export type CosmeticCompileDiagnosticCode = 'unsafe-selector' | 'rule-limit';
+export const MAX_COMPILED_COSMETIC_RULES = 5000;
 
 export interface CosmeticCompileDiagnostic {
   code: CosmeticCompileDiagnosticCode;

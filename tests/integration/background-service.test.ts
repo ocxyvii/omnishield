@@ -680,6 +680,129 @@ describe('background service: recovery, validation and storage failures', () => 
     expect(enabled.events.map((event) => event.code)).toContain('DIAGNOSTICS_SETTING_CHANGED');
   });
 
+  it('attributes a YouTube player failure to the recent rule and disables only that rule', async () => {
+    const { adapter, diagnostics, filterEngine, service } = createHarness();
+    adapter.openTab(1, 'https://www.youtube.com/watch?v=test', 'YouTube');
+    await filterEngine.initialize();
+    const sender: MessageSenderInfo = {
+      id: TEST_EXTENSION_ID,
+      tabId: 1,
+      url: 'https://www.youtube.com/watch?v=test',
+      origin: 'https://www.youtube.com',
+      frameId: 0,
+    };
+    adapter.dnr.emitRuleMatchedDebug({
+      ruleId: YOUTUBE_NETWORK_RULE_IDS[0],
+      rulesetId: 'advertising',
+      tabId: 1,
+      url: 'https://googleads.g.doubleclick.net/pagead/ads',
+      requestType: 'script',
+    });
+    const issue = {
+      code: 'media-error' as const,
+      detail: 'Media error 4: MEDIA_ERR_SRC_NOT_SUPPORTED.',
+      detectedAt: '2026-12-15T10:00:01.000Z',
+    };
+    const report = {
+      isYoutubePage: true,
+      hostname: 'www.youtube.com',
+      url: 'https://www.youtube.com/watch?v=test',
+      cosmeticElementsHidden: 1,
+      hiddenSelectors: ['#player-ads'],
+      advertisingCasesDetected: 1,
+      advertisingCasesNotHandled: 0,
+      detectedSelectors: ['#player-ads'],
+      creatorSponsoredLabelsDetected: 0,
+      playerErrors: 1,
+      recoveryEvents: 0,
+      player: {
+        playerPresent: true,
+        videoPresent: true,
+        playerState: 2,
+        adState: -1,
+        paused: true,
+        readyState: 1,
+        currentTime: 0,
+        duration: 0,
+        fullscreen: false,
+        errorCode: 4,
+        errorMessage: 'MEDIA_ERR_SRC_NOT_SUPPORTED',
+        controlsPresent: true,
+      },
+      classification: {
+        networkDelivered: null,
+        cosmeticAdvertisingElements: 1,
+        cosmeticPromotionalElements: 0,
+        sponsoredLabels: 0,
+        creatorSponsoredContent: 0,
+        productPlacements: 0,
+        promotionalContent: 0,
+        removableAdvertising: 1,
+        nonRemovablePromotional: 0,
+      },
+      health: {
+        status: 'failed' as const,
+        startupComplete: false,
+        playbackStarted: false,
+        issues: [issue],
+        lastIssue: issue,
+      },
+      ruleAttribution: null,
+      updatedAt: '2026-12-15T10:00:01.000Z',
+    };
+    const accepted = await service.handleContentMessage(
+      { type: 'CONTENT_SCRIPT_YOUTUBE_REPORT', report },
+      sender,
+    );
+    expect(accepted).toMatchObject({ ok: true, data: { accepted: true } });
+
+    const audit = await diagnostics.list();
+    const codes = audit.map((event) => event.code);
+    expect(codes).toContain('YOUTUBE_PLAYER_ERROR');
+    expect(codes).toContain('YOUTUBE_RULE_CAUSED_FAILURE');
+    expect(codes).toContain('YOUTUBE_RULE_DISABLED');
+    expect(codes).toContain('YOUTUBE_RECOVERY');
+    const attributionEvent = audit.find((event) => event.code === 'YOUTUBE_RULE_CAUSED_FAILURE');
+    expect(attributionEvent).toMatchObject({
+      ruleId: YOUTUBE_NETWORK_RULE_IDS[0],
+      rulesetId: 'advertising',
+      sourceList: 'OmniShield YouTube protection',
+      category: 'advertising',
+      site: 'www.youtube.com',
+    });
+
+    const state = await expectOk(
+      await service.handleRequest({ type: 'GET_STATE' }, TRUSTED_SENDER),
+    );
+    expect(state.youtube.page?.ruleAttribution).toMatchObject({
+      ruleId: YOUTUBE_NETWORK_RULE_IDS[0],
+      rulesetId: 'advertising',
+      sourceList: 'OmniShield YouTube protection',
+    });
+    expect(state.youtube.page?.health.issues.map((entry) => entry.code)).toContain('media-error');
+    expect(state.youtube.page?.recoveryEvents).toBe(1);
+    expect(state.youtube.page?.classification.networkDelivered).toBe(1);
+    expect(state.youtube.networkRequestsBlockedByYoutubeRules).toBe(1);
+
+    expect(await filterEngine.getDisabledYoutubeRules()).toEqual([YOUTUBE_NETWORK_RULE_IDS[0]]);
+    const exception = adapter.dnr.dynamicRules.find(
+      (rule) =>
+        rule.action.type === 'allow' &&
+        rule.condition.urlFilter === '||googleads.g.doubleclick.net/pagead/',
+    );
+    expect(exception?.priority).toBe(1_000_001);
+    expect(
+      adapter.dnr.dynamicRules.some(
+        (rule) =>
+          rule.action.type === 'allow' &&
+          (rule.condition.urlFilter ?? '').includes('instream/ad_status.js'),
+      ),
+    ).toBe(false);
+    expect(adapter.dnr.enabledRulesets.has('tracking')).toBe(true);
+    expect(adapter.dnr.enabledRulesets.has('advertising')).toBe(true);
+    expect(adapter.dnr.enabledRulesets.has('malvertising')).toBe(true);
+  });
+
   it('imports settings, toggles notifications, and resets filter configuration', async () => {
     const { service } = createHarness();
     await service.handleRequest({ type: 'SET_THEME', theme: 'light' }, TRUSTED_SENDER);

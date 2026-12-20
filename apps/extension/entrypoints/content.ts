@@ -16,6 +16,7 @@ import {
   YoutubePlayerMonitor,
   detectYoutubeAdvertising,
   isYoutubePageUrl,
+  isYoutubePlayerPageUrl,
 } from '@omnishield/youtube-protection';
 
 type ContentReply = BackgroundResponse<{
@@ -62,10 +63,14 @@ export default defineContentScript({
     const youtubeMonitor = new YoutubePlayerMonitor({
       document,
       pollIntervalMs: 1000,
+      expectPlayer: () => isYoutubePlayerPageUrl(location.href),
       onUpdate() {
         scheduleYoutubeReport();
       },
       onError() {
+        scheduleYoutubeReport();
+      },
+      onHealthIssue() {
         scheduleYoutubeReport();
       },
     });
@@ -120,6 +125,9 @@ export default defineContentScript({
         playerErrors: youtubePageErrorCount,
         recoveryEvents: youtubeRecoveryCount,
         player,
+        classification: detection.classification,
+        health: youtubeMonitor.getHealth(),
+        ruleAttribution: null,
         updatedAt: new Date().toISOString(),
       };
     }
@@ -222,7 +230,10 @@ export default defineContentScript({
       }
       navigationInFlight = true;
       try {
+        const previousHref = currentHref;
         currentHref = location.href;
+        youtubeMonitor.noteNavigation(previousHref, currentHref);
+        youtubeMonitor.resetHealth();
         youtubeMonitor.stop();
         youtubePageErrorCount = 0;
         youtubeRecoveryCount = 0;

@@ -609,7 +609,11 @@ test.describe('OmniShield live YouTube compatibility', () => {
           ).map((element) => element.getAttribute('data-omni-hidden-rule') ?? '');
           return {
             player: visible('#movie_player'),
-            title: visible('h1.ytd-watch-metadata') || visible('#title h1'),
+            title:
+              visible('h1.ytd-watch-metadata') ||
+              visible('#title h1') ||
+              visible('ytd-watch-metadata h1') ||
+              visible('#above-the-fold h1'),
             owner: visible('#owner') || visible('ytd-video-owner-renderer'),
             description: visible('#description') || visible('#description-inline-expander'),
             controls: visible('.ytp-chrome-bottom') || visible('.ytp-chrome-controls'),

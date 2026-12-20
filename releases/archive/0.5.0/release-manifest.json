@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "product": "OmniShield",
+  "publisher": "OmniTrust Africa",
+  "version": "0.5.0",
+  "generatedAt": "2026-12-18T06:40:22.602Z",
+  "validatedAt": "2026-12-18T06:40:02.222Z",
+  "artifacts": [
+    {
+      "browser": "Google Chrome",
+      "store": "Chrome Web Store",
+      "packageFile": "releases/omnishield-0.5.0-chrome.zip",
+      "sourceDirectory": "dist/chrome/",
+      "sourceSha256": "4f3132188e820032052a12aaaa160e520043db9391ed4c44ab415fd08e16c1a0",
+      "zipSha256": "5a817bbb3453a44447ca971118f2f79cf49dd4dd2773d6d0ba5a4645e9fb4efa",
+      "bytes": 175027,
+      "files": 32,
+      "validatedAt": "2026-12-18T06:40:02.183Z"
+    },
+    {
+      "browser": "Microsoft Edge",
+      "store": "Microsoft Edge Add-ons",
+      "packageFile": "releases/omnishield-0.5.0-edge.zip",
+      "sourceDirectory": "dist/edge/",
+      "sourceSha256": "d90201a64c79ae686a997ada014f670c785b4960a45803a9aba53c0a36a48282",
+      "zipSha256": "d4259377864283e4e62a2ca9e4f3ef3d92477e86e4ae2d82f030d53fc30b5d71",
+      "bytes": 175027,
+      "files": 32,
+      "validatedAt": "2026-12-18T06:40:02.205Z"
+    },
+    {
+      "browser": "Mozilla Firefox",
+      "store": "Firefox Add-ons (AMO)",
+      "packageFile": "releases/omnishield-0.5.0-firefox.zip",
+      "sourceDirectory": "dist/firefox/",
+      "sourceSha256": "825e5cd04e715c030dce17f69f2c0a5e6277a1c3dea167bb671df70b9b8396bd",
+      "zipSha256": "ec5e7cf4987022ac00b78ccc088742656905a168dd29642541feccb94ac22a74",
+      "bytes": 175102,
+      "files": 32,
+      "validatedAt": "2026-12-18T06:40:02.222Z"
+    }
+  ],
+  "checksumsFile": "releases/SHA256SUMS.txt",
+  "releaseNotes": "releases/RELEASE_NOTES.md",
+  "note": "Only builds validated by scripts/release/validate-builds.ts are packaged. Store submission status is prepared; no store approval or publication is claimed."
+}

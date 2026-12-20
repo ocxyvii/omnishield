@@ -2,42 +2,42 @@
   "schemaVersion": 1,
   "product": "OmniShield",
   "publisher": "OmniTrust Africa",
-  "version": "0.5.0",
-  "generatedAt": "2026-12-18T06:40:22.602Z",
-  "validatedAt": "2026-12-18T06:40:02.222Z",
+  "version": "0.6.0",
+  "generatedAt": "2026-12-20T04:41:51.087Z",
+  "validatedAt": "2026-12-20T04:41:50.710Z",
   "artifacts": [
     {
       "browser": "Google Chrome",
       "store": "Chrome Web Store",
-      "packageFile": "releases/omnishield-0.5.0-chrome.zip",
+      "packageFile": "releases/omnishield-0.6.0-chrome.zip",
       "sourceDirectory": "dist/chrome/",
-      "sourceSha256": "4f3132188e820032052a12aaaa160e520043db9391ed4c44ab415fd08e16c1a0",
-      "zipSha256": "5a817bbb3453a44447ca971118f2f79cf49dd4dd2773d6d0ba5a4645e9fb4efa",
-      "bytes": 175027,
+      "sourceSha256": "a68b78b21faddd0f0d5002e31f562c1a0bdf2d5945645bc9507ffdaa7f4977b4",
+      "zipSha256": "0f8dea89b9cc799f4c473a9f868a432df783c866cab08bada6c5915d3c606494",
+      "bytes": 178958,
       "files": 32,
-      "validatedAt": "2026-12-18T06:40:02.183Z"
+      "validatedAt": "2026-12-20T04:41:50.544Z"
     },
     {
       "browser": "Microsoft Edge",
       "store": "Microsoft Edge Add-ons",
-      "packageFile": "releases/omnishield-0.5.0-edge.zip",
+      "packageFile": "releases/omnishield-0.6.0-edge.zip",
       "sourceDirectory": "dist/edge/",
-      "sourceSha256": "d90201a64c79ae686a997ada014f670c785b4960a45803a9aba53c0a36a48282",
-      "zipSha256": "d4259377864283e4e62a2ca9e4f3ef3d92477e86e4ae2d82f030d53fc30b5d71",
-      "bytes": 175027,
+      "sourceSha256": "2d3972d34b44760d1a082f7d66de27b66f7854b18ca9ceb9d0f3755fb6a1d57c",
+      "zipSha256": "b3a387a77472313e3053236d4e16e04ebf4b88d043ef4ac3da33c9fb58d78998",
+      "bytes": 178958,
       "files": 32,
-      "validatedAt": "2026-12-18T06:40:02.205Z"
+      "validatedAt": "2026-12-20T04:41:50.609Z"
     },
     {
       "browser": "Mozilla Firefox",
       "store": "Firefox Add-ons (AMO)",
-      "packageFile": "releases/omnishield-0.5.0-firefox.zip",
+      "packageFile": "releases/omnishield-0.6.0-firefox.zip",
       "sourceDirectory": "dist/firefox/",
-      "sourceSha256": "825e5cd04e715c030dce17f69f2c0a5e6277a1c3dea167bb671df70b9b8396bd",
-      "zipSha256": "ec5e7cf4987022ac00b78ccc088742656905a168dd29642541feccb94ac22a74",
-      "bytes": 175102,
+      "sourceSha256": "c906894074b0dd3d0c2da289c06158746b4f959a0dc4022adb0219ce06d598c9",
+      "zipSha256": "c5b8be0f9f676c15390a79794254ffa2022baa44450e1d1612f56346acab417e",
+      "bytes": 179032,
       "files": 32,
-      "validatedAt": "2026-12-18T06:40:02.222Z"
+      "validatedAt": "2026-12-20T04:41:50.706Z"
     }
   ],
   "checksumsFile": "releases/SHA256SUMS.txt",

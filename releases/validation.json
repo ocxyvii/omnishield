@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "version": "0.5.0",
-  "validatedAt": "2026-12-18T06:40:02.222Z",
+  "version": "0.6.0",
+  "validatedAt": "2026-12-20T04:41:50.710Z",
   "targets": [
     {
       "target": "chrome",
       "directory": "dist/chrome",
       "files": 32,
-      "version": "0.5.0",
-      "sha256": "4f3132188e820032052a12aaaa160e520043db9391ed4c44ab415fd08e16c1a0",
-      "buildManifestSha256": "4f3132188e820032052a12aaaa160e520043db9391ed4c44ab415fd08e16c1a0",
-      "validatedAt": "2026-12-18T06:40:02.183Z",
+      "version": "0.6.0",
+      "sha256": "a68b78b21faddd0f0d5002e31f562c1a0bdf2d5945645bc9507ffdaa7f4977b4",
+      "buildManifestSha256": "a68b78b21faddd0f0d5002e31f562c1a0bdf2d5945645bc9507ffdaa7f4977b4",
+      "validatedAt": "2026-12-20T04:41:50.544Z",
       "checks": [
         {
           "name": "manifest-json",
@@ -25,7 +25,7 @@
         {
           "name": "version-match",
           "passed": true,
-          "detail": "manifest version 0.5.0 vs package 0.5.0."
+          "detail": "manifest version 0.6.0 vs package 0.6.0."
         },
         {
           "name": "name",
@@ -200,7 +200,7 @@
         {
           "name": "matches-builds-json",
           "passed": true,
-          "detail": "Directory SHA-256 matches dist/builds.json (4f3132188e820032...)."
+          "detail": "Directory SHA-256 matches dist/builds.json (a68b78b21faddd0f...)."
         }
       ],
       "passed": true
@@ -209,10 +209,10 @@
       "target": "edge",
       "directory": "dist/edge",
       "files": 32,
-      "version": "0.5.0",
-      "sha256": "d90201a64c79ae686a997ada014f670c785b4960a45803a9aba53c0a36a48282",
-      "buildManifestSha256": "d90201a64c79ae686a997ada014f670c785b4960a45803a9aba53c0a36a48282",
-      "validatedAt": "2026-12-18T06:40:02.205Z",
+      "version": "0.6.0",
+      "sha256": "2d3972d34b44760d1a082f7d66de27b66f7854b18ca9ceb9d0f3755fb6a1d57c",
+      "buildManifestSha256": "2d3972d34b44760d1a082f7d66de27b66f7854b18ca9ceb9d0f3755fb6a1d57c",
+      "validatedAt": "2026-12-20T04:41:50.609Z",
       "checks": [
         {
           "name": "manifest-json",
@@ -227,7 +227,7 @@
         {
           "name": "version-match",
           "passed": true,
-          "detail": "manifest version 0.5.0 vs package 0.5.0."
+          "detail": "manifest version 0.6.0 vs package 0.6.0."
         },
         {
           "name": "name",
@@ -402,7 +402,7 @@
         {
           "name": "matches-builds-json",
           "passed": true,
-          "detail": "Directory SHA-256 matches dist/builds.json (d90201a64c79ae68...)."
+          "detail": "Directory SHA-256 matches dist/builds.json (2d3972d34b44760d...)."
         }
       ],
       "passed": true
@@ -411,10 +411,10 @@
       "target": "firefox",
       "directory": "dist/firefox",
       "files": 32,
-      "version": "0.5.0",
-      "sha256": "825e5cd04e715c030dce17f69f2c0a5e6277a1c3dea167bb671df70b9b8396bd",
-      "buildManifestSha256": "825e5cd04e715c030dce17f69f2c0a5e6277a1c3dea167bb671df70b9b8396bd",
-      "validatedAt": "2026-12-18T06:40:02.222Z",
+      "version": "0.6.0",
+      "sha256": "c906894074b0dd3d0c2da289c06158746b4f959a0dc4022adb0219ce06d598c9",
+      "buildManifestSha256": "c906894074b0dd3d0c2da289c06158746b4f959a0dc4022adb0219ce06d598c9",
+      "validatedAt": "2026-12-20T04:41:50.706Z",
       "checks": [
         {
           "name": "manifest-json",
@@ -429,7 +429,7 @@
         {
           "name": "version-match",
           "passed": true,
-          "detail": "manifest version 0.5.0 vs package 0.5.0."
+          "detail": "manifest version 0.6.0 vs package 0.6.0."
         },
         {
           "name": "name",
@@ -614,7 +614,7 @@
         {
           "name": "matches-builds-json",
           "passed": true,
-          "detail": "Directory SHA-256 matches dist/builds.json (825e5cd04e715c03...)."
+          "detail": "Directory SHA-256 matches dist/builds.json (c906894074b0dd3d...)."
         }
       ],
       "passed": true

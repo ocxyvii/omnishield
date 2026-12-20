@@ -67,7 +67,17 @@ function parseDomainEntries(
     return { included, excluded };
   }
 
-  for (const rawEntry of value.split('|')) {
+  const rawEntries = value.split('|');
+  if (rawEntries.length > 1000) {
+    issues.push({
+      code: 'too-long',
+      reason: `The ${optionName} option has more than 1000 domain entries.`,
+      option: optionName,
+    });
+    return { included, excluded };
+  }
+
+  for (const rawEntry of rawEntries) {
     const entry = rawEntry.trim();
     if (!entry) {
       issues.push({

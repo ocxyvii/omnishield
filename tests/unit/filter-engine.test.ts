@@ -7,6 +7,7 @@ import {
   type FilterFetchResponse,
 } from '@omnishield/filtering';
 import { FakeDnrPort } from '../helpers/fake-dnr';
+import { YOUTUBE_NETWORK_RULE_IDS } from '@omnishield/youtube-protection';
 import { MemoryStorageArea } from '../helpers/memory-storage';
 
 function fixture(name: string): string {
@@ -237,6 +238,101 @@ describe('filter engine: custom rules and diagnostics', () => {
     const state = await engine.getState();
     expect(state.customRules).toBe('/custom/base.js$script');
     expect(dnr.dynamicRules.map((rule) => rule.condition.urlFilter)).toEqual(['/custom/base.js']);
+  });
+});
+
+describe('filter engine: allowlist network exceptions', () => {
+  it('installs high-priority allow rules for paused sites and removes them when resumed', async () => {
+    let pausedSites: string[] = [];
+    let protectionEnabled = true;
+    const storage = new MemoryStorageArea();
+    const dnr = new FakeDnrPort();
+    const engine = new FilterEngine({
+      storage,
+      dnr,
+      now: () => new Date('2026-12-15T10:00:00.000Z'),
+      getPrivacyContext: () => ({
+        protectionEnabled,
+        trackingProtectionEnabled: true,
+        safeParameterRemovalEnabled: true,
+        maliciousDomainProtectionEnabled: true,
+        pausedSites,
+        parameterExceptionSites: [],
+        maliciousDomains: [],
+      }),
+    });
+    await engine.initialize();
+    expect(dnr.dynamicRules).toEqual([]);
+
+    pausedSites = ['news.example.test'];
+    await engine.synchronize();
+    const allowRules = dnr.dynamicRules.filter((rule) => rule.action.type === 'allow');
+    expect(allowRules).toHaveLength(2);
+    expect(allowRules.map((rule) => rule.priority)).toEqual([1_000_000, 1_000_000]);
+    expect(allowRules.map((rule) => rule.condition)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ urlFilter: '*', initiatorDomains: ['news.example.test'] }),
+        expect.objectContaining({ urlFilter: '*', requestDomains: ['news.example.test'] }),
+      ]),
+    );
+    expect((await engine.getState()).stats.dynamicRuleCount).toBe(2);
+
+    // Paused-site exceptions override user lists too, and keep stable rule ids.
+    await engine.setCustomRules('/ads/banner.js$script');
+    const withCustom = dnr.dynamicRules.filter((rule) => rule.action.type === 'allow');
+    expect(withCustom.map((rule) => rule.id)).toEqual(allowRules.map((rule) => rule.id));
+    expect(dnr.dynamicRules.filter((rule) => rule.action.type === 'block')).toHaveLength(1);
+    expect((await engine.getState()).stats.dynamicRuleCount).toBe(3);
+
+    pausedSites = [];
+    await engine.synchronize();
+    expect(dnr.dynamicRules.filter((rule) => rule.action.type === 'allow')).toEqual([]);
+    expect(dnr.dynamicRules).toHaveLength(1);
+    expect((await engine.getState()).stats.dynamicRuleCount).toBe(1);
+
+    // Global protection off needs no allowlist rules because blocking is disabled.
+    pausedSites = ['news.example.test'];
+    protectionEnabled = false;
+    await engine.synchronize();
+    expect(dnr.dynamicRules).toEqual([]);
+    protectionEnabled = true;
+    await engine.synchronize();
+    expect(dnr.dynamicRules.filter((rule) => rule.action.type === 'allow')).toHaveLength(2);
+  });
+});
+
+describe('filter engine: YouTube rule recovery', () => {
+  it('disables only the selected YouTube rule and persists the narrow exception', async () => {
+    const { dnr, engine, storage } = createHarness();
+    await engine.initialize();
+    await engine.disableYoutubeRule(YOUTUBE_NETWORK_RULE_IDS[0]);
+    const exception = dnr.dynamicRules.find(
+      (rule) =>
+        rule.action.type === 'allow' &&
+        rule.condition.urlFilter === '||googleads.g.doubleclick.net/pagead/',
+    );
+    expect(exception).toBeDefined();
+    expect(exception?.priority).toBe(1_000_001);
+    expect(exception?.condition.initiatorDomains).toEqual(['youtube.com']);
+    expect(exception?.condition.resourceTypes).toEqual(
+      expect.arrayContaining(['script', 'xmlhttprequest', 'image', 'sub_frame', 'other']),
+    );
+    expect(dnr.dynamicRules.some((rule) => rule.condition.urlFilter?.includes('instream/ad_status.js'))).toBe(false);
+    expect([...dnr.enabledRulesets].sort()).toEqual(ALL_RULESETS);
+    expect(await engine.getDisabledYoutubeRules()).toEqual([YOUTUBE_NETWORK_RULE_IDS[0]]);
+    expect(await engine.disableYoutubeRule(YOUTUBE_NETWORK_RULE_IDS[0])).toBe(false);
+    expect(await engine.disableYoutubeRule(999)).toBe(false);
+
+    const secondDnr = new FakeDnrPort();
+    const second = new FilterEngine({
+      storage,
+      dnr: secondDnr,
+      now: () => new Date('2026-12-15T10:00:00.000Z'),
+    });
+    await second.initialize();
+    expect(await second.getDisabledYoutubeRules()).toEqual([YOUTUBE_NETWORK_RULE_IDS[0]]);
+    expect(secondDnr.dynamicRules.some((rule) => rule.action.type === 'allow')).toBe(true);
+    expect([...secondDnr.enabledRulesets].sort()).toEqual(ALL_RULESETS);
   });
 });
 

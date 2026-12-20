@@ -1,6 +1,6 @@
 # OmniShield Release Process
 
-Status: Stage 9 release process for version 0.5.0
+Status: Release process for version 0.6.0
 Date: 2026-12-17
 
 ## 1. Release principles
@@ -71,9 +71,9 @@ bun run test:youtube          # live network; review any failure before release
 
 | Store | Exact directory or ZIP to submit |
 | --- | --- |
-| Chrome Web Store | `releases/omnishield-0.5.0-chrome.zip` (source directory `dist/chrome/`) |
-| Microsoft Edge Add-ons | `releases/omnishield-0.5.0-edge.zip` (source directory `dist/edge/`) |
-| Firefox Add-ons (AMO) | `releases/omnishield-0.5.0-firefox.zip` (identical copy: `releases/omnishield-0.5.0-firefox.xpi`; source directory `dist/firefox/`) |
+| Chrome Web Store | `releases/omnishield-0.6.0-chrome.zip` (source directory `dist/chrome/`) |
+| Microsoft Edge Add-ons | `releases/omnishield-0.6.0-edge.zip` (source directory `dist/edge/`) |
+| Firefox Add-ons (AMO) | `releases/omnishield-0.6.0-firefox.zip` (identical copy: `releases/omnishield-0.6.0-firefox.xpi`; source directory `dist/firefox/`) |
 
 Each ZIP stores `manifest.json` at its root. Checksums are in `releases/SHA256SUMS.txt`; metadata is in `releases/release-manifest.json`; notes are in `releases/RELEASE_NOTES.md`. Website downloads are copied to `site/downloads/`.
 
@@ -98,7 +98,7 @@ If the repository is not connected to GitHub yet, enable GitHub Pages with **Sou
 - Tagged GitHub releases retain the previous artifacts. Do not delete them during an incident.
 - Runtime filter updates keep last-known-good list content and installed rules when a download or deployment fails. Users can also disable or remove a URL list in the dashboard.
 
-## 9. Sign-off record for 0.5.0
+## 9. Sign-off record for 0.6.0
 
 | Item | Status |
 | --- | --- |

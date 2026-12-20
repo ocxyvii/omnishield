@@ -121,6 +121,10 @@ export function createBackgroundService(deps: BackgroundServiceDeps): Background
   const youtubeReports = new Map<number, YoutubePageReport>();
   const youtubeNetworkBlockedByTab = new Map<number, number>();
   let youtubeNetworkBlockedTotal = 0;
+  const recentYoutubeRuleMatches = new Map<
+    number,
+    Array<{ ruleId: number; rulesetId: string; timestamp: number }>
+  >();
   const networkBlockedByTab = new Map<number, number>();
   let networkBlockedSession = 0;
   const trackersBlockedByTab = new Map<number, number>();
@@ -250,6 +254,11 @@ export function createBackgroundService(deps: BackgroundServiceDeps): Background
       if (YOUTUBE_NETWORK_RULE_ID_SET.has(info.ruleId)) {
         youtubeNetworkBlockedTotal += 1;
         incrementTabCounter(youtubeNetworkBlockedByTab, info.tabId);
+        if (typeof info.tabId === 'number') {
+          const recent = recentYoutubeRuleMatches.get(info.tabId) ?? [];
+          recent.push({ ruleId: info.ruleId, rulesetId: info.rulesetId, timestamp: Date.now() });
+          recentYoutubeRuleMatches.set(info.tabId, recent.slice(-20));
+        }
       }
       if (description.category === 'tracking') {
         trackersBlockedSession += 1;
@@ -278,25 +287,116 @@ export function createBackgroundService(deps: BackgroundServiceDeps): Background
     }
   }
 
-  function storeYoutubeReport(tabId: number, report: YoutubePageReport): void {
+  function youtubeHealthEventCode(code: string): string {
+    switch (code) {
+      case 'player-initialization-failure':
+        return 'YOUTUBE_PLAYER_INIT_FAILURE';
+      case 'playback-startup-failure':
+        return 'YOUTUBE_PLAYBACK_STARTUP_FAILURE';
+      case 'media-error':
+        return 'YOUTUBE_PLAYER_ERROR';
+      case 'missing-controls':
+        return 'YOUTUBE_CONTROLS_MISSING';
+      case 'broken-spa-navigation':
+        return 'YOUTUBE_SPA_NAVIGATION_FAILURE';
+      case 'unexpected-interruption':
+        return 'YOUTUBE_PLAYBACK_INTERRUPTION';
+      case 'rule-caused-failure':
+        return 'YOUTUBE_RULE_CAUSED_FAILURE';
+      default:
+        return 'YOUTUBE_PLAYER_HEALTH_ISSUE';
+    }
+  }
+
+  async function storeYoutubeReport(tabId: number, report: YoutubePageReport): Promise<void> {
     const previous = youtubeReports.get(tabId);
-    youtubeReports.set(tabId, report);
-    if (previous && report.playerErrors > previous.playerErrors) {
-      void safeRecord({
-        level: 'warn',
-        code: 'YOUTUBE_PLAYER_ERROR',
-        message: 'The YouTube player reported a media error while protection was active.',
+    const merged: YoutubePageReport = {
+      ...report,
+      classification: { ...report.classification, networkDelivered: null },
+      recoveryEvents: Math.max(report.recoveryEvents, previous?.recoveryEvents ?? 0),
+      ruleAttribution:
+        report.ruleAttribution ??
+        (previous && previous.url === report.url ? previous.ruleAttribution : null),
+    };
+    const previousIssueKeys = new Set(
+      (previous?.health?.issues ?? []).map((issue) => `${issue.code}:${issue.detail}`),
+    );
+    const newIssues = (report.health?.issues ?? []).filter(
+      (issue) => !previousIssueKeys.has(`${issue.code}:${issue.detail}`),
+    );
+    for (const issue of newIssues) {
+      await safeRecord({
+        level: issue.code === 'media-error' ? 'warn' : 'info',
+        code: youtubeHealthEventCode(issue.code),
+        message: `YouTube player health issue: ${issue.code}. ${issue.detail}`,
         site: report.hostname,
       });
     }
-    if (previous && report.recoveryEvents > previous.recoveryEvents) {
-      void safeRecord({
+    const ruleRelated = newIssues.some((issue) =>
+      ['media-error', 'playback-startup-failure', 'unexpected-interruption', 'rule-caused-failure'].includes(
+        issue.code,
+      ),
+    );
+    if (ruleRelated && !merged.ruleAttribution) {
+      const cutoff = Date.now() - 15_000;
+      const match = [...(recentYoutubeRuleMatches.get(tabId) ?? [])]
+        .reverse()
+        .find((entry) => entry.timestamp >= cutoff);
+      if (match) {
+        const description = filterEngine.describeRuleMatch(match.ruleId, match.rulesetId);
+        const attribution = {
+          ruleId: match.ruleId,
+          rulesetId: match.rulesetId,
+          sourceList: description?.sourceList ?? null,
+          reason:
+            description?.reason ??
+            'A recent YouTube protection rule match occurred before the player health issue.',
+        };
+        merged.ruleAttribution = attribution;
+        await safeRecord({
+          level: 'warn',
+          code: 'YOUTUBE_RULE_CAUSED_FAILURE',
+          message: `YouTube player health issue followed a match of rule ${match.ruleId}.`,
+          ruleId: match.ruleId,
+          rulesetId: match.rulesetId,
+          ...(description?.sourceList ? { sourceList: description.sourceList } : {}),
+          category: 'advertising',
+          site: report.hostname,
+          reason: attribution.reason,
+        });
+        try {
+          const disabled = await filterEngine.disableYoutubeRule(match.ruleId);
+          if (disabled) {
+            merged.recoveryEvents = Math.max(
+              merged.recoveryEvents + 1,
+              (previous?.recoveryEvents ?? 0) + 1,
+            );
+            await safeRecord({
+              level: 'info',
+              code: 'YOUTUBE_RULE_DISABLED',
+              message: `Disabled YouTube protection rule ${match.ruleId} after a player health issue. Other protection rules remain active.`,
+              ruleId: match.ruleId,
+              rulesetId: match.rulesetId,
+              ...(description?.sourceList ? { sourceList: description.sourceList } : {}),
+              category: 'advertising',
+              site: report.hostname,
+              reason: 'Narrow YouTube rule disabled automatically to protect playback.',
+            });
+          }
+        } catch {
+          // A failed exception deployment must not break report handling.
+        }
+      }
+    }
+    if (merged.recoveryEvents > (previous?.recoveryEvents ?? 0)) {
+      await safeRecord({
         level: 'info',
         code: 'YOUTUBE_RECOVERY',
-        message: 'YouTube player recovery was requested.',
+        message: 'YouTube player recovery was recorded.',
         site: report.hostname,
       });
     }
+    youtubeReports.set(tabId, merged);
   }
 
   async function pingContentScript(
@@ -324,7 +424,7 @@ export function createBackgroundService(deps: BackgroundServiceDeps): Background
         cosmeticReports.set(tabId, cosmeticReport);
       }
       if (youtubeReport) {
-        storeYoutubeReport(tabId, youtubeReport);
+        await storeYoutubeReport(tabId, youtubeReport);
       }
       return { ready: true, cosmeticReport, youtubeReport };
     } catch {
@@ -442,13 +542,26 @@ export function createBackgroundService(deps: BackgroundServiceDeps): Background
       site.tabId !== null && site.url !== null ? youtubeReports.get(site.tabId) ?? null : null;
     const currentReport =
       report && report.url === site.url && report.hostname === site.hostname ? report : null;
+    const capabilities = adapter.getCapabilities();
+    const feedbackAvailable =
+      capabilities.dnrFeedback && typeof adapter.dnr.onRuleMatchedDebug === 'function';
+    const networkCount =
+      site.tabId !== null
+        ? youtubeNetworkBlockedByTab.get(site.tabId) ?? 0
+        : youtubeNetworkBlockedTotal;
+    const page = currentReport
+      ? {
+          ...currentReport,
+          classification: {
+            ...currentReport.classification,
+            networkDelivered: feedbackAvailable ? networkCount : null,
+          },
+        }
+      : null;
     return {
       active: isYoutube,
-      page: isYoutube ? currentReport : null,
-      networkRequestsBlockedByYoutubeRules:
-        site.tabId !== null
-          ? youtubeNetworkBlockedByTab.get(site.tabId) ?? 0
-          : youtubeNetworkBlockedTotal,
+      page: isYoutube ? page : null,
+      networkRequestsBlockedByYoutubeRules: networkCount,
       testCasesPassed: 0,
       testCasesFailed: 0,
     };
@@ -1315,7 +1428,7 @@ export function createBackgroundService(deps: BackgroundServiceDeps): Background
       const isMainFrame =
         sender.frameId === null || sender.frameId === undefined || sender.frameId === 0;
       if (isMainFrame && message.report.hostname === classifyUrl(sender.url).hostname) {
-        storeYoutubeReport(sender.tabId, message.report);
+        await storeYoutubeReport(sender.tabId, message.report);
       }
       return { ok: true, data: { accepted: true } };
     }

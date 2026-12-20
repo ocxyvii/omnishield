@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "version": "0.5.0",
+  "validatedAt": "2026-12-18T06:40:02.222Z",
+  "targets": [
+    {
+      "target": "chrome",
+      "directory": "dist/chrome",
+      "files": 32,
+      "version": "0.5.0",
+      "sha256": "4f3132188e820032052a12aaaa160e520043db9391ed4c44ab415fd08e16c1a0",
+      "buildManifestSha256": "4f3132188e820032052a12aaaa160e520043db9391ed4c44ab415fd08e16c1a0",
+      "validatedAt": "2026-12-18T06:40:02.183Z",
+      "checks": [
+        {
+          "name": "manifest-json",
+          "passed": true,
+          "detail": "manifest.json is valid JSON."
+        },
+        {
+          "name": "manifest-v3",
+          "passed": true,
+          "detail": "manifest_version is 3."
+        },
+        {
+          "name": "version-match",
+          "passed": true,
+          "detail": "manifest version 0.5.0 vs package 0.5.0."
+        },
+        {
+          "name": "name",
+          "passed": true,
+          "detail": "manifest name is OmniShield."
+        },
+        {
+          "name": "permissions-exact",
+          "passed": true,
+          "detail": "permissions: alarms, declarativeNetRequest, declarativeNetRequestFeedback, storage, tabs."
+        },
+        {
+          "name": "permissions-no-forbidden",
+          "passed": true,
+          "detail": "No unrelated permissions."
+        },
+        {
+          "name": "host-permissions",
+          "passed": true,
+          "detail": "host_permissions must be exactly http://*/* and https://*/*."
+        },
+        {
+          "name": "optional-host-permissions",
+          "passed": true,
+          "detail": "optional_host_permissions must be exactly http://*/* and https://*/*."
+        },
+        {
+          "name": "no-externally-connectable",
+          "passed": true,
+          "detail": "No externally_connectable setting."
+        },
+        {
+          "name": "default-csp",
+          "passed": true,
+          "detail": "No relaxed custom content_security_policy."
+        },
+        {
+          "name": "chromium-service-worker",
+          "passed": true,
+          "detail": "service_worker: background.js."
+        },
+        {
+          "name": "content-script-matches",
+          "passed": true,
+          "detail": "Content script runs in all frames on http/https only."
+        },
+        {
+          "name": "page-popup.html",
+          "passed": true,
+          "detail": "popup.html is present."
+        },
+        {
+          "name": "page-dashboard.html",
+          "passed": true,
+          "detail": "dashboard.html is present."
+        },
+        {
+          "name": "page-options.html",
+          "passed": true,
+          "detail": "options.html is present."
+        },
+        {
+          "name": "page-onboarding.html",
+          "passed": true,
+          "detail": "onboarding.html is present."
+        },
+        {
+          "name": "background-file",
+          "passed": true,
+          "detail": "background.js is present."
+        },
+        {
+          "name": "icon-16",
+          "passed": true,
+          "detail": "icon/16.png is present."
+        },
+        {
+          "name": "icon-32",
+          "passed": true,
+          "detail": "icon/32.png is present."
+        },
+        {
+          "name": "icon-48",
+          "passed": true,
+          "detail": "icon/48.png is present."
+        },
+        {
+          "name": "icon-128",
+          "passed": true,
+          "detail": "icon/128.png is present."
+        },
+        {
+          "name": "redirect-noop.js",
+          "passed": true,
+          "detail": "redirect/noop.js is present."
+        },
+        {
+          "name": "redirect-noop.txt",
+          "passed": true,
+          "detail": "redirect/noop.txt is present."
+        },
+        {
+          "name": "redirect-noop.html",
+          "passed": true,
+          "detail": "redirect/noop.html is present."
+        },
+        {
+          "name": "dnr-rule-resources",
+          "passed": true,
+          "detail": "Found 6 static rulesets."
+        },
+        {
+          "name": "dnr-advertising",
+          "passed": true,
+          "detail": "dnr/advertising.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-tracking",
+          "passed": true,
+          "detail": "dnr/tracking.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-analytics",
+          "passed": true,
+          "detail": "dnr/analytics.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-malvertising",
+          "passed": true,
+          "detail": "dnr/malvertising.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-annoyances",
+          "passed": true,
+          "detail": "dnr/annoyances.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-social",
+          "passed": true,
+          "detail": "dnr/social.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-rule-total",
+          "passed": true,
+          "detail": "24 compiled static rules found."
+        },
+        {
+          "name": "html-local-assets-popup.html",
+          "passed": true,
+          "detail": "No remote script or stylesheet URLs."
+        },
+        {
+          "name": "html-local-assets-dashboard.html",
+          "passed": true,
+          "detail": "No remote script or stylesheet URLs."
+        },
+        {
+          "name": "html-local-assets-options.html",
+          "passed": true,
+          "detail": "No remote script or stylesheet URLs."
+        },
+        {
+          "name": "html-local-assets-onboarding.html",
+          "passed": true,
+          "detail": "No remote script or stylesheet URLs."
+        },
+        {
+          "name": "source-csp-compatible",
+          "passed": true,
+          "detail": "No unsafe-eval in extension config."
+        },
+        {
+          "name": "matches-builds-json",
+          "passed": true,
+          "detail": "Directory SHA-256 matches dist/builds.json (4f3132188e820032...)."
+        }
+      ],
+      "passed": true
+    },
+    {
+      "target": "edge",
+      "directory": "dist/edge",
+      "files": 32,
+      "version": "0.5.0",
+      "sha256": "d90201a64c79ae686a997ada014f670c785b4960a45803a9aba53c0a36a48282",
+      "buildManifestSha256": "d90201a64c79ae686a997ada014f670c785b4960a45803a9aba53c0a36a48282",
+      "validatedAt": "2026-12-18T06:40:02.205Z",
+      "checks": [
+        {
+          "name": "manifest-json",
+          "passed": true,
+          "detail": "manifest.json is valid JSON."
+        },
+        {
+          "name": "manifest-v3",
+          "passed": true,
+          "detail": "manifest_version is 3."
+        },
+        {
+          "name": "version-match",
+          "passed": true,
+          "detail": "manifest version 0.5.0 vs package 0.5.0."
+        },
+        {
+          "name": "name",
+          "passed": true,
+          "detail": "manifest name is OmniShield."
+        },
+        {
+          "name": "permissions-exact",
+          "passed": true,
+          "detail": "permissions: alarms, declarativeNetRequest, declarativeNetRequestFeedback, storage, tabs."
+        },
+        {
+          "name": "permissions-no-forbidden",
+          "passed": true,
+          "detail": "No unrelated permissions."
+        },
+        {
+          "name": "host-permissions",
+          "passed": true,
+          "detail": "host_permissions must be exactly http://*/* and https://*/*."
+        },
+        {
+          "name": "optional-host-permissions",
+          "passed": true,
+          "detail": "optional_host_permissions must be exactly http://*/* and https://*/*."
+        },
+        {
+          "name": "no-externally-connectable",
+          "passed": true,
+          "detail": "No externally_connectable setting."
+        },
+        {
+          "name": "default-csp",
+          "passed": true,
+          "detail": "No relaxed custom content_security_policy."
+        },
+        {
+          "name": "chromium-service-worker",
+          "passed": true,
+          "detail": "service_worker: background.js."
+        },
+        {
+          "name": "content-script-matches",
+          "passed": true,
+          "detail": "Content script runs in all frames on http/https only."
+        },
+        {
+          "name": "page-popup.html",
+          "passed": true,
+          "detail": "popup.html is present."
+        },
+        {
+          "name": "page-dashboard.html",
+          "passed": true,
+          "detail": "dashboard.html is present."
+        },
+        {
+          "name": "page-options.html",
+          "passed": true,
+          "detail": "options.html is present."
+        },
+        {
+          "name": "page-onboarding.html",
+          "passed": true,
+          "detail": "onboarding.html is present."
+        },
+        {
+          "name": "background-file",
+          "passed": true,
+          "detail": "background.js is present."
+        },
+        {
+          "name": "icon-16",
+          "passed": true,
+          "detail": "icon/16.png is present."
+        },
+        {
+          "name": "icon-32",
+          "passed": true,
+          "detail": "icon/32.png is present."
+        },
+        {
+          "name": "icon-48",
+          "passed": true,
+          "detail": "icon/48.png is present."
+        },
+        {
+          "name": "icon-128",
+          "passed": true,
+          "detail": "icon/128.png is present."
+        },
+        {
+          "name": "redirect-noop.js",
+          "passed": true,
+          "detail": "redirect/noop.js is present."
+        },
+        {
+          "name": "redirect-noop.txt",
+          "passed": true,
+          "detail": "redirect/noop.txt is present."
+        },
+        {
+          "name": "redirect-noop.html",
+          "passed": true,
+          "detail": "redirect/noop.html is present."
+        },
+        {
+          "name": "dnr-rule-resources",
+          "passed": true,
+          "detail": "Found 6 static rulesets."
+        },
+        {
+          "name": "dnr-advertising",
+          "passed": true,
+          "detail": "dnr/advertising.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-tracking",
+          "passed": true,
+          "detail": "dnr/tracking.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-analytics",
+          "passed": true,
+          "detail": "dnr/analytics.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-malvertising",
+          "passed": true,
+          "detail": "dnr/malvertising.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-annoyances",
+          "passed": true,
+          "detail": "dnr/annoyances.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-social",
+          "passed": true,
+          "detail": "dnr/social.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-rule-total",
+          "passed": true,
+          "detail": "24 compiled static rules found."
+        },
+        {
+          "name": "html-local-assets-popup.html",
+          "passed": true,
+          "detail": "No remote script or stylesheet URLs."
+        },
+        {
+          "name": "html-local-assets-dashboard.html",
+          "passed": true,
+          "detail": "No remote script or stylesheet URLs."
+        },
+        {
+          "name": "html-local-assets-options.html",
+          "passed": true,
+          "detail": "No remote script or stylesheet URLs."
+        },
+        {
+          "name": "html-local-assets-onboarding.html",
+          "passed": true,
+          "detail": "No remote script or stylesheet URLs."
+        },
+        {
+          "name": "source-csp-compatible",
+          "passed": true,
+          "detail": "No unsafe-eval in extension config."
+        },
+        {
+          "name": "matches-builds-json",
+          "passed": true,
+          "detail": "Directory SHA-256 matches dist/builds.json (d90201a64c79ae68...)."
+        }
+      ],
+      "passed": true
+    },
+    {
+      "target": "firefox",
+      "directory": "dist/firefox",
+      "files": 32,
+      "version": "0.5.0",
+      "sha256": "825e5cd04e715c030dce17f69f2c0a5e6277a1c3dea167bb671df70b9b8396bd",
+      "buildManifestSha256": "825e5cd04e715c030dce17f69f2c0a5e6277a1c3dea167bb671df70b9b8396bd",
+      "validatedAt": "2026-12-18T06:40:02.222Z",
+      "checks": [
+        {
+          "name": "manifest-json",
+          "passed": true,
+          "detail": "manifest.json is valid JSON."
+        },
+        {
+          "name": "manifest-v3",
+          "passed": true,
+          "detail": "manifest_version is 3."
+        },
+        {
+          "name": "version-match",
+          "passed": true,
+          "detail": "manifest version 0.5.0 vs package 0.5.0."
+        },
+        {
+          "name": "name",
+          "passed": true,
+          "detail": "manifest name is OmniShield."
+        },
+        {
+          "name": "permissions-exact",
+          "passed": true,
+          "detail": "permissions: alarms, declarativeNetRequest, declarativeNetRequestFeedback, storage, tabs."
+        },
+        {
+          "name": "permissions-no-forbidden",
+          "passed": true,
+          "detail": "No unrelated permissions."
+        },
+        {
+          "name": "host-permissions",
+          "passed": true,
+          "detail": "host_permissions must be exactly http://*/* and https://*/*."
+        },
+        {
+          "name": "optional-host-permissions",
+          "passed": true,
+          "detail": "optional_host_permissions must be exactly http://*/* and https://*/*."
+        },
+        {
+          "name": "no-externally-connectable",
+          "passed": true,
+          "detail": "No externally_connectable setting."
+        },
+        {
+          "name": "default-csp",
+          "passed": true,
+          "detail": "No relaxed custom content_security_policy."
+        },
+        {
+          "name": "firefox-gecko-id",
+          "passed": true,
+          "detail": "gecko id: omnishield@omnitrust.africa."
+        },
+        {
+          "name": "firefox-min-version",
+          "passed": true,
+          "detail": "strict_min_version: 140.0."
+        },
+        {
+          "name": "firefox-background-scripts",
+          "passed": true,
+          "detail": "Firefox uses background.scripts."
+        },
+        {
+          "name": "content-script-matches",
+          "passed": true,
+          "detail": "Content script runs in all frames on http/https only."
+        },
+        {
+          "name": "page-popup.html",
+          "passed": true,
+          "detail": "popup.html is present."
+        },
+        {
+          "name": "page-dashboard.html",
+          "passed": true,
+          "detail": "dashboard.html is present."
+        },
+        {
+          "name": "page-options.html",
+          "passed": true,
+          "detail": "options.html is present."
+        },
+        {
+          "name": "page-onboarding.html",
+          "passed": true,
+          "detail": "onboarding.html is present."
+        },
+        {
+          "name": "background-file",
+          "passed": true,
+          "detail": "background.js is present."
+        },
+        {
+          "name": "icon-16",
+          "passed": true,
+          "detail": "icon/16.png is present."
+        },
+        {
+          "name": "icon-32",
+          "passed": true,
+          "detail": "icon/32.png is present."
+        },
+        {
+          "name": "icon-48",
+          "passed": true,
+          "detail": "icon/48.png is present."
+        },
+        {
+          "name": "icon-128",
+          "passed": true,
+          "detail": "icon/128.png is present."
+        },
+        {
+          "name": "redirect-noop.js",
+          "passed": true,
+          "detail": "redirect/noop.js is present."
+        },
+        {
+          "name": "redirect-noop.txt",
+          "passed": true,
+          "detail": "redirect/noop.txt is present."
+        },
+        {
+          "name": "redirect-noop.html",
+          "passed": true,
+          "detail": "redirect/noop.html is present."
+        },
+        {
+          "name": "dnr-rule-resources",
+          "passed": true,
+          "detail": "Found 6 static rulesets."
+        },
+        {
+          "name": "dnr-advertising",
+          "passed": true,
+          "detail": "dnr/advertising.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-tracking",
+          "passed": true,
+          "detail": "dnr/tracking.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-analytics",
+          "passed": true,
+          "detail": "dnr/analytics.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-malvertising",
+          "passed": true,
+          "detail": "dnr/malvertising.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-annoyances",
+          "passed": true,
+          "detail": "dnr/annoyances.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-social",
+          "passed": true,
+          "detail": "dnr/social.json is a non-empty JSON ruleset."
+        },
+        {
+          "name": "dnr-rule-total",
+          "passed": true,
+          "detail": "24 compiled static rules found."
+        },
+        {
+          "name": "html-local-assets-popup.html",
+          "passed": true,
+          "detail": "No remote script or stylesheet URLs."
+        },
+        {
+          "name": "html-local-assets-dashboard.html",
+          "passed": true,
+          "detail": "No remote script or stylesheet URLs."
+        },
+        {
+          "name": "html-local-assets-options.html",
+          "passed": true,
+          "detail": "No remote script or stylesheet URLs."
+        },
+        {
+          "name": "html-local-assets-onboarding.html",
+          "passed": true,
+          "detail": "No remote script or stylesheet URLs."
+        },
+        {
+          "name": "source-csp-compatible",
+          "passed": true,
+          "detail": "No unsafe-eval in extension config."
+        },
+        {
+          "name": "matches-builds-json",
+          "passed": true,
+          "detail": "Directory SHA-256 matches dist/builds.json (825e5cd04e715c03...)."
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -168,7 +168,13 @@ export function sanitizeUpdateState(raw: unknown): StoredUpdateState {
   const retry: Record<string, StoredRetryState> = {};
   if (isRecord(raw.retry)) {
     for (const [id, value] of Object.entries(raw.retry)) {
-      if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(id) || id === '__proto__' || id === 'constructor' || id === 'prototype') {
+      if (
+        !/^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(id) ||
+        id === '__proto__' ||
+        id === 'constructor' ||
+        id === 'prototype' ||
+        id in Object.prototype
+      ) {
         continue;
       }
       if (!isRecord(value)) continue;

@@ -17,6 +17,7 @@ import {
   type SubscriptionStateData,
 } from './types';
 import { validateFilterListContent } from './validation';
+import { FILTER_LIST_MAX_BYTES } from '../types';
 
 export const SUBSCRIPTION_STATE_KEY = 'omnishield.filtering.state.v1';
 export const SUBSCRIPTION_CONTENT_PREFIX = 'omnishield.filtering.content.v1.';
@@ -24,7 +25,21 @@ export const SUBSCRIPTION_MAX_BYTES = 2_000_000;
 export const CUSTOM_RULES_LIST_ID = 'custom-rules';
 const FETCH_TIMEOUT_MS = 15_000;
 const BUNDLED_EPOCH = '2026-12-15T00:00:00.000Z';
-const DANGEROUS_SUBSCRIPTION_IDS = new Set(['__proto__', 'prototype', 'constructor']);
+const DANGEROUS_SUBSCRIPTION_IDS = new Set([
+  '__proto__',
+  'prototype',
+  'constructor',
+  'toString',
+  'valueOf',
+  'hasOwnProperty',
+  'isPrototypeOf',
+  'propertyIsEnumerable',
+  'toLocaleString',
+  '__defineGetter__',
+  '__defineSetter__',
+  '__lookupGetter__',
+  '__lookupSetter__',
+]);
 const SUBSCRIPTION_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/;
 
 function ownSubscription(
@@ -159,6 +174,7 @@ function sanitizeState(raw: unknown): SubscriptionStateData {
       if (
         !SUBSCRIPTION_ID_PATTERN.test(id) ||
         DANGEROUS_SUBSCRIPTION_IDS.has(id) ||
+        id in Object.prototype ||
         !isRecord(value)
       ) {
         continue;
@@ -198,7 +214,11 @@ function sanitizeState(raw: unknown): SubscriptionStateData {
   const order: string[] = [];
   if (Array.isArray(raw.order)) {
     for (const id of raw.order) {
-      if (typeof id === 'string' && subscriptions[id] && !order.includes(id)) {
+      if (
+        typeof id === 'string' &&
+        Object.prototype.hasOwnProperty.call(subscriptions, id) &&
+        !order.includes(id)
+      ) {
         order.push(id);
       }
     }
@@ -394,6 +414,9 @@ export class SubscriptionManager {
     const record = await this.area.get(contentKey(listId));
     const content = record[contentKey(listId)];
     if (!isRecord(content) || typeof content.text !== 'string') {
+      return null;
+    }
+    if (content.text.length > FILTER_LIST_MAX_BYTES) {
       return null;
     }
     return content.text;
@@ -683,6 +706,9 @@ export class SubscriptionManager {
     const record = await this.area.get(contentKey(id));
     const content = record[contentKey(id)];
     if (!isRecord(content) || typeof content.text !== 'string') {
+      return null;
+    }
+    if (content.text.length > FILTER_LIST_MAX_BYTES) {
       return null;
     }
     return {

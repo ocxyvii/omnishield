@@ -1,12 +1,13 @@
 import type { CosmeticRuleSource, RuleCategory } from '@omnishield/shared';
 import type { NormalizedCosmeticRule } from '../normalizer/index';
 import { assessCosmeticSelector } from './safety';
-import type {
-  CompiledCosmeticRule,
-  CosmeticCatalog,
-  CosmeticCompileDiagnostic,
-  CosmeticSourceList,
-  CosmeticCompileStats,
+import {
+  MAX_COMPILED_COSMETIC_RULES,
+  type CompiledCosmeticRule,
+  type CosmeticCatalog,
+  type CosmeticCompileDiagnostic,
+  type CosmeticSourceList,
+  type CosmeticCompileStats,
 } from './types';
 
 const MAX_SOURCES_PER_RULE = 32;
@@ -98,6 +99,38 @@ export function compileCosmeticRules(lists: readonly CosmeticSourceList[]): Cosm
   const diagnostics: CosmeticCompileDiagnostic[] = [];
 
   for (const entry of sorted) {
+    if (entry.isException && exceptionRules.length >= MAX_COMPILED_COSMETIC_RULES) {
+      for (const source of entry.sources) {
+        diagnostics.push({
+          code: 'rule-limit',
+          severity: 'warn',
+          listId: source.listId,
+          listTitle: source.listTitle,
+          lineNumber: source.lineNumber,
+          rawText: source.rawText,
+          selector: entry.selector,
+          ruleKey: entry.ruleKey,
+          reason: `The cosmetic rule limit of ${MAX_COMPILED_COSMETIC_RULES} was reached.`,
+        });
+      }
+      continue;
+    }
+    if (!entry.isException && hideRules.length >= MAX_COMPILED_COSMETIC_RULES) {
+      for (const source of entry.sources) {
+        diagnostics.push({
+          code: 'rule-limit',
+          severity: 'warn',
+          listId: source.listId,
+          listTitle: source.listTitle,
+          lineNumber: source.lineNumber,
+          rawText: source.rawText,
+          selector: entry.selector,
+          ruleKey: entry.ruleKey,
+          reason: `The cosmetic rule limit of ${MAX_COMPILED_COSMETIC_RULES} was reached.`,
+        });
+      }
+      continue;
+    }
     if (!entry.isException) {
       const assessment = assessCosmeticSelector({
         selector: entry.selector,

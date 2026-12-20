@@ -8,7 +8,7 @@ export default defineConfig({
     short_name: 'OmniShield',
     description:
       'Privacy-first browser protection with network and page-level filtering from OmniTrust Africa.',
-    version: '0.5.0',
+    version: '0.6.0',
     permissions: [
       'storage',
       'tabs',

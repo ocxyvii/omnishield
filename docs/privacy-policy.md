@@ -2,8 +2,8 @@
 
 Publisher: OmniTrust Africa
 Product: OmniShield browser extension
-Effective date: 2026-12-17
-Version: 0.5.0
+Effective date: 2026-12-20
+Version: 0.6.0
 
 ## Summary
 
@@ -29,8 +29,8 @@ This data stays in your browser profile unless you export settings yourself. It 
 
 OmniShield makes network requests only in these cases:
 
-1. **Filter-list updates.** If you add a filter-list URL, or a bundled/configured list is scheduled for update, the extension sends a `GET` request to that list URL. Requests omit cookies/credentials (`credentials: omit`), use `no-store`, have a 15-second timeout and a 2 MB response cap. No browsing data is sent. Scheduled updates run at most every 12 hours per list, with retry backoff from 5 to 240 minutes; while offline they are skipped. You can start a manual check in Updates. Downloads are parsed as data only; downloaded JavaScript is never executed.
-2. **Threat-intelligence feed updates.** If a threat-feed URL is configured and updated, the same HTTPS-only, credential-free, size-capped fetch rules apply. Bundled snapshots ship with the extension.
+1. **Filter-list updates.** Only URL filter lists that you add are downloaded. Bundled lists are local files that ship with the extension and are not fetched or updated from a server. When you add a filter-list URL, the extension sends a `GET` request to that URL immediately. It checks again when you start a manual check in Updates, or when the 12-hour schedule or retry backoff makes the list due. Requests omit cookies/credentials (`credentials: omit`), use `no-store`, have a 15-second timeout and a 2 MB response cap. No browsing data is sent. Retry backoff runs from 5 to 240 minutes; while offline, checks are skipped. Downloads are parsed as data only; downloaded JavaScript is never executed.
+2. **Threat-intelligence feed updates.** A bundled snapshot ships with the extension. An update sends a `GET` request to the fixed threat-feed URL only when you start an update in the dashboard. The same HTTPS-only, credential-free, size-capped fetch rules apply.
 3. **Browser rule evaluation.** The browser applies declarativeNetRequest rules locally. OmniShield does not see the request contents; debug counters (where the browser exposes them) stay local.
 4. **Web pages you visit.** Pages make their own requests as usual. OmniShield can block or safely redirect matching requests and hide matching page elements locally.
 

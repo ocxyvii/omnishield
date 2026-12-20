@@ -1,33 +1,37 @@
-# OmniShield 0.5.0 release notes
+# OmniShield 0.6.0 release notes
 
-Date: 2026-12-17
+Date: 2026-12-20
+Status: **Production release candidate — controlled beta.** Not a stable release. Not submitted to any store.
 
-OmniShield 0.5.0 is the controlled public release preparation build from OmniTrust Africa. It adds a reliable filter update service, release validation and packaging, CI release gates and a public project website.
+OmniShield 0.6.0 is the production release candidate from OmniTrust Africa. It adds the Stage 12 real-world and YouTube test programme, Stage 13 security hardening and performance evidence, and the Stage 14 public website. It replaces the stale 0.5.0 packages with fresh builds from the reviewed 0.6.0 source.
 
 ## Highlights
 
-- **Filter update service.** Scheduled checks every 12 hours with retry backoff from 5 to 240 minutes, 15-second network timeout, offline skip, HTTP 304/version/unchanged-content comparison, and a manual **Check for updates now** action. Update history shows all 12 steps; changelog shows applied list changes.
-- **Last-known-good protection.** Lists are downloaded as data, size-capped, validated as filter text, parsed and compiled into browser rules, then capacity-checked, deployed and verified. If download, validation or deployment fails, the previous list content and installed rules are restored and kept active. Remotely downloaded JavaScript is never executed.
-- **Core blocking independence.** Bundled static rulesets keep blocking when an update source is unreachable or offline.
-- **Release engineering.** GitHub Actions CI for lint, typecheck, unit, integration, privacy, security, browser capability, browser tests, dependency audit, production builds, build validation and release packaging. Only validated builds are packaged.
-- **Release artifacts.** Chrome Web Store ZIP, Microsoft Edge Add-ons ZIP and Firefox Add-ons ZIP/XPI with SHA-256 checksums, release manifest and release notes.
-- **Public website.** Static product site under `site/` for GitHub Pages with overview, features, compatibility, installation, downloads, release history, privacy, security reporting, documentation and contact sections.
-- **Store submission preparation.** Listing copy, permission justifications, privacy disclosures, testing notes, icons and captured screenshots for Chrome Web Store, Firefox Add-ons and Microsoft Edge Add-ons. Submission status is prepared; no store approval or publication is claimed.
+- **Security hardening (Stage 13).** Fixed prototype-property lookup crashes, capped duplicate rule sources at 32, domain entries at 1,000 per rule, site lists, cosmetic rules at 5,000 per kind and diagnostic fields by allowlist. Rejected `:has()` cosmetic selectors and sanitized filter metadata. All Critical and High internal findings are fixed and regression-tested. No independent external audit has occurred.
+- **YouTube reliability (Stage 12).** YouTube-specific ad-request rules now use priority 30 and win over the duplicate tracker rule. A read-only player health monitor attributes failures and can disable only the offending YouTube rule with a local allow exception. In-stream video ads and creator sponsorships are still not blocked.
+- **Real-world website tests (Stage 12).** Controlled local fixtures for ten site types passed navigation, login, search, sandbox payment, media, forms and rendering after one narrow site exception. No unresolved critical breakage remained in the fixtures.
+- **Performance evidence (Stage 13).** Local benchmark results: OmniShield blocked 8/11 fixture ad requests on the news page and 5/11 on shop and spa, hid 6/3/3 ad elements, and blocked 0 legitimate requests. Cost: one extra browser process and about 120 MB process-tree RSS, higher page script work, and 7.8–9.0 KB local storage. No speedup is claimed.
+- **Browser compatibility.** Chromium 148.0.7778.96 and Brave 150.1.92.144 passed full compatibility tests. Official Firefox 162.0.1 and Microsoft Edge 150.0.4078.105 passed compatibility smoke tests in Stage 11. Stage 12 website and live YouTube suites ran in Chromium only. Opera and Vivaldi builds remain manifest-validated only.
+- **Public website.** The static site in `site/` is deployed with GitHub Pages at https://ocxyvii.github.io/omnishield/ with relative links that work under the `/omnishield/` base path.
+- **Store submission preparation.** Chrome Web Store, Firefox Add-ons and Microsoft Edge Add-ons packages, listings, permission justifications, privacy declarations, 1280×800 screenshots and promotional imagery are prepared. Submission status: **Prepared — not submitted.**
 
-## Security and privacy
-
-- Remote subscription and threat-feed URLs must use HTTPS (loopback HTTP is allowed for local testing), reject embedded credentials and verify the final response URL.
-- Download bodies are streamed with a 2 MB cap; HTML, binary, empty and truncated filter lists are rejected.
-- Privileged extension-page requests are separated from content-script senders. Prototype-like subscription IDs and state keys are rejected.
-- `alarms` permission added solely for the periodic filter update check. Existing permissions and host access are unchanged.
-- No account, telemetry, remote logging or browsing-history upload. No external security audit has been performed; see `docs/security/security-audit.md`.
-
-## Browser builds
+## Packages
 
 | Browser | Source directory | Package |
 | --- | --- | --- |
-| Chrome | `dist/chrome/` | `releases/omnishield-0.5.0-chrome.zip` |
-| Microsoft Edge | `dist/edge/` | `releases/omnishield-0.5.0-edge.zip` |
-| Firefox | `dist/firefox/` | `releases/omnishield-0.5.0-firefox.zip` and `.xpi` |
+| Chrome | `dist/chrome/` | `releases/omnishield-0.6.0-chrome.zip` |
+| Microsoft Edge | `dist/edge/` | `releases/omnishield-0.6.0-edge.zip` |
+| Firefox | `dist/firefox/` | `releases/omnishield-0.6.0-firefox.zip` and `.xpi` |
 
-Known limits: Safari is not built. Firefox rule-match debug counters are unavailable. Edge, Opera and Vivaldi runtime tests remain unverified in their branded browsers; their builds are manifest-validated. YouTube in-stream ads and creator sponsorships are not blocked. Store approval and publication have not been granted.
+Checksums: `releases/SHA256SUMS.txt`. Validation: `releases/validation.json`. Manifest: `releases/release-manifest.json`. Package validation details: `docs/release/package-validation-report.md`.
+
+## Known limits
+
+- Not a full uBlock Origin or Adblock Plus replacement. Unsupported filter syntax is reported in diagnostics.
+- YouTube in-stream ads and creator-sponsored content are not blocked. Only two observed ad-request paths and platform ad containers are handled, and YouTube can change them at any time.
+- Picture-in-picture in a headed browser is unverified.
+- Safari is not built.
+- Firefox rule-match debug counters show Unavailable.
+- Opera and Vivaldi runtime tests are unverified. Branded Edge and Firefox did not run the Stage 12 website or live YouTube suites.
+- No independent external security audit, penetration test or bug bounty exists.
+- Store approval and publication have not been granted. No claim of 100% ad blocking, complete anonymity, malware elimination or certification is made.

@@ -5,21 +5,21 @@
       "target": "chrome",
       "output": "dist/chrome",
       "manifestVersion": 3,
-      "sha256": "4f3132188e820032052a12aaaa160e520043db9391ed4c44ab415fd08e16c1a0",
+      "sha256": "a68b78b21faddd0f0d5002e31f562c1a0bdf2d5945645bc9507ffdaa7f4977b4",
       "files": 32
     },
     {
       "target": "edge",
       "output": "dist/edge",
       "manifestVersion": 3,
-      "sha256": "d90201a64c79ae686a997ada014f670c785b4960a45803a9aba53c0a36a48282",
+      "sha256": "2d3972d34b44760d1a082f7d66de27b66f7854b18ca9ceb9d0f3755fb6a1d57c",
       "files": 32
     },
     {
       "target": "firefox",
       "output": "dist/firefox",
       "manifestVersion": 3,
-      "sha256": "825e5cd04e715c030dce17f69f2c0a5e6277a1c3dea167bb671df70b9b8396bd",
+      "sha256": "c906894074b0dd3d0c2da289c06158746b4f959a0dc4022adb0219ce06d598c9",
       "files": 32
     }
   ]

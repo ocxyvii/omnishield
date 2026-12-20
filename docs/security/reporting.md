@@ -38,7 +38,7 @@ Out of scope:
 
 - No independent external security audit or penetration test has been performed. Internal review findings are in [security-audit.md](security-audit.md) and [remediation-report.md](remediation-report.md).
 - No bug bounty or payment program is offered. Good-faith reports are acknowledged and handled on a best-effort basis.
-- Supported version: 0.5.x. Older builds may not receive security fixes.
+- Supported version: 0.6.x. Older builds may not receive security fixes.
 - High and Critical findings block release under the release gates in `docs/release/release-process.md` until fixed and verified.
 
 ## Handling process

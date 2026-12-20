@@ -1,0 +1,111 @@
+{
+  "metadata": {
+    "stage": "Stage 13 engine performance microbenchmarks",
+    "startedAt": "2026-12-19T04:11:06.930Z",
+    "finishedAt": "2026-12-19T04:11:06.930Z",
+    "runtime": "Bun 1.4.2",
+    "machine": "darwin",
+    "script": "scripts/run-stage13-engine-bench.ts",
+    "note": "Measured in the Bun runtime with real parser/compiler/deployment code. Update duration includes a real loopback HTTP GET, validation, parsing, compilation, in-memory declarativeNetRequest deployment and verification. No browser process is involved in these microbenchmarks.",
+    "repeats": {
+      "compile": 15,
+      "synthetic": 7,
+      "update": 7
+    }
+  },
+  "compilation": {
+    "bundled": {
+      "lists": 6,
+      "rules": 6,
+      "samplesMs": [
+        17.138,
+        9.303,
+        1.173,
+        1.081,
+        1.22,
+        4.474,
+        8.74,
+        1.032,
+        0.933,
+        0.918,
+        3.261,
+        1.666,
+        9.013,
+        0.9,
+        0.887
+      ],
+      "summary": {
+        "count": 15,
+        "medianMs": 1.22,
+        "p95NearestRankMs": 17.138,
+        "minMs": 0.887,
+        "maxMs": 17.138
+      }
+    },
+    "synthetic5000": {
+      "inputRules": 5000,
+      "compiledRules": 5000,
+      "samplesMs": [
+        203.369,
+        214.853,
+        103.974,
+        195.559,
+        187.155,
+        112.822,
+        102.846
+      ],
+      "summary": {
+        "count": 7,
+        "medianMs": 187.155,
+        "p95NearestRankMs": 214.853,
+        "minMs": 102.846,
+        "maxMs": 214.853
+      }
+    },
+    "cosmetic500": {
+      "inputRules": 500,
+      "compiledRules": 500,
+      "samplesMs": [
+        11.742,
+        5.947,
+        3.799,
+        10.208,
+        3.968,
+        6.439,
+        8.404
+      ],
+      "summary": {
+        "count": 7,
+        "medianMs": 6.439,
+        "p95NearestRankMs": 11.742,
+        "minMs": 3.799,
+        "maxMs": 11.742
+      }
+    }
+  },
+  "update": {
+    "url": "http://127.0.0.1:63517/list.txt",
+    "listRulesPerUpdate": 1000,
+    "initialAddDurationMs": 132.526,
+    "samplesMs": [
+      85.722,
+      85.794,
+      67.748,
+      66.852,
+      70.148,
+      80.253,
+      70.484
+    ],
+    "summary": {
+      "count": 7,
+      "medianMs": 70.484,
+      "p95NearestRankMs": 85.794,
+      "minMs": 66.852,
+      "maxMs": 85.794
+    },
+    "finalState": {
+      "dynamicRuleCount": 1000,
+      "lastDeploymentStatus": "applied"
+    }
+  }
+}

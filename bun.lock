@@ -25,7 +25,7 @@
     },
     "apps/extension": {
       "name": "@omnishield/extension",
-      "version": "0.4.0",
+      "version": "0.6.0",
       "dependencies": {
         "@omnishield/browser-adapters": "workspace:*",
         "@omnishield/core": "workspace:*",

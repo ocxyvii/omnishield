@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — OmniShield</title>
   <meta name="description" content="OmniShield privacy policy: local-only storage, no accounts or telemetry, and limited HTTPS filter-list downloads.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site">
   <div class="wrap nav">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">O</span> OmniShield</a>
@@ -23,10 +25,10 @@
   </div>
 </header>
 
-<main class="wrap doc-body">
+<main id="main" class="wrap doc-body">
   <div class="eyebrow">Publisher: OmniTrust Africa · Product: OmniShield browser extension</div>
   <h1>Privacy Policy</h1>
-  <p class="small">Effective date: 2026-12-17 · Version: 0.5.0</p>
+  <p class="small">Effective date: 2026-12-20 · Version: 0.6.0</p>
 
   <h2>Summary</h2>
   <p>OmniShield is a privacy-first browser extension. It runs on your device. It does not require an account, does not collect or sell browsing history, does not include analytics or telemetry, and does not send your browsing data to OmniTrust Africa.</p>
@@ -46,8 +48,8 @@
 
   <h2>Network requests</h2>
   <ol>
-    <li><strong>Filter-list updates.</strong> If you add a filter-list URL, or a bundled/configured list is scheduled for update, the extension sends a <code>GET</code> request to that list URL. Requests omit cookies/credentials, use <code>no-store</code>, have a 15-second timeout and a 2 MB response cap. No browsing data is sent. Scheduled updates run at most every 12 hours per list, with retry backoff from 5 to 240 minutes; while offline they are skipped. You can start a manual check in Updates. Downloads are parsed as data only; downloaded JavaScript is never executed.</li>
-    <li><strong>Threat-intelligence feed updates.</strong> If a threat-feed URL is configured and updated, the same HTTPS-only, credential-free, size-capped fetch rules apply. Bundled snapshots ship with the extension.</li>
+    <li><strong>Filter-list updates.</strong> Only URL filter lists that you add are downloaded. Bundled lists are local files that ship with the extension and are not fetched or updated from a server. When you add a filter-list URL, the extension sends a <code>GET</code> request to that URL immediately. It checks again when you start a manual check in Updates, or when the 12-hour schedule or retry backoff makes the list due. Requests omit cookies/credentials, use <code>no-store</code>, have a 15-second timeout and a 2 MB response cap. No browsing data is sent. Retry backoff runs from 5 to 240 minutes; while offline, checks are skipped. Downloads are parsed as data only; downloaded JavaScript is never executed.</li>
+    <li><strong>Threat-intelligence feed updates.</strong> A bundled snapshot ships with the extension. An update sends a <code>GET</code> request to the fixed threat-feed URL only when you start an update in the dashboard. The same HTTPS-only, credential-free, size-capped fetch rules apply.</li>
     <li><strong>Browser rule evaluation.</strong> The browser applies declarativeNetRequest rules locally. OmniShield does not see request contents; debug counters, where the browser exposes them, stay local.</li>
     <li><strong>Web pages you visit.</strong> Pages make their own requests as usual. OmniShield can block or safely redirect matching requests and hide matching page elements locally.</li>
   </ol>
@@ -91,6 +93,6 @@
   <p>Do not include passwords, private browsing data or other sensitive information in emails.</p>
 </main>
 
-<footer class="site"><div class="wrap foot"><div>© 2026 OmniTrust Africa · OmniShield 0.5.0</div><div><a href="index.html">Home</a> · <a href="security.html">Security</a> · <a href="docs.html">Docs</a></div></div></footer>
+<footer class="site"><div class="wrap foot"><div>© 2026 OmniTrust Africa · OmniShield 0.6.0</div><div><a href="index.html">Home</a> · <a href="security.html">Security</a> · <a href="docs.html">Docs</a> · <a href="https://github.com/ocxyvii/omnishield">Source code</a></div></div></footer>
 </body>
 </html>

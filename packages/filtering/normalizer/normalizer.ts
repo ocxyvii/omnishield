@@ -1,10 +1,11 @@
 import type { NetworkRule, ParsedFilterList } from '../parser/types';
-import type {
-  NormalizedCosmeticRule,
-  NormalizedFilterList,
-  NormalizedNetworkRule,
-  NormalizeDiagnostic,
-  NormalizeStats,
+import {
+  MAX_RULE_SOURCES,
+  type NormalizedCosmeticRule,
+  type NormalizedFilterList,
+  type NormalizedNetworkRule,
+  type NormalizeDiagnostic,
+  type NormalizeStats,
 } from './types';
 
 /**
@@ -121,7 +122,9 @@ export function normalizeParsedList(parsed: ParsedFilterList): NormalizedFilterL
       const key = canonicalNetworkKey(rule);
       const existing = networkByKey.get(key);
       if (existing) {
-        existing.sources.push(rule.source);
+        if (existing.sources.length < MAX_RULE_SOURCES) {
+          existing.sources.push(rule.source);
+        }
         duplicatesRemoved += 1;
         diagnostics.push({
           code: 'duplicate-rule',
@@ -148,7 +151,9 @@ export function normalizeParsedList(parsed: ParsedFilterList): NormalizedFilterL
       const key = canonicalCosmeticKey(rule);
       const existing = cosmeticByKey.get(key);
       if (existing) {
-        existing.sources.push(rule.source);
+        if (existing.sources.length < MAX_RULE_SOURCES) {
+          existing.sources.push(rule.source);
+        }
         duplicatesRemoved += 1;
         diagnostics.push({
           code: 'duplicate-rule',

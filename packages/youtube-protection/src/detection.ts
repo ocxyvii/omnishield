@@ -1,5 +1,12 @@
-import type { YoutubePlayerSnapshot } from '@omnishield/shared';
-import { YOUTUBE_COSMETIC_SELECTORS } from './rules';
+import type {
+  YoutubeAdvertisingClassification,
+  YoutubePlayerSnapshot,
+} from '@omnishield/shared';
+import {
+  YOUTUBE_AD_SELECTORS,
+  YOUTUBE_COSMETIC_SELECTORS,
+  YOUTUBE_PROMO_SELECTORS,
+} from './rules';
 
 export interface YoutubePageDetection {
   advertisingCasesDetected: number;
@@ -7,12 +14,21 @@ export interface YoutubePageDetection {
   detectedSelectors: string[];
   notHandledReasons: string[];
   creatorSponsoredLabelsDetected: number;
+  inStreamAdsDetected: number;
+  classification: YoutubeAdvertisingClassification;
 }
 
 interface PlayerElement extends HTMLElement {
   getPlayerState?: () => number;
   getAdState?: () => number;
 }
+
+const SPONSORED_LABEL_PATTERN =
+  /\b(?:includes paid promotion|paid promotion|sponsored by|sponsored content|#ad\b|#sponsored\b|sponsored)\b/i;
+const CREATOR_SPONSORSHIP_PATTERN =
+  /\b(?:includes paid promotion|paid promotion|sponsored by|sponsored content|#ad\b|#sponsored\b)\b/i;
+const PRODUCT_PLACEMENT_PATTERN =
+  /\b(?:product placement|gifted|product was provided|products were provided|affiliate link|commission earned)\b/i;
 
 export function readYoutubePlayerSnapshot(doc: Document): YoutubePlayerSnapshot {
   const player = doc.querySelector('#movie_player') as PlayerElement | null;
@@ -76,15 +92,13 @@ export function readYoutubePlayerSnapshot(doc: Document): YoutubePlayerSnapshot 
   };
 }
 
-/**
- * Count platform-delivered advertising containers and distinguish them from
- * creator sponsorship labels. Creator labels are detected separately and are
- * never hidden by OmniShield page rules.
- */
-export function detectYoutubeAdvertising(doc: Document): YoutubePageDetection {
-  const matchedElements = new Set<Element>();
-  const detectedSelectors: string[] = [];
-  for (const selector of YOUTUBE_COSMETIC_SELECTORS) {
+function collectMatches(
+  doc: Document,
+  selectors: readonly string[],
+): { elements: Set<Element>; selectors: string[] } {
+  const elements = new Set<Element>();
+  const matchedSelectors: string[] = [];
+  for (const selector of selectors) {
     let matches: NodeListOf<Element>;
     try {
       matches = doc.querySelectorAll(selector);
@@ -92,12 +106,25 @@ export function detectYoutubeAdvertising(doc: Document): YoutubePageDetection {
       continue;
     }
     if (matches.length > 0) {
-      detectedSelectors.push(selector);
-      for (const element of matches) {
-        matchedElements.add(element);
+      matchedSelectors.push(selector);
+      for (const element of Array.from(matches)) {
+        elements.add(element);
       }
     }
   }
+  return { elements, selectors: matchedSelectors };
+}
+
+/**
+ * Classify YouTube advertising and promotional signals without hiding or
+ * altering creator content. Only platform ad containers are counted as
+ * removable advertising. Creator sponsorship disclosures, product placements
+ * and platform promotional containers are reported separately.
+ */
+export function detectYoutubeAdvertising(doc: Document): YoutubePageDetection {
+  const adMatches = collectMatches(doc, YOUTUBE_AD_SELECTORS);
+  const promoMatches = collectMatches(doc, YOUTUBE_PROMO_SELECTORS);
+  const detectedSelectors = [...adMatches.selectors, ...promoMatches.selectors];
 
   const notHandledReasons: string[] = [];
   const player = doc.querySelector('#movie_player') as PlayerElement | null;
@@ -118,23 +145,37 @@ export function detectYoutubeAdvertising(doc: Document): YoutubePageDetection {
   const playerAdElements = doc.querySelectorAll(
     '.ytp-ad-player-overlay, .ytp-ad-preview-container, .ytp-ad-overlay-slot',
   ).length;
-  const advertisingCasesDetected = matchedElements.size + playerAdElements;
+  const inStreamAdsDetected = playerAdElements;
+  const advertisingCasesDetected = adMatches.elements.size + playerAdElements;
 
-  // Read only the description area, not the whole page, and keep this as a
-  // label detector. It must not hide or alter ordinary creator content.
+  // Read only the description area and metadata badges, not the whole page.
+  // These are label detectors. They must not hide or alter creator content.
   const descriptionText = [
     doc.querySelector('#description')?.textContent ?? '',
     doc.querySelector('#description-inline-expander')?.textContent ?? '',
-    ...Array.from(doc.querySelectorAll('ytd-watch-metadata .badge')).map(
-      (badge) => badge.textContent ?? '',
-    ),
-  ].join(' ');
+  ]
+    .join(' ')
+    .slice(0, 12_000);
+  const badgeTexts = Array.from(doc.querySelectorAll('ytd-watch-metadata .badge')).map(
+    (badge) => badge.textContent ?? '',
+  );
+  const sponsoredLabels = badgeTexts.filter((text) => SPONSORED_LABEL_PATTERN.test(text)).length;
+  const creatorSponsoredContent = CREATOR_SPONSORSHIP_PATTERN.test(descriptionText) ? 1 : 0;
+  const productPlacements = PRODUCT_PLACEMENT_PATTERN.test(descriptionText) ? 1 : 0;
   const creatorSponsoredLabelsDetected =
-    /\b(?:includes paid promotion|paid promotion|sponsored by|sponsored content|#ad\b|#sponsored\b)/i.test(
-      descriptionText.slice(0, 12_000),
-    )
-      ? 1
-      : 0;
+    creatorSponsoredContent > 0 || sponsoredLabels > 0 ? 1 : 0;
+
+  const classification: YoutubeAdvertisingClassification = {
+    networkDelivered: null,
+    cosmeticAdvertisingElements: adMatches.elements.size,
+    cosmeticPromotionalElements: promoMatches.elements.size,
+    sponsoredLabels,
+    creatorSponsoredContent,
+    productPlacements,
+    promotionalContent: promoMatches.elements.size,
+    removableAdvertising: adMatches.elements.size,
+    nonRemovablePromotional: sponsoredLabels + creatorSponsoredContent + productPlacements,
+  };
 
   return {
     advertisingCasesDetected,
@@ -142,6 +183,8 @@ export function detectYoutubeAdvertising(doc: Document): YoutubePageDetection {
     detectedSelectors,
     notHandledReasons,
     creatorSponsoredLabelsDetected,
+    inStreamAdsDetected,
+    classification,
   };
 }
 

@@ -2,7 +2,7 @@
 
 Date: 2026-12-20 (UTC)
 Public URL: https://ocxyvii.github.io/omnishield/
-Verified against deployed commits: `e4bb026` and `31c3db3` (GitHub Pages workflow success; CI success on `31c3db3`).
+Verified against deployed commits: `e4bb026`, `31c3db3` and `802eb60` (GitHub Pages workflow success; CI success on `31c3db3` and `802eb60`). The download hash check was repeated after the `802eb60` deployment and matched the final deterministic packages.
 
 ## 1. Method
 

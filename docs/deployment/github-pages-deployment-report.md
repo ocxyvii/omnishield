@@ -11,6 +11,7 @@ Status: **Deployed and verified.** Public URL: https://ocxyvii.github.io/omnishi
 - Pushed commits:
   - `e4bb026` — Stage 10–15 work, 0.6.0 build, packages and website fixes.
   - `31c3db3` — CI fixes, 300×300 Edge logo and source archive.
+  - `802eb60` — deterministic ZIP packaging and Stage 15 release readiness/deployment documentation.
 - Local base commit before the push: `5fa0d3b` (Stage 9). The remote repository had no refs before the push.
 - Repository history note: the original README commit was not present locally or remotely (Stage 10 audit). The owner approved publishing the local history; `git push origin main` created `main` without force. No history was rewritten.
 
@@ -30,6 +31,8 @@ Workflow file: `.github/workflows/pages.yml` (trigger: push to `main` and `workf
 | 50582195159 | `e4bb026` | Deploy website to GitHub Pages | **success** — checkout, copy downloads into site, configure Pages, upload static site and deploy all succeeded |
 | 50582673355 | `31c3db3` | Deploy website to GitHub Pages | **success** |
 | 50582673354 | `31c3db3` | CI (lint, typecheck, tests, build validation; Chromium extension tests) | **success** for both jobs |
+| 50584113187 | `802eb60` | Deploy website to GitHub Pages | **success** |
+| 50584113184 | `802eb60` | CI (lint, typecheck, tests, build validation; Chromium extension tests) | **success** for both jobs |
 
 The first CI run on `e4bb026` failed for two workflow reasons, both fixed in `31c3db3`:
 

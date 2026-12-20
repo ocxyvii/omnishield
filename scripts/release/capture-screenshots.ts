@@ -1,4 +1,4 @@
-import { mkdtemp, mkdir, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
@@ -50,8 +50,8 @@ try {
     await page.close();
   }
   {
-    const bytes = await Bun.file(popupShot).arrayBuffer();
-    const dataUrl = `data:image/png;base64,${Buffer.from(bytes).toString('base64')}`;
+    const bytes = await readFile(popupShot);
+    const dataUrl = `data:image/png;base64,${bytes.toString('base64')}`;
     const page = await context.newPage();
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.setContent(`<!doctype html><html lang="en"><head><meta charset="utf-8"><style>

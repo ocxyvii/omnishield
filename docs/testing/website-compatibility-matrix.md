@@ -3,7 +3,9 @@
 Status: Stage 12 controlled compatibility suite and observed results
 Date: 2026-12-19
 OmniShield version: 0.5.0
-See also: [expanded YouTube test report](youtube-expanded-test-report.md), [YouTube player health report](youtube-player-health-report.md), [false-positive remediation log](false-positive-remediation-log.md).
+See also: [expanded YouTube test report](youtube-expanded-test-report.md), [YouTube player health report](youtube-player-health-report.md), [false-positive remediation log](false-positive-remediation-log.md) and [stage-11-browser-runtime-report.md](stage-11-browser-runtime-report.md).
+
+> Stage 15 addendum (2026-12-20): this matrix is Stage 12 evidence on the same functional code shipped as 0.6.0. The 0.6.0 release candidate re-ran the deterministic YouTube fixture (passed 17.4 s) and the live YouTube regression (passed on retry, 1.4 m) in Chromium. Firefox and Edge were only compatibility-smoke tested and were not run through this website suite.
 
 ## 1. Environment and method
 

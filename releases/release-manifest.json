@@ -3,8 +3,8 @@
   "product": "OmniShield",
   "publisher": "OmniTrust Africa",
   "version": "0.6.0",
-  "generatedAt": "2026-12-20T04:41:51.087Z",
-  "validatedAt": "2026-12-20T04:41:50.710Z",
+  "generatedAt": "2026-12-20T05:03:24.037Z",
+  "validatedAt": "2026-12-20T05:01:43.936Z",
   "artifacts": [
     {
       "browser": "Google Chrome",
@@ -12,10 +12,10 @@
       "packageFile": "releases/omnishield-0.6.0-chrome.zip",
       "sourceDirectory": "dist/chrome/",
       "sourceSha256": "a68b78b21faddd0f0d5002e31f562c1a0bdf2d5945645bc9507ffdaa7f4977b4",
-      "zipSha256": "0f8dea89b9cc799f4c473a9f868a432df783c866cab08bada6c5915d3c606494",
+      "zipSha256": "35bbde739f286316b6cc1abdfc15bc9b158906f6c5a5cadc425f394a89fb523a",
       "bytes": 178958,
       "files": 32,
-      "validatedAt": "2026-12-20T04:41:50.544Z"
+      "validatedAt": "2026-12-20T05:01:43.902Z"
     },
     {
       "browser": "Microsoft Edge",
@@ -23,10 +23,10 @@
       "packageFile": "releases/omnishield-0.6.0-edge.zip",
       "sourceDirectory": "dist/edge/",
       "sourceSha256": "2d3972d34b44760d1a082f7d66de27b66f7854b18ca9ceb9d0f3755fb6a1d57c",
-      "zipSha256": "b3a387a77472313e3053236d4e16e04ebf4b88d043ef4ac3da33c9fb58d78998",
+      "zipSha256": "46fadf708b3a3db4efdd8b847bda5bf44b10eb432cf9df9520b1917866c048d5",
       "bytes": 178958,
       "files": 32,
-      "validatedAt": "2026-12-20T04:41:50.609Z"
+      "validatedAt": "2026-12-20T05:01:43.917Z"
     },
     {
       "browser": "Mozilla Firefox",
@@ -34,10 +34,10 @@
       "packageFile": "releases/omnishield-0.6.0-firefox.zip",
       "sourceDirectory": "dist/firefox/",
       "sourceSha256": "c906894074b0dd3d0c2da289c06158746b4f959a0dc4022adb0219ce06d598c9",
-      "zipSha256": "c5b8be0f9f676c15390a79794254ffa2022baa44450e1d1612f56346acab417e",
+      "zipSha256": "cce106630f8126b70bf3bc4e8a1d10692d7c77c55dd3a5dbcadb53c38c593fac",
       "bytes": 179032,
       "files": 32,
-      "validatedAt": "2026-12-20T04:41:50.706Z"
+      "validatedAt": "2026-12-20T05:01:43.935Z"
     }
   ],
   "checksumsFile": "releases/SHA256SUMS.txt",

@@ -102,10 +102,12 @@ If the repository is not connected to GitHub yet, enable GitHub Pages with **Sou
 
 | Item | Status |
 | --- | --- |
-| Lint, typecheck, unit, integration, privacy, security, capability tests | Passed locally before packaging (see test output in Stage 9 report) |
-| Dependency audit | Passed locally: 0 vulnerabilities in 197 packages |
-| Chrome browser tests | Passed locally: 9 browser tests in Chromium 148.0.7778.96, including real filter update install, download-failure and HTML-validation-failure recovery, and alarm presence. Chromium compatibility test passed. |
-| Edge/Opera/Vivaldi runtime | Not verified in branded browsers; manifest-validated only |
-| Firefox runtime | Playwright Firefox build was verified in Stage 7; geckodriver was absent in Stage 9 environment so re-run was not possible |
-| Live YouTube check | `bun run test:youtube` passed locally: real playback, SPA navigation, pause/resume, seek, mute/volume, fullscreen, captions and quality; 4/4 ad requests blocked, 0 core requests blocked, 0 player errors. Picture-in-picture was reported unsupported in headless Chromium. |
+| Lint, typecheck, unit, integration, privacy, security, capability tests | Passed locally: lint 114 files, typecheck passed, 218 tests in 24 files passed. |
+| Dependency audit | Passed locally: 0 vulnerabilities in 197 packages. |
+| Chrome browser tests | Passed locally: 10 browser tests in Chromium 148.0.7778.96; Chromium compatibility test passed (57.8 s). |
+| Edge runtime | Passed compatibility smoke in official Edge 150.0.4078.105 (1.3 m) on 2026-12-20. Website and live YouTube suites not run in Edge. |
+| Firefox runtime | Passed compatibility smoke in official Firefox 162.0.1 (58.6 s) on 2026-12-20 with geckodriver 0.37.1. Temporary unsigned add-on; rule-match counters unavailable. |
+| Opera/Vivaldi runtime | Not verified in branded browsers; manifest-validated only. |
+| Live YouTube check | 2026-12-20 on 0.6.0: deterministic fixture passed (17.4 s); live regression passed on retry (1.4 m) with playback, controls, zero blocked core playback requests and zero page errors. Stage 12 expanded programme evidence remains in `docs/testing/youtube-*.md`; PiP unverified. |
+| Website deployment | GitHub Pages workflow succeeded; live site verified at https://ocxyvii.github.io/omnishield/ with matching download hashes. CI passed on commit `31c3db3`. |
 | Store submission | Prepared, not submitted. No approval or publication claimed. |

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "0.6.0",
-  "validatedAt": "2026-12-20T04:41:50.710Z",
+  "validatedAt": "2026-12-20T05:01:43.936Z",
   "targets": [
     {
       "target": "chrome",
@@ -10,7 +10,7 @@
       "version": "0.6.0",
       "sha256": "a68b78b21faddd0f0d5002e31f562c1a0bdf2d5945645bc9507ffdaa7f4977b4",
       "buildManifestSha256": "a68b78b21faddd0f0d5002e31f562c1a0bdf2d5945645bc9507ffdaa7f4977b4",
-      "validatedAt": "2026-12-20T04:41:50.544Z",
+      "validatedAt": "2026-12-20T05:01:43.902Z",
       "checks": [
         {
           "name": "manifest-json",
@@ -212,7 +212,7 @@
       "version": "0.6.0",
       "sha256": "2d3972d34b44760d1a082f7d66de27b66f7854b18ca9ceb9d0f3755fb6a1d57c",
       "buildManifestSha256": "2d3972d34b44760d1a082f7d66de27b66f7854b18ca9ceb9d0f3755fb6a1d57c",
-      "validatedAt": "2026-12-20T04:41:50.609Z",
+      "validatedAt": "2026-12-20T05:01:43.917Z",
       "checks": [
         {
           "name": "manifest-json",
@@ -414,7 +414,7 @@
       "version": "0.6.0",
       "sha256": "c906894074b0dd3d0c2da289c06158746b4f959a0dc4022adb0219ce06d598c9",
       "buildManifestSha256": "c906894074b0dd3d0c2da289c06158746b4f959a0dc4022adb0219ce06d598c9",
-      "validatedAt": "2026-12-20T04:41:50.706Z",
+      "validatedAt": "2026-12-20T05:01:43.935Z",
       "checks": [
         {
           "name": "manifest-json",

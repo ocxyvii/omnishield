@@ -10,7 +10,7 @@ Version: 0.6.0 · Publisher: OmniTrust Africa · Date: 2026-12-20
 | --- | --- | --- | --- |
 | Chrome Web Store | `releases/omnishield-0.6.0-chrome.zip` | `dist/chrome/` | Manifest V3, `manifest.json` at ZIP root. |
 | Microsoft Edge Add-ons | `releases/omnishield-0.6.0-edge.zip` | `dist/edge/` | Manifest V3, `manifest.json` at ZIP root. |
-| Firefox Add-ons (AMO) | `releases/omnishield-0.6.0-firefox.zip` (same bytes as `.xpi`) | `dist/firefox/` | Manifest V3, Gecko ID `omnishield@omnitrust.africa`, `strict_min_version: 140.0`. Source submission may be requested by AMO. |
+| Firefox Add-ons (AMO) | `releases/omnishield-0.6.0-firefox.xpi` (same bytes as `.zip`) | `dist/firefox/` | Manifest V3, Gecko ID `omnishield@omnitrust.africa`, `strict_min_version: 140.0`. Source submission is required for bundled/minified builds; archive ready at `releases/source/omnishield-0.6.0-source.zip`. |
 
 Checksums: `releases/SHA256SUMS.txt`. Manifest: `releases/release-manifest.json`. Release notes: `releases/RELEASE_NOTES.md`.
 
@@ -61,7 +61,8 @@ No `webRequest`, `scripting`, `cookies`, `history`, `bookmarks`, `downloads`, `i
 - **Network:** HTTPS-only filter-list and configured threat-feed downloads (user-added or scheduled) with credentials omitted, 15-second timeout, 2 MB cap; loopback HTTP allowed for local testing only. No browsing data is sent. Standard request metadata (IP, user agent) is visible to the server being fetched.
 - **Remote code:** None. Downloaded lists are parsed as data and never executed.
 - **Data sale/sharing:** None.
-- **Privacy policy URL:** host `docs/privacy-policy.md` as `privacy.html` on the project website (GitHub Pages) once published. Until then, provide the repository-hosted policy URL in the store dashboard.
+- **Privacy policy URL:** https://ocxyvii.github.io/omnishield/privacy.html (live, verified 2026-12-20).
+- **Website, support URL:** https://ocxyvii.github.io/omnishield/ and https://ocxyvii.github.io/omnishield/#contact.
 - **Contact:** privacy@omnitrust.africa · support@omnitrust.africa · security@omnitrust.africa.
 
 Store data-use forms should say: no user data collected or transmitted to the developer; single purpose is browser privacy protection (network filtering, cosmetic hiding and YouTube diagnostics).
@@ -72,11 +73,13 @@ Store data-use forms should say: no user data collected or transmitted to the de
 | --- | --- | --- |
 | Icons 16/32/48/128 | `store-assets/icons/` | Prepared from extension icons. |
 | Store icon 128×128 | `store-assets/icons/128.png` | Prepared. |
-| Screenshots | `store-assets/screenshots/01-popup.png`, `02-dashboard-overview.png`, `03-options-updates.png`, `04-onboarding.png` | Regenerate with `bun run screenshots` after build; inspect before upload. |
-| Promotional small tile (440×280) | Not produced | Optional. Create from a dashboard screenshot if the store requires it. |
+| Edge logo 300×300 | `store-assets/icons/logo-300.png` | Prepared (Edge recommends 300×300, minimum 128×128). |
+| Screenshots | `store-assets/screenshots/01-popup.png`, `02-dashboard-overview.png`, `03-options-updates.png`, `04-onboarding.png` | Captured from the 0.6.0 build at 1280×800 and inspected. |
+| Promotional small tile (440×280) | `store-assets/promo/small-promo-440x280.png` | Prepared. |
+| Promotional marquee (1400×560) | `store-assets/promo/marquee-1400x560.png` | Prepared (optional large tile). |
 | Store description | This document, section 2 | Prepared. |
 
-Chrome/Edge need at least one 1280×800 or 640×400 screenshot; Firefox accepts screenshots up to 1280×800. Verify each dimension in the store dashboard before upload.
+Chrome requires 1280×800 or 640×400 screenshots; Edge accepts 1280×800 or 640×480 (maximum 6); Firefox accepts screenshots up to 1280×800. The prepared screenshots are all 1280×800. Verify dimensions in each store dashboard before upload.
 
 ## 6. Testing instructions for reviewers
 
@@ -98,19 +101,33 @@ No test credentials, accounts or paid services are needed. Filter updates use pu
 - Security: security@omnitrust.africa — see `docs/security/reporting.md`
 - Privacy: privacy@omnitrust.africa
 - Documentation: `docs/user/installation.md`, `docs/product/user-guide.md`, website `docs.html`
-- Known limitations to disclose: Safari not built; Firefox counters show Unavailable; Edge/Opera/Vivaldi runtime unverified; in-stream YouTube ads and creator sponsorships not blocked; no independent external audit; no full Adblock Plus/uBlock Origin syntax compatibility.
+- Known limitations to disclose: Safari not built; Firefox counters show Unavailable; Opera/Vivaldi runtime unverified; Edge and official Firefox passed compatibility smoke but not the Stage 12 website or live YouTube suites; in-stream YouTube ads and creator sponsorships not blocked; no independent external audit; no full Adblock Plus/uBlock Origin syntax compatibility. Full list: `docs/product/known-limitations.md`.
 
 ## 8. Submission checklist
 
 - [x] Validated Chrome, Edge and Firefox builds packaged with checksums.
 - [x] Version 0.6.0 in manifest and listing copy.
 - [x] Listing description, permission justifications and privacy disclosures drafted.
-- [x] Icons and screenshots captured (review screenshots before upload).
+- [x] Icons, 300×300 Edge logo, 1280×800 screenshots and promotional tiles prepared from the 0.6.0 build.
 - [x] Testing and support instructions prepared.
 - [x] Firefox data collection declaration set to none in manifest.
-- [ ] Chrome Web Store developer account upload and review — **not started**.
-- [ ] Microsoft Edge Partner Center upload and review — **not started**.
-- [ ] Firefox Add-ons (AMO) listing, source submission if requested, and review — **not started**.
-- [ ] Replace placeholder contact/domain hosting if a custom domain is chosen; verify website URL is live before submission.
+- [x] Public website, privacy policy and support URLs live and verified: https://ocxyvii.github.io/omnishield/
+- [x] Current store policies checked against official documentation on 2026-12-20 (section 9).
+- [x] Listing claims audited: `docs/release/store-listing-claims-audit.md`.
+- [x] Firefox source archive prepared: `releases/source/omnishield-0.6.0-source.zip`.
+- [ ] Chrome Web Store developer account upload and review — **not started** (owner action).
+- [ ] Microsoft Edge Partner Center upload and review — **not started** (owner action).
+- [ ] Firefox Add-ons (AMO) listing, source upload and review — **not started** (owner action).
+- [ ] Confirm support@, security@ and privacy@omnitrust.africa mailboxes are monitored (owner action). Custom domain is optional.
 
 After each store responds, record only the real status (for example "Submitted — pending review" with date, or "Approved — listing URL"). Do not mark approved until confirmed in the store dashboard.
+
+## 9. Current store policy check (2026-12-20)
+
+| Store | Official documentation checked | Result |
+| --- | --- | --- |
+| Chrome Web Store | Developer Program Policies https://developer.chrome.com/docs/webstore/program-policies; Use of Permissions https://developer.chrome.com/docs/webstore/program-policies/permissions; Privacy Policy https://developer.chrome.com/docs/webstore/program-policies/privacy; Listing Requirements https://developer.chrome.com/docs/webstore/program-policies/listing-requirements; Best Practices https://developer.chrome.com/docs/webstore/program-policies/best-practices | Single purpose, minimum permissions, privacy policy link, accurate listing and remote-code limits reviewed. Broad host permissions are justified for DNR redirect transforms. `optional_host_permissions` duplicates required host patterns; accepted informational finding. Bundles are minified, not obfuscated; source is public. |
+| Firefox Add-ons (AMO) | Add-on Policies https://extensionworkshop.com/documentation/publish/add-on-policies/ (last updated 2026-12-01); Source code submission https://extensionworkshop.com/documentation/publish/source-code-submission/ | No surprises, permissions necessary, no remote code, HTTPS transport and no data collection. Because the build is bundled/minified, a source archive and rebuild instructions must be uploaded with the XPI. `data_collection_permissions.required: ["none"]` matches behavior for Firefox 140+. |
+| Microsoft Edge Add-ons | Developer policies https://learn.microsoft.com/en-us/legal/microsoft-edge/extensions/developer-policies; Publish an extension https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension | Single purpose, accurate listing, permissions justified, privacy disclosure, no obfuscation/remote code, logo/tile/screenshot sizes and description length checked. Edge policy asks a privacy policy to primarily refer to Edge; our policy is browser-neutral. Low-risk wording difference for the owner to review if Microsoft asks. |
+
+No store submission was performed. The owner must explicitly authorize and complete each store upload.

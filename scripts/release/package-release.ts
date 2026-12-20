@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
-import { copyFile, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, mkdtemp, readFile, readdir, rm, stat, utimes, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -19,6 +20,16 @@ function run(command: string, args: string[], cwd: string): void {
   const result = spawnSync(command, args, { cwd, stdio: 'inherit' });
   if (result.status !== 0) {
     throw new Error(`Command failed: ${command} ${args.join(' ')}`);
+  }
+}
+
+// ZIP stores file modification times. Normalize them so the same validated
+// build always produces the same package bytes and checksum.
+async function setTreeTimes(directory: string, time: Date): Promise<void> {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const full = path.join(directory, entry.name);
+    if (entry.isDirectory()) await setTreeTimes(full, time);
+    await utimes(full, time, time);
   }
 }
 
@@ -73,13 +84,25 @@ for (const item of releaseTargets) {
   const zipName = `omnishield-${version}-${item.target}.zip`;
   const zipPath = path.join(releasesDir, zipName);
   await rm(zipPath, { force: true });
-  // ZIP entries are stored at the archive root so extension stores and
-  // unpacked installs can read manifest.json directly at the top level.
-  run(
-    'zip',
-    ['-r', '-X', '-q', zipPath, '.', '-x', '_metadata/*', '-x', '*/_metadata/*'],
-    sourceDir,
-  );
+  // Stage a clean copy without browser-generated _metadata, normalize file
+  // times for deterministic archives, and store entries at the archive root
+  // so stores and unpacked installs can read manifest.json at the top level.
+  const stagingDir = await mkdtemp(path.join(tmpdir(), `omnishield-zip-${item.target}-`));
+  try {
+    await cp(sourceDir, stagingDir, {
+      recursive: true,
+      filter: (source) => {
+        const rel = path.relative(sourceDir, source).replaceAll(path.sep, '/');
+        return rel !== '_metadata' && !rel.startsWith('_metadata/');
+      },
+    });
+    const fixedTime = new Date('2000-01-01T00:00:00Z');
+    await setTreeTimes(stagingDir, fixedTime);
+    await utimes(stagingDir, fixedTime, fixedTime);
+    run('zip', ['-r', '-X', '-q', zipPath, '.'], stagingDir);
+  } finally {
+    await rm(stagingDir, { recursive: true, force: true });
+  }
   const zipSha256 = await sha256File(zipPath);
   const zipInfo = await stat(zipPath);
   checksumLines.push(`${zipSha256}  ${zipName}`);

@@ -1,8 +1,10 @@
 # Cross-Browser Test Report
 
+> **Current runtime status for 0.6.0:** The Stage 7 matrix below is historical evidence for version 0.4.0. Current runtime evidence is in [stage-11-browser-runtime-report.md](stage-11-browser-runtime-report.md) (official Firefox 162.0.1 and official Edge 150.0.4078.105 passed compatibility smoke, including the 0.6.0 re-run on 2026-12-20), [website-compatibility-matrix.md](website-compatibility-matrix.md) (Stage 12, Chromium 148) and the Stage 15 package validation report. Opera and Vivaldi remain runtime-unverified. Chrome/Chromium 148.0.7778.96 and Brave 150.1.92.144 passed full compatibility tests. Version 0.6.0 package hashes are in `releases/SHA256SUMS.txt`.
+
 Date: 2026-12-17
 OS: macOS 12.7.6 (x86_64), build 21H1320
-Extension version: 0.4.0
+Extension version: 0.4.0 (Stage 7 historical matrix)
 Build command: `bun run build:browsers`
 
 ## 1. Result summary
